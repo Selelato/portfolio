@@ -193,7 +193,7 @@ class Component extends DCLogic {
   rootRef = React.createRef();
   state = { sent: false };
   componentDidMount() {
-    try { if (!sessionStorage.getItem('ls-session')) { location.replace('Home.dc.html'); return; } document.documentElement.dataset.theme = sessionStorage.getItem('ls-theme') || 'light'; } catch (e) {}
+    try { document.documentElement.dataset.theme = sessionStorage.getItem('ls-theme') || 'light'; } catch (e) {}
     this._alive = true; this._cleanup = [];
     this.reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.noGL = matchMedia('(hover: none) and (pointer: coarse)').matches; // su telefoni e tablet niente livello WebGL: immagini e pannelli restano nel DOM e scorrono insieme alla pagina
