@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link href="fonts/fonts.css" rel="stylesheet">
 <script src="js/lenis.min.js"></script>
-<script src="js/three.min.js"></script>
+<script>if(!matchMedia('(hover: none) and (pointer: coarse)').matches){var s=document.createElement('script');s.src='js/three.min.js';document.head.appendChild(s);}</script>
 <script>try{document.documentElement.dataset.theme=sessionStorage.getItem('ls-theme')||'light'}catch(e){}</script>
 <style>
 html[data-theme="dark"]{--ink:#f2f2f2;--bg:#0c0c0c;--panel:#1b1b1b;--logo-filter:invert(1);--knob:22px;--lt:#888;--dk:#f2f2f2;color-scheme:dark;}
@@ -299,6 +299,7 @@ class Component extends DCLogic {
     try { sessionStorage.setItem('ls-session', '1'); document.documentElement.dataset.theme = sessionStorage.getItem('ls-theme') || 'light'; } catch (e) {}
     this._alive = true; this._cleanup = [];
     this.reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.noGL = matchMedia('(hover: none) and (pointer: coarse)').matches; // su telefoni e tablet niente livello WebGL: immagini e pannelli restano nel DOM e scorrono insieme alla pagina
     this.setupEnter();
     this.setupMenu();
     this.fitLogos();
@@ -313,7 +314,7 @@ class Component extends DCLogic {
   on(t, e, f, o) { t.addEventListener(e, f, o); this._cleanup.push(() => t.removeEventListener(e, f, o)); }
   waitLibs(n) {
     if (!this._alive) return;
-    if ((window.THREE && window.Lenis) || n > 60) document.fonts.ready.then(() => this._alive && this.init());
+    if (((window.THREE || this.noGL) && window.Lenis) || n > 60) document.fonts.ready.then(() => this._alive && this.init());
     else setTimeout(() => this.waitLibs(n + 1), 100);
   }
   ink() { return document.documentElement.dataset.theme === 'dark' ? '#f2f2f2' : '#111'; }
@@ -420,7 +421,7 @@ class Component extends DCLogic {
   }
   init() {
     const root = this.rootRef.current; if (!root) return;
-    const T = window.THREE, reduce = this.reduce;
+    const T = this.noGL ? null : window.THREE, reduce = this.reduce;
     if (!reduce) this.setupRoll(root);
     let lenis = null;
     if (window.Lenis && !reduce) { lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true, wheelMultiplier: 1 }); this.lenis = lenis; }
