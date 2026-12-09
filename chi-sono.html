@@ -6,6 +6,9 @@
 <title>Chi sono — Lorenzo Selenati</title>
 <meta name="description" content="Lorenzo Selenati, UX/UI Designer con oltre 5 anni di esperienza in interfacce web e mobile, design system e handover allo sviluppo.">
 <link rel="canonical" href="https://www.lorenzoselenati.com/chi-sono">
+<link rel="alternate" hreflang="it" href="https://www.lorenzoselenati.com/chi-sono">
+<link rel="alternate" hreflang="en" href="https://www.lorenzoselenati.com/en/about">
+<link rel="alternate" hreflang="x-default" href="https://www.lorenzoselenati.com/chi-sono">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -118,6 +121,7 @@ html[data-theme="dark"]{--stage:#151515;--line2:#2a2a2a;--lbl:#9a9a9a;}
 @media (max-width:560px){.sw-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.sw-tile{flex-direction:column;align-items:flex-start;gap:12px;}.sw-tx b{font-size:17px;}}
 @media (prefers-reduced-motion:reduce){.sw-ic{transition:none;}}
 </style>
+<style>.nav-right{justify-self:end;display:flex;align-items:center;gap:36px;}.lang-switch{display:inline-flex;align-items:center;gap:6px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:.025em;text-transform:uppercase;color:#888;}.lang-switch a{color:#888;transition:color .3s;}.lang-switch a:hover,.lang-switch a[aria-current]{color:var(--ink,#111);}.lang-switch a:focus-visible{outline:2px solid var(--ink,#111);outline-offset:3px;border-radius:2px;}.sm-lang .lang-switch{font-size:16px;gap:10px;}@media (max-width:1100px){.nav-right{display:none !important;}}</style>
 </head>
 <body>
 <div data-dc-ref="rootRef" style="padding:0 5vw;font-family:'Inter',sans-serif;color:var(--ink,#111);background:var(--bg,#fff);transition:background .4s,color .4s;min-height:100vh;">
@@ -130,13 +134,13 @@ html[data-theme="dark"]{--stage:#151515;--line2:#2a2a2a;--lbl:#9a9a9a;}
       <a href="chi-sono" data-enter="240,40"><span data-roll="">Chi sono</span></a>
       <a href="contatti" data-enter="320,40"><span data-roll="">Contattami</span></a>
     </div>
-    <button data-dc-on="click:toggleTheme" class="nav-theme" aria-label="Attiva o disattiva il tema scuro" data-enter="320,40" style="all:unset;cursor:pointer;justify-self:end;display:flex;align-items:center;gap:10px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;">
+    <div class="nav-right"><span class="lang-switch" role="group" aria-label="Lingua"><a href="chi-sono" hreflang="it" lang="it" aria-current="true">IT</a><span aria-hidden="true">/</span><a href="en/about" hreflang="en" lang="en">EN</a></span><button data-dc-on="click:toggleTheme" class="nav-theme" aria-label="Attiva o disattiva il tema scuro" data-enter="320,40" style="all:unset;cursor:pointer;justify-self:end;display:flex;align-items:center;gap:10px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;">
       <span style="color:var(--lt,#111);transition:color .3s;">Chiaro</span>
       <span style="position:relative;width:44px;height:22px;border-radius:100px;background:var(--ink,#111);transition:background .3s;">
         <span style="position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--bg,#fff);transform:translateX(var(--knob,0px));transition:transform .45s cubic-bezier(.34,1.56,.64,1),background .3s;"></span>
       </span>
       <span style="color:var(--dk,#888);transition:color .3s;">Scuro</span>
-    </button>
+    </button></div>
     <button type="button" class="nav-burger" data-menu-btn="" aria-expanded="false" aria-controls="site-menu">Menu<span class="burger-ic" aria-hidden="true"><i></i><i></i></span></button>
   </nav>
 
@@ -153,7 +157,7 @@ html[data-theme="dark"]{--stage:#151515;--line2:#2a2a2a;--lbl:#9a9a9a;}
     </nav>
     <div class="sm-foot">
       <div class="sm-col"><span>Contatti</span><a href="mailto:selenati.lorenzo@gmail.com">selenati.lorenzo@gmail.com</a><a href="tel:+393911778609">+39 391 177 8609</a></div>
-      <div class="sm-col"><span>Social</span><a href="https://www.linkedin.com/in/lorenzo-selenati-a84012138/" target="_blank" rel="noopener">LinkedIn</a></div>
+      <div class="sm-col sm-lang"><span>Lingua</span><span class="lang-switch" role="group" aria-label="Lingua"><a href="chi-sono" hreflang="it" lang="it" aria-current="true">IT</a><span aria-hidden="true">/</span><a href="en/about" hreflang="en" lang="en">EN</a></span></div><div class="sm-col"><span>Social</span><a href="https://www.linkedin.com/in/lorenzo-selenati-a84012138/" target="_blank" rel="noopener">LinkedIn</a></div>
       <button data-dc-on="click:toggleTheme" aria-label="Attiva o disattiva il tema scuro" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;">
         <span style="color:var(--lt,#111);transition:color .3s;">Chiaro</span>
         <span style="position:relative;width:44px;height:22px;border-radius:100px;background:var(--ink,#111);transition:background .3s;">
@@ -186,7 +190,7 @@ html[data-theme="dark"]{--stage:#151515;--line2:#2a2a2a;--lbl:#9a9a9a;}
           <p style="margin:0;font-size:21px;line-height:1.4;letter-spacing:-0.01em;color:rgba(255,255,255,.8);text-wrap:pretty;">Faccio questo lavoro da prima che arrivasse l'intelligenza artificiale, e non la vedo come una nemica ma come un'alleata. Usata bene, mi aiuta a portare i progetti al loro pieno potenziale e a spingermi anche dove prima non riuscivo a eccellere.</p>
         </div>
       </div>
-      <a href="contatti" style="position:relative;align-self:flex-start;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:#888;background:#2a2a2a;border-radius:100px;padding:12px 20px;"><span data-roll="">Iniziamo un progetto ↗</span></a>
+      <div style="position:relative;align-self:flex-start;display:flex;flex-wrap:wrap;gap:10px;"><a href="contatti" style="position:relative;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:#888;background:#2a2a2a;border-radius:100px;padding:12px 20px;"><span data-roll="">Iniziamo un progetto ↗</span></a><a href="assets/cv-lorenzo-selenati.pdf" download="Lorenzo-Selenati-CV.pdf" target="_blank" rel="noopener" style="position:relative;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:#888;background:#2a2a2a;border-radius:100px;padding:12px 20px;"><span data-roll="">Scarica il curriculum ↓</span></a></div>
     </section>
     <div data-enter="50,25" style="position:relative;z-index:6;align-self:stretch;width:100%;min-height:min(100%,90vw);min-height:clamp(380px,44vw,100vh);border-radius:8px;overflow:clip;"><div data-webgl="img" data-tone="#3e6d7f" data-src="assets/chi-sono-mare-hd.jpg" role="img" aria-label="Lorenzo in barca con muta e bombola, pronto per un'immersione" style="position:absolute;inset:0;border-radius:8px;background:#3e6d7f url(assets/chi-sono-mare-hd.jpg) center/cover no-repeat;"></div><p style="position:absolute;left:0;right:0;bottom:0;margin:0;padding:140px clamp(24px,3vw,40px) clamp(24px,3vw,40px);background:linear-gradient(to top,rgba(0,0,0,.6) 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,0) 100%);color:#fff;font-weight:600;font-size:clamp(26px,2.6vw,40px);line-height:1.05;letter-spacing:-0.04em;text-wrap:balance;text-shadow:0 1px 12px rgba(0,0,0,.25);pointer-events:none;">Oltre al lavoro, amo sperimentare.</p></div>
   </div>

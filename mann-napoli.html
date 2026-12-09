@@ -6,6 +6,9 @@
 <title>MANN Napoli — Lorenzo Selenati</title>
 <meta name="description" content="L&#x27;app del Museo Archeologico Nazionale di Napoli, nell&#x27;ecosistema ecoMIC del Ministero della Cultura. Accompagna la visita sala per sala e, per ogni opera,…">
 <link rel="canonical" href="https://www.lorenzoselenati.com/mann-napoli">
+<link rel="alternate" hreflang="it" href="https://www.lorenzoselenati.com/mann-napoli">
+<link rel="alternate" hreflang="en" href="https://www.lorenzoselenati.com/en/mann-naples">
+<link rel="alternate" hreflang="x-default" href="https://www.lorenzoselenati.com/mann-napoli">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -150,6 +153,7 @@ html[data-menu="open"] .sm-links a:nth-child(4){transition-delay:.15s;}
 }
 @media (prefers-reduced-motion:reduce){.site-menu,.sm-links a,.burger-ic i{transition:none !important;}}
 </style>
+<style>.nav-right{justify-self:end;display:flex;align-items:center;gap:36px;}.lang-switch{display:inline-flex;align-items:center;gap:6px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:.025em;text-transform:uppercase;color:#888;}.lang-switch a{color:#888;transition:color .3s;}.lang-switch a:hover,.lang-switch a[aria-current]{color:var(--ink,#111);}.lang-switch a:focus-visible{outline:2px solid var(--ink,#111);outline-offset:3px;border-radius:2px;}.sm-lang .lang-switch{font-size:16px;gap:10px;}@media (max-width:1100px){.nav-right{display:none !important;}}</style>
 </head>
 <body>
 <div data-dc-ref="rootRef" style="padding:0 5vw;font-family:'Inter',sans-serif;color:var(--ink,#111);background:var(--bg,#fff);transition:background .4s,color .4s;min-height:100vh;">
@@ -162,13 +166,13 @@ html[data-menu="open"] .sm-links a:nth-child(4){transition-delay:.15s;}
       <a href="chi-sono" data-enter="240,40"><span data-roll="">Chi sono</span></a>
       <a href="contatti" data-enter="320,40"><span data-roll="">Contattami</span></a>
     </div>
-    <button data-dc-on="click:toggleTheme" class="nav-theme" aria-label="Attiva o disattiva il tema scuro" data-enter="320,40" style="all:unset;cursor:pointer;justify-self:end;display:flex;align-items:center;gap:10px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;">
+    <div class="nav-right"><span class="lang-switch" role="group" aria-label="Lingua"><a href="mann-napoli" hreflang="it" lang="it" aria-current="true">IT</a><span aria-hidden="true">/</span><a href="en/mann-naples" hreflang="en" lang="en">EN</a></span><button data-dc-on="click:toggleTheme" class="nav-theme" aria-label="Attiva o disattiva il tema scuro" data-enter="320,40" style="all:unset;cursor:pointer;justify-self:end;display:flex;align-items:center;gap:10px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;">
       <span style="color:var(--lt,#111);transition:color .3s;">Chiaro</span>
       <span style="position:relative;width:44px;height:22px;border-radius:100px;background:var(--ink,#111);transition:background .3s;">
         <span style="position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--bg,#fff);transform:translateX(var(--knob,0px));transition:transform .45s cubic-bezier(.34,1.56,.64,1),background .3s;"></span>
       </span>
       <span style="color:var(--dk,#888);transition:color .3s;">Scuro</span>
-    </button>
+    </button></div>
     <button type="button" class="nav-burger" data-menu-btn="" aria-expanded="false" aria-controls="site-menu">Menu<span class="burger-ic" aria-hidden="true"><i></i><i></i></span></button>
   </nav>
 
@@ -185,7 +189,7 @@ html[data-menu="open"] .sm-links a:nth-child(4){transition-delay:.15s;}
     </nav>
     <div class="sm-foot">
       <div class="sm-col"><span>Contatti</span><a href="mailto:selenati.lorenzo@gmail.com">selenati.lorenzo@gmail.com</a><a href="tel:+393911778609">+39 391 177 8609</a></div>
-      <div class="sm-col"><span>Social</span><a href="https://www.linkedin.com/in/lorenzo-selenati-a84012138/" target="_blank" rel="noopener">LinkedIn</a></div>
+      <div class="sm-col sm-lang"><span>Lingua</span><span class="lang-switch" role="group" aria-label="Lingua"><a href="mann-napoli" hreflang="it" lang="it" aria-current="true">IT</a><span aria-hidden="true">/</span><a href="en/mann-naples" hreflang="en" lang="en">EN</a></span></div><div class="sm-col"><span>Social</span><a href="https://www.linkedin.com/in/lorenzo-selenati-a84012138/" target="_blank" rel="noopener">LinkedIn</a></div>
       <button data-dc-on="click:toggleTheme" aria-label="Attiva o disattiva il tema scuro" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;">
         <span style="color:var(--lt,#111);transition:color .3s;">Chiaro</span>
         <span style="position:relative;width:44px;height:22px;border-radius:100px;background:var(--ink,#111);transition:background .3s;">
