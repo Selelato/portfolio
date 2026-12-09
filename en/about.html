@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Lorenzo Selenati</title>
+<meta name="description" content="Lorenzo Selenati, UX/UI Designer with over 5 years of experience in web and mobile interfaces, design systems and developer handover.">
+<link rel="canonical" href="https://www.lorenzoselenati.com/en/about">
+<link rel="alternate" hreflang="it" href="https://www.lorenzoselenati.com/chi-sono">
+<link rel="alternate" hreflang="en" href="https://www.lorenzoselenati.com/en/about">
+<link rel="alternate" hreflang="x-default" href="https://www.lorenzoselenati.com/chi-sono">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lorenzo Selenati">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="About — Lorenzo Selenati">
+<meta property="og:description" content="Lorenzo Selenati, UX/UI Designer with over 5 years of experience in web and mobile interfaces, design systems and developer handover.">
+<meta property="og:url" content="https://www.lorenzoselenati.com/en/about">
+<meta property="og:image" content="https://www.lorenzoselenati.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link href="../fonts/fonts.css" rel="stylesheet">
+<script src="../js/lenis.min.js"></script>
+<script>if(!matchMedia('(hover: none) and (pointer: coarse)').matches){var s=document.createElement('script');s.src='../js/three.min.js';document.head.appendChild(s);}</script>
+<script>try{document.documentElement.dataset.theme=sessionStorage.getItem('ls-theme')||'light'}catch(e){}</script>
+<style>
+html[data-theme="dark"]{--ink:#f2f2f2;--bg:#0c0c0c;--panel:#1b1b1b;--logo-filter:invert(1);--knob:22px;--lt:#888;--dk:#f2f2f2;color-scheme:dark;}
+html,body{margin:0;background:var(--bg,#fff);color:var(--ink,#111);transition:background .4s;}
+body{overflow-x:clip;-webkit-font-smoothing:antialiased;font-family:'Inter',sans-serif;}
+a{color:inherit;text-decoration:none;}
+a:hover{color:inherit;}
+html.lenis,html.lenis body{height:auto;}
+.lenis.lenis-smooth{scroll-behavior:auto !important;}
+.lenis.lenis-stopped{overflow:clip;}
+.lenis.lenis-smooth iframe{pointer-events:none;}
+
+.mt-sec{margin-top:150px;}
+.mt-grid{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:mt;}
+.mt-card{position:relative;z-index:6;display:flex;flex-direction:column;gap:14px;padding:24px 22px 26px;border-radius:8px;background:var(--stage);min-width:0;color:var(--ink,#111);}
+.mt-card b{display:block;font-size:56px;font-weight:600;letter-spacing:-.05em;line-height:.9;}
+.mt-card h3{margin:18px 0 0;font-size:21px;font-weight:600;letter-spacing:-.015em;line-height:1.2;}
+.mt-card p{margin:0;font-size:16px;line-height:1.5;color:var(--mute);text-wrap:pretty;}
+.mt-card.hl{background:#111;color:#fff;}
+.mt-card.hl p{color:rgba(255,255,255,.75);}
+.mt-card.hl .mt-tag{display:inline-flex;align-self:flex-start;height:24px;padding:0 10px;align-items:center;border-radius:100px;background:#fff;color:#111;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:12px;letter-spacing:.025em;text-transform:uppercase;}
+html[data-theme="dark"] .mt-card.hl{background:#f2f2f2;color:#111;}
+html[data-theme="dark"] .mt-card.hl p{color:rgba(0,0,0,.7);}
+html[data-theme="dark"] .mt-card.hl .mt-tag{background:#111;color:#fff;}
+@media (max-width:1100px){.mt-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.mt-card.hl{grid-column:span 2;}}
+@media (max-width:560px){.mt-grid{grid-template-columns:1fr;}.mt-card.hl{grid-column:auto;}}
+/* ---- header responsive + menu ---- */
+.nav-burger{display:none !important;}
+.site-menu{position:fixed;inset:0;z-index:100;box-sizing:border-box;padding:30px 5vw 40px;display:flex;flex-direction:column;background:var(--bg,#fff);color:var(--ink,#111);visibility:hidden;opacity:0;transition:opacity .35s ease,visibility 0s linear .35s;overflow-y:auto;overscroll-behavior:contain;}
+html[data-menu="open"] .site-menu{visibility:visible;opacity:1;transition:opacity .35s ease,visibility 0s;}
+html[data-menu="open"],html[data-menu="open"] body{overflow:hidden;}
+.sm-top{display:flex;justify-content:space-between;align-items:center;gap:20px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:.025em;line-height:1.6;text-transform:uppercase;color:#888;}
+.sm-close,.nav-burger{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:44px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:.025em;text-transform:uppercase;color:var(--ink,#111);}
+.burger-ic{position:relative;width:22px;height:12px;display:inline-block;}
+.burger-ic i{position:absolute;left:0;right:0;height:2px;border-radius:2px;background:currentColor;transition:transform .45s cubic-bezier(.34,1.56,.64,1);}
+.burger-ic i:first-child{top:0;}
+.burger-ic i:last-child{bottom:0;}
+.sm-close .burger-ic i:first-child{top:5px;transform:rotate(45deg);}
+.sm-close .burger-ic i:last-child{bottom:5px;transform:rotate(-45deg);}
+.nav-burger:focus-visible,.sm-close:focus-visible,.sm-links a:focus-visible,.sm-foot a:focus-visible{outline:2px solid var(--ink,#111);outline-offset:4px;border-radius:4px;}
+.sm-links{margin:auto 0;padding:48px 0;display:flex;flex-direction:column;}
+.sm-links a{display:flex;align-items:baseline;gap:16px;padding:6px 0;border-bottom:1px solid var(--line2,#e2e2e2);font-family:'Inter',sans-serif;font-weight:600;font-size:clamp(44px,11vw,112px);line-height:1;letter-spacing:-.055em;color:var(--ink,#111);text-decoration:none;opacity:0;transform:translateY(28px);transition:opacity .5s ease,transform .6s cubic-bezier(.16,1,.3,1);}
+.sm-links a:first-child{border-top:1px solid var(--line2,#e2e2e2);}
+.sm-links a[aria-current="page"]{color:#888;}
+.sm-i{flex:none;width:2.2em;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:.025em;color:#888;}
+.sm-n{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:.025em;color:#888;align-self:flex-start;margin-top:.6em;}
+html[data-menu="open"] .sm-links a{opacity:1;transform:none;}
+html[data-menu="open"] .sm-links a:nth-child(2){transition-delay:.05s;}
+html[data-menu="open"] .sm-links a:nth-child(3){transition-delay:.1s;}
+html[data-menu="open"] .sm-links a:nth-child(4){transition-delay:.15s;}
+.sm-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 40px;}
+.sm-col{display:flex;flex-direction:column;gap:6px;}
+.sm-col span{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:.025em;text-transform:uppercase;color:#888;}
+.sm-col a{font-size:19px;line-height:1.4;letter-spacing:-.01em;color:var(--ink,#111);text-decoration:none;}
+@media (max-width:1100px){
+  .site-nav{grid-template-columns:1fr auto !important;}
+  .nav-links,.nav-theme{display:none !important;}
+  .nav-burger{display:flex !important;justify-self:end;}
+}
+@media (max-width:700px){
+  .pg-eyebrow,.pg-title,.pg-intro{text-align:left !important;}
+  .pg-intro{margin-left:0 !important;margin-right:0 !important;}
+  .pg-title{font-size:clamp(44px,15vw,96px) !important;white-space:normal !important;line-height:.92 !important;text-wrap:balance;}
+  .pg-logo [data-logo-text]{font-size:clamp(44px,15vw,96px) !important;white-space:normal !important;line-height:.92 !important;display:block !important;}
+  .pg-intro-row{flex-direction:column;align-items:flex-start;}
+  .pg-intro-row p{text-align:left !important;}
+}
+@media (prefers-reduced-motion:reduce){.site-menu,.sm-links a,.burger-ic i{transition:none !important;}}
+
+:root{--stage:#F5F7F8;--line2:#e2e2e2;--lbl:#6b6b6b;}
+html[data-theme="dark"]{--stage:#151515;--line2:#2a2a2a;--lbl:#9a9a9a;}
+.sw-sec{margin-top:150px;}
+.sw-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px 40px;}
+.sw-lbl,.sw-gl{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:.025em;line-height:1.6;text-transform:uppercase;color:var(--lbl);}
+.sw-lbl{flex:1 1 200px;}
+.sw-statement{flex:0 1 880px;margin:0;font-size:clamp(26px,3vw,42px);line-height:1.2;letter-spacing:-.025em;font-weight:500;text-wrap:pretty;}
+.sw-statement span{color:#888;}
+.sw-grp{margin-top:56px;}
+.sw-gl{display:flex;align-items:baseline;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line2);}
+.sw-gl i{font-style:normal;color:#888;}
+.sw-grid{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+@media (max-width:1000px){.sw-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.sw-tile{position:relative;z-index:6;display:flex;align-items:center;gap:14px;padding:14px 16px 14px 14px;border-radius:8px;background:var(--stage);min-width:0;}
+.sw-ic{flex:none;width:48px;height:48px;border-radius:11px;display:grid;place-items:center;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);transition:transform .45s cubic-bezier(.34,1.56,.64,1);}
+.sw-tile:hover .sw-ic{transform:scale(1.08);}
+.sw-ic svg{display:block;width:28px;height:28px;}
+.sw-ic.mid svg{width:34px;height:34px;}
+.sw-ic.full{background:none;box-shadow:none;}
+.sw-ic.full svg{width:48px;height:48px;}
+.sw-ic.dk{background:#111;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);}
+.sw-ic img{display:block;width:32px;height:32px;object-fit:contain;}
+.sw-tx{min-width:0;display:flex;flex-direction:column;gap:3px;}
+.sw-tx b{font-size:19px;font-weight:600;letter-spacing:-.015em;line-height:1.2;}
+.sw-tx small{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:12px;letter-spacing:.025em;line-height:1.4;text-transform:uppercase;color:var(--lbl);}
+@media (max-width:560px){.sw-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.sw-tile{flex-direction:column;align-items:flex-start;gap:12px;}.sw-tx b{font-size:17px;}}
+@media (prefers-reduced-motion:reduce){.sw-ic{transition:none;}}
+</style>
+<style>.nav-right{justify-self:end;display:flex;align-items:center;gap:36px;}.lang-switch{display:inline-flex;align-items:center;gap:6px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:.025em;text-transform:uppercase;color:#888;}.lang-switch a{color:#888;transition:color .3s;}.lang-switch a:hover,.lang-switch a[aria-current]{color:var(--ink,#111);}.lang-switch a:focus-visible{outline:2px solid var(--ink,#111);outline-offset:3px;border-radius:2px;}.sm-lang .lang-switch{font-size:16px;gap:10px;}@media (max-width:1100px){.nav-right{display:none !important;}}</style>
+</head>
+<body>
+<div data-dc-ref="rootRef" style="padding:0 5vw;font-family:'Inter',sans-serif;color:var(--ink,#111);background:var(--bg,#fff);transition:background .4s,color .4s;min-height:100vh;">
+
+  <nav class="site-nav" style="padding-top:30px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:#888;">
+    <a href="./" data-enter="0,40" style="justify-self:start;"><span data-roll="">Lorenzo Selenati</span></a>
+    <div class="nav-links" style="display:flex;gap:75px;flex-wrap:wrap;justify-content:center;">
+      <a href="./" data-enter="80,40"><span data-roll="">Home</span></a>
+      <a href="projects" data-enter="160,40"><span data-roll="">Projects(9)</span></a>
+      <a href="about" data-enter="240,40"><span data-roll="">About</span></a>
+      <a href="contact" data-enter="320,40"><span data-roll="">Contact</span></a>
+    </div>
+    <div class="nav-right"><span class="lang-switch" role="group" aria-label="Language"><a href="../chi-sono" hreflang="it" lang="it">IT</a><span aria-hidden="true">/</span><a href="about" hreflang="en" lang="en" aria-current="true">EN</a></span><button data-dc-on="click:toggleTheme" class="nav-theme" aria-label="Toggle dark theme" data-enter="320,40" style="all:unset;cursor:pointer;justify-self:end;display:flex;align-items:center;gap:10px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;">
+      <span style="color:var(--lt,#111);transition:color .3s;">Light</span>
+      <span style="position:relative;width:44px;height:22px;border-radius:100px;background:var(--ink,#111);transition:background .3s;">
+        <span style="position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--bg,#fff);transform:translateX(var(--knob,0px));transition:transform .45s cubic-bezier(.34,1.56,.64,1),background .3s;"></span>
+      </span>
+      <span style="color:var(--dk,#888);transition:color .3s;">Dark</span>
+    </button></div>
+    <button type="button" class="nav-burger" data-menu-btn="" aria-expanded="false" aria-controls="site-menu">Menu<span class="burger-ic" aria-hidden="true"><i></i><i></i></span></button>
+  </nav>
+
+  <div class="site-menu" id="site-menu" data-menu="" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="sm-top">
+      <a href="./" style="color:#888;text-decoration:none;">Lorenzo Selenati</a>
+      <button type="button" class="sm-close" data-menu-close="" aria-label="Close menu">Close<span class="burger-ic" aria-hidden="true"><i></i><i></i></span></button>
+    </div>
+    <nav class="sm-links" aria-label="Main menu">
+      <a href="./"><span class="sm-i">01</span><span data-roll="">Home</span></a>
+      <a href="projects"><span class="sm-i">02</span><span data-roll="">Projects</span><sup class="sm-n">9</sup></a>
+      <a href="about" aria-current="page"><span class="sm-i">03</span><span data-roll="">About</span></a>
+      <a href="contact"><span class="sm-i">04</span><span data-roll="">Contact</span></a>
+    </nav>
+    <div class="sm-foot">
+      <div class="sm-col"><span>Contact</span><a href="mailto:selenati.lorenzo@gmail.com">selenati.lorenzo@gmail.com</a><a href="tel:+393911778609">+39 391 177 8609</a></div>
+      <div class="sm-col sm-lang"><span>Language</span><span class="lang-switch" role="group" aria-label="Language"><a href="../chi-sono" hreflang="it" lang="it">IT</a><span aria-hidden="true">/</span><a href="about" hreflang="en" lang="en" aria-current="true">EN</a></span></div><div class="sm-col"><span>Social</span><a href="https://www.linkedin.com/in/lorenzo-selenati-a84012138/" target="_blank" rel="noopener">LinkedIn</a></div>
+      <button data-dc-on="click:toggleTheme" aria-label="Toggle dark theme" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;">
+        <span style="color:var(--lt,#111);transition:color .3s;">Light</span>
+        <span style="position:relative;width:44px;height:22px;border-radius:100px;background:var(--ink,#111);transition:background .3s;">
+          <span style="position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--bg,#fff);transform:translateX(var(--knob,0px));transition:transform .45s cubic-bezier(.34,1.56,.64,1),background .3s;"></span>
+        </span>
+        <span style="color:var(--dk,#888);transition:color .3s;">Dark</span>
+      </button>
+    </div>
+  </div>
+
+
+  <div class="pg-logo" data-logo="" data-enter="150,25" style="position:relative;margin-top:105px;">
+    <div data-logo-text="" style="display:inline-block;font-family:'Inter',sans-serif;font-weight:600;font-size:11.2vw;line-height:0.8;letter-spacing:-0.06em;white-space:nowrap;color:var(--ink,#111);">Hi, I'm Lorenzo</div>
+  </div>
+
+  <div class="pg-intro-row" data-enter="250,25" style="margin-top:65px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 40px;font-size:21px;line-height:1.333;letter-spacing:-0.01em;color:#888;">
+    <p style="margin:0;text-wrap:pretty;">Based in <span style="color:var(--ink,#111);">Rome</span>, I also work<br><span style="color:var(--ink,#111);">remotely</span> with teams in Italy and <span style="color:var(--ink,#111);">abroad</span>.</p>
+    <p style="margin:0;text-align:right;text-wrap:pretty;">I combine a <span style="color:var(--ink,#111);">visual sensibility</span><br>with an <span style="color:var(--ink,#111);">analytical</span> QA approach.</p>
+  </div>
+
+  <div style="margin-top:64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:10px;">
+    <section data-enter="0,25" style="position:relative;z-index:6;border-radius:8px;padding:40px;box-sizing:border-box;color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:40px;">
+      <div data-webgl="panel" style="position:absolute;inset:0;border-radius:8px;background:var(--panel,#111);"></div>
+      <div style="position:relative;display:flex;flex-direction:column;gap:10px;">
+        <span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:#888;">Bio</span>
+        <div style="display:flex;flex-direction:column;gap:28px;max-width:560px;">
+          <p style="margin:0;font-size:21px;line-height:1.4;letter-spacing:-0.01em;color:rgba(255,255,255,.8);text-wrap:pretty;">I'm a UX/UI Designer with over 5 years of experience creating modern, accessible and scalable digital interfaces for complex web and mobile ecosystems. I focus mainly on Design Systems in Figma and on making the handover to development teams seamless.</p>
+          <p style="margin:0;font-size:21px;line-height:1.4;letter-spacing:-0.01em;color:rgba(255,255,255,.8);text-wrap:pretty;">Many of my projects come from the social and cultural sectors: museums and heritage for the ecoMIC ecosystem of the Italian Ministry of Culture, schools with a platform for teaching English, and Italian for people arriving from other countries with an app designed even for those who read very little. Here, accessibility and clarity aren't extras: they're part of the service.</p>
+          <p style="margin:0;font-size:21px;line-height:1.4;letter-spacing:-0.01em;color:rgba(255,255,255,.8);text-wrap:pretty;">I come from software testing and QA: that's where my analytical, detail-oriented approach comes from, aiming for consistent layouts and user flows without inconsistencies. Alongside that, I work as a 3D Artist, trained at AIV, creating game-ready assets for mobile.</p>
+          <p style="margin:0;font-size:21px;line-height:1.4;letter-spacing:-0.01em;color:rgba(255,255,255,.8);text-wrap:pretty;">I've been doing this work since before artificial intelligence arrived, and I don't see it as an enemy but as an ally. Used well, it helps me bring projects to their full potential and push myself into areas where I couldn't excel before.</p>
+        </div>
+      </div>
+      <div style="position:relative;align-self:flex-start;display:flex;flex-wrap:wrap;gap:10px;"><a href="contact" style="position:relative;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:#888;background:#2a2a2a;border-radius:100px;padding:12px 20px;"><span data-roll="">Start a project ↗</span></a><a href="../assets/cv-lorenzo-selenati-en.pdf" download="Lorenzo-Selenati-CV-EN.pdf" target="_blank" rel="noopener" style="position:relative;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:#888;background:#2a2a2a;border-radius:100px;padding:12px 20px;"><span data-roll="">Download CV ↓</span></a></div>
+    </section>
+    <div data-enter="50,25" style="position:relative;z-index:6;align-self:stretch;width:100%;min-height:min(100%,90vw);min-height:clamp(380px,44vw,100vh);border-radius:8px;overflow:clip;"><div data-webgl="img" data-tone="#3e6d7f" data-src="../assets/chi-sono-mare-hd.jpg" role="img" aria-label="Lorenzo on a boat in a wetsuit with a tank, ready for a dive" style="position:absolute;inset:0;border-radius:8px;background:#3e6d7f url(../assets/chi-sono-mare-hd.jpg) center/cover no-repeat;"></div><p style="position:absolute;left:0;right:0;bottom:0;margin:0;padding:140px clamp(24px,3vw,40px) clamp(24px,3vw,40px);background:linear-gradient(to top,rgba(0,0,0,.6) 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,0) 100%);color:#fff;font-weight:600;font-size:clamp(26px,2.6vw,40px);line-height:1.05;letter-spacing:-0.04em;text-wrap:balance;text-shadow:0 1px 12px rgba(0,0,0,.25);pointer-events:none;">Beyond work, I love to experiment.</p></div>
+  </div>
+  <section data-enter="0,25" style="position:relative;z-index:6;margin-top:10px;border-radius:8px;padding:40px;box-sizing:border-box;display:flex;flex-direction:column;gap:48px;color:#fff;">
+    <div data-webgl="panel" style="position:absolute;inset:0;border-radius:8px;background:var(--panel,#111);"></div>
+    <div style="position:relative;display:flex;flex-wrap:wrap;gap:30px 40px;">
+      <div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:10px;">
+        <span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:#888;">Experience</span>
+        <div style="max-width:640px;display:flex;flex-direction:column;border-top:1px solid #2a2a2a;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 20px;padding:6px 0;border-bottom:1px solid #2a2a2a;"><span style="flex:1 0 260px;font-size:21px;line-height:1.333;letter-spacing:-0.01em;color:#fff;">UX/UI Designer · Upthere</span><span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:rgba(255,255,255,.8);">Mar 2026 — Present</span></div>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 20px;padding:6px 0;border-bottom:1px solid #2a2a2a;"><span style="flex:1 0 260px;font-size:21px;line-height:1.333;letter-spacing:-0.01em;color:#fff;">Freelance UX/UI Designer · Orpheo Group</span><span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:rgba(255,255,255,.8);">Jan 2026 — Present</span></div>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 20px;padding:6px 0;border-bottom:1px solid #2a2a2a;"><span style="flex:1 0 260px;font-size:21px;line-height:1.333;letter-spacing:-0.01em;color:#fff;">QA Tester &amp; UX Designer · Argos Multilingual</span><span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:rgba(255,255,255,.8);">Nov 2024 — Present</span></div>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 20px;padding:6px 0;border-bottom:1px solid #2a2a2a;"><span style="flex:1 0 260px;font-size:21px;line-height:1.333;letter-spacing:-0.01em;color:#fff;">UX/UI Designer &amp; 3D Artist · Movie Logic</span><span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:rgba(255,255,255,.8);">May 2022 — Jan 2026</span></div>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 20px;padding:6px 0;border-bottom:1px solid #2a2a2a;"><span style="flex:1 0 260px;font-size:21px;line-height:1.333;letter-spacing:-0.01em;color:#fff;">QA Tester · Movie Logic</span><span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:rgba(255,255,255,.8);">May 2022 — Jan 2026</span></div>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 20px;padding:6px 0;border-bottom:1px solid #2a2a2a;"><span style="flex:1 0 260px;font-size:21px;line-height:1.333;letter-spacing:-0.01em;color:#fff;">UX Designer · Yonder (Game Studio)</span><span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:rgba(255,255,255,.8);">Apr 2021 — May 2022</span></div>
+        </div>
+      </div>
+      <div style="flex:0 0 240px;display:flex;flex-direction:column;gap:10px;">
+        <span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:#888;">UX/UI</span>
+        <div style="display:flex;flex-direction:column;font-size:21px;line-height:1.333;letter-spacing:-0.01em;">
+          <span>Design System</span><span>Wireframing</span><span>User Flows</span><span>Prototyping</span><span>Accessibility (WCAG)</span><span>Heuristic Evaluation</span><span>UX Audit</span>
+        </div>
+      </div>
+      <div style="flex:0 0 262px;display:flex;flex-direction:column;gap:10px;">
+        <span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:#888;">3D &amp; QA</span>
+        <div style="display:flex;flex-direction:column;font-size:21px;line-height:1.333;letter-spacing:-0.01em;">
+          <span>Low-poly modeling</span><span>Retopology</span><span>Game-ready assets</span><span>Digital sculpting</span><span>Manual &amp; Regression Testing</span><span>Localization QA</span>
+        </div>
+      </div>
+    </div>
+    <div style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:30px 40px;padding-top:40px;border-top:1px solid #2a2a2a;">
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:#888;">Education</span>
+        <div style="display:flex;flex-direction:column;gap:2px;"><span style="font-size:21px;line-height:1.333;letter-spacing:-0.01em;">3D Artist — AIV</span><span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:rgba(255,255,255,.8);">Oct 2022 — Jul 2025</span></div>
+        <div style="display:flex;flex-direction:column;gap:2px;"><span style="font-size:21px;line-height:1.333;letter-spacing:-0.01em;">IT Technician Diploma — ITIS E. Fermi</span><span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:rgba(255,255,255,.8);">2011 — 2016</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:#888;">Certifications</span>
+        <div style="display:flex;flex-direction:column;gap:2px;"><span style="font-size:21px;line-height:1.333;letter-spacing:-0.01em;">QA Tester Certification — Clariter Group</span><span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:rgba(255,255,255,.8);">Sep 2019</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:#888;">Languages</span>
+        <div style="display:flex;flex-direction:column;font-size:21px;line-height:1.333;letter-spacing:-0.01em;"><span>Italian — native</span><span>English — B2</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:#888;">Volunteering</span>
+        <div style="display:flex;flex-direction:column;gap:2px;"><span style="font-size:21px;line-height:1.333;letter-spacing:-0.01em;">Universal Civil Service — Italian Red Cross</span><span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:rgba(255,255,255,.8);">2021 — 2022</span></div>
+      </div>
+    </div>
+    <a href="projects" style="position:relative;align-self:flex-start;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:#888;"><span data-roll="">See my work →</span></a>
+  </section>
+
+
+
+  <section class="mt-sec" aria-labelledby="mt-title">
+    <div class="sw-head" data-enter="0,25">
+      <span class="sw-lbl" id="mt-title">How I work</span>
+      <p class="sw-statement">I spend my life testing apps, for work and in my free time. <span>I follow closely how they evolve, starting with Apple's keynotes, which for me remain the benchmark for user experience, then Google, Samsung and Xiaomi.</span></p>
+    </div>
+    <ol class="mt-grid" aria-label="The stages of my work">
+      <li class="mt-card" data-enter="0,25"><div data-webgl="panel" data-host="" data-color="#F5F7F8" data-color-dark="#151515" aria-hidden="true" style="position:absolute;inset:0;z-index:-1;border-radius:inherit;background:inherit;"></div><b>01</b><h3>Research</h3><p>On a project from scratch, I spend the first days on research: what it could become, what works and what people like. And I'm already thinking about the developers I'll be working closely with: I look for solutions they can build without hating me.</p></li>
+      <li class="mt-card" data-enter="40,25"><div data-webgl="panel" data-host="" data-color="#F5F7F8" data-color-dark="#151515" aria-hidden="true" style="position:absolute;inset:0;z-index:-1;border-radius:inherit;background:inherit;"></div><b>02</b><h3>First, I live it</h3><p>If the platform already exists, I want to live it first: I use it, explore every corner and understand it. Only then do I move on to visual research.</p></li>
+      <li class="mt-card" data-enter="80,25"><div data-webgl="panel" data-host="" data-color="#F5F7F8" data-color-dark="#151515" aria-hidden="true" style="position:absolute;inset:0;z-index:-1;border-radius:inherit;background:inherit;"></div><b>03</b><h3>Prototype</h3><p>After a couple of drafts, I package everything into a prototype and bring it to the client.</p></li>
+      <li class="mt-card hl" data-enter="120,25"><div data-webgl="panel" data-host="" data-color="#111111" data-color-dark="#F2F2F2" aria-hidden="true" style="position:absolute;inset:0;z-index:-1;border-radius:inherit;background:inherit;"></div><b>04</b><span class="mt-tag">The heart of the work</span><h3>Feedback</h3><p>It's the most important step: I live on feedback. After the client, I ask colleagues and, when the project allows, I interview randomly chosen users.</p></li>
+      <li class="mt-card" data-enter="160,25"><div data-webgl="panel" data-host="" data-color="#F5F7F8" data-color-dark="#151515" aria-hidden="true" style="position:absolute;inset:0;z-index:-1;border-radius:inherit;background:inherit;"></div><b>05</b><h3>All the way to production</h3><p>I gather feedback, fix and refine all the way to production, checking that development stays true to the design.</p></li>
+    </ol>
+  </section>
+
+  <section class="sw-sec" aria-labelledby="sw-title">
+    <div class="sw-head" data-enter="0,25">
+      <span class="sw-lbl" id="sw-title">Software</span>
+      <p class="sw-statement">The tools I work with every day, <span>from wireframe to prototype, from 3D asset to game engine.</span></p>
+    </div>
+    <div class="sw-grp">
+      <span class="sw-gl" data-enter="0,25">UX/UI <i>07</i></span>
+      <ul class="sw-grid" aria-label="UX/UI software">
+        <li class="sw-tile" data-enter="0,25"><div data-webgl="panel" data-host="" data-color="#F5F7F8" data-color-dark="#151515" aria-hidden="true" style="position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--stage);"></div><span class="sw-ic" aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 54 80" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#lg1-clip0_912_3)"><path d="M13.3333 80.0002C20.6933 80.0002 26.6667 74.0268 26.6667 66.6668V53.3335H13.3333C5.97333 53.3335 0 59.3068 0 66.6668C0 74.0268 5.97333 80.0002 13.3333 80.0002Z" fill="#0ACF83"/><path d="M0 39.9998C0 32.6398 5.97333 26.6665 13.3333 26.6665H26.6667V53.3332H13.3333C5.97333 53.3332 0 47.3598 0 39.9998Z" fill="#A259FF"/><path d="M0 13.3333C0 5.97333 5.97333 0 13.3333 0H26.6667V26.6667H13.3333C5.97333 26.6667 0 20.6933 0 13.3333Z" fill="#F24E1E"/><path d="M26.6667 0H40.0001C47.3601 0 53.3334 5.97333 53.3334 13.3333C53.3334 20.6933 47.3601 26.6667 40.0001 26.6667H26.6667V0Z" fill="#FF7262"/><path d="M53.3334 39.9998C53.3334 47.3598 47.3601 53.3332 40.0001 53.3332C32.6401 53.3332 26.6667 47.3598 26.6667 39.9998C26.6667 32.6398 32.6401 26.6665 40.0001 26.6665C47.3601 26.6665 53.3334 32.6398 53.3334 39.9998Z" fill="#1ABCFE"/></g><defs><clipPath id="lg1-clip0_912_3"><rect width="53.3333" height="80" fill="white"/></clipPath></defs></svg></span><span class="sw-tx"><b>Figma</b><small>UI and design systems</small></span></li><li class="sw-tile" data-enter="40,25"><div data-webgl="panel" data-host="" data-color="#F5F7F8" data-color-dark="#151515" aria-hidden="true" style="position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--stage);"></div><span class="sw-ic full" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 240 234"><path fill="#470137" d="M42.5 0h155C221 0 240 19 240 42.5v149c0 23.5-19 42.5-42.5 42.5h-155C19 234 0 215 0 191.5v-149C0 19 19 0 42.5 0z"/><path fill="#ff61f6" d="m126.2 61.5-30 49.5 32 52.5c.2.4.3.8.2 1.2-.1.4-.5.1-1.1.2h-22.9c-1.6 0-2.7-.1-3.4-1.1-2.1-4.2-4.3-8.3-6.4-12.5-2.1-4.1-4.4-8.3-6.8-12.6-2.4-4.3-4.8-8.6-7.2-13h-.2c-2.1 4.3-4.4 8.6-6.7 12.9-2.3 4.3-4.6 8.6-6.8 12.8-2.3 4.2-4.6 8.5-6.9 12.6-.4 1-1.2 1.1-2.3 1.1h-22c-.4 0-.7.2-.7-.3-.1-.4 0-.8.2-1.1l31.1-51L36 61.4c-.3-.4-.4-.8-.2-1 .2-.3.6-.4 1-.4h22.7c.5 0 1 .1 1.4.2.4.2.7.5 1 .9 1.9 4.3 4.1 8.6 6.4 12.9 2.4 4.3 4.7 8.5 7.2 12.7 2.4 4.2 4.6 8.4 6.7 12.7h.2c2.1-4.4 4.3-8.7 6.5-12.9 2.2-4.2 4.5-8.4 6.8-12.6 2.3-4.2 4.5-8.5 6.7-12.6.1-.4.3-.8.6-1 .4-.2.8-.3 1.3-.2h21.1c.5-.1 1 .2 1.1.7.1.1-.1.5-.3.7zM172.4 167c-7.4.1-14.8-1.4-21.5-4.5-6.3-2.9-11.5-7.7-15.1-13.6-3.7-6.1-5.5-13.7-5.5-22.8-.1-7.4 1.8-14.7 5.5-21.1 3.8-6.5 9.3-11.9 15.9-15.5 7-3.9 15.4-5.8 25.3-5.8.5 0 1.2 0 2.1.1.9.1 1.9.1 3.1.2V52.4c0-.7.3-1.1 1-1.1h20.3c.5-.1.9.3 1 .7v95.4c0 1.8.1 3.8.2 6 .2 2.1.3 4.1.4 5.8 0 .7-.3 1.3-1 1.6-5.2 2.2-10.7 3.8-16.3 4.8-5.1.9-10.2 1.4-15.4 1.4zm9.8-20v-44c-.9-.2-1.8-.4-2.7-.5-1.1-.1-2.2-.2-3.3-.2-3.9 0-7.8.8-11.3 2.6-3.4 1.7-6.3 4.2-8.5 7.4s-3.3 7.5-3.3 12.7c-.1 3.5.5 7 1.7 10.3 1 2.7 2.5 5.1 4.5 7.1 1.9 1.8 4.2 3.2 6.8 4 2.7.9 5.5 1.3 8.3 1.3 1.5 0 2.9-.1 4.2-.2 1.3.1 2.4-.1 3.6-.5z"/></svg></span><span class="sw-tx"><b>Adobe XD</b><small>Prototypes</small></span></li><li class="sw-tile" data-enter="80,25"><div data-webgl="panel" data-host="" data-color="#F5F7F8" data-color-dark="#151515" aria-hidden="true" style="position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--stage);"></div><span class="sw-ic" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 232"><path fill="#fdb300" d="M128 0L55.855 7.628L0 82.607l128 149.055L256 82.607L200.146 7.628z"/><path fill="#eb6c00" d="m0 82.608l128 149.054L51.846 82.608zm204.153 0L128 231.662L255.999 82.608z"/><path fill="#fdad00" d="M51.846 82.608L128 231.662l76.154-149.054z"/><path fill="#fdd231" d="m55.855 7.628l-4.009 74.979L128 0zm148.298 74.98l-4.008-74.98L128 .001z"/><path fill="#fdad00" d="M204.154 82.608h51.845l-55.854-74.98zM0 82.608h51.846l4.009-74.98z"/><path fill="#feeeb7" d="M128 0L51.846 82.607h152.308z"/></svg></span><span class="sw-tx"><b>Sketch</b><small>UI</small></span></li><li class="sw-tile" data-enter="120,25"><div data-webgl="panel" data-host="" data-color="#F5F7F8" data-color-dark="#151515" aria-hidden="true" style="position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--stage);"></div><span class="sw-ic full" aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 83 80" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#lg4-clip0_906_1855)"><path d="M67.5214 0H14.5299C6.50526 0 0 6.50526 0 14.5299V65.4701C0 73.4947 6.50526 80 14.5299 80H67.5214C75.546 80 82.0513 73.4947 82.0513 65.4701V14.5299C82.0513 6.50526 75.546 0 67.5214 0Z" fill="#001E36"/><path d="M18.4758 56.1007V20.9284C18.4758 20.6721 18.5859 20.5431 18.8061 20.5431C19.3926 20.5431 19.928 20.5345 20.7357 20.5156C21.5425 20.4975 22.414 20.4792 23.3502 20.4606C24.286 20.4424 25.2768 20.4241 26.3226 20.4055C27.3683 20.3874 28.4049 20.3783 29.4324 20.3779C32.2207 20.3779 34.5692 20.7265 36.4778 21.4238C38.1996 22.0062 39.7697 22.9651 41.074 24.2309C42.1797 25.3281 43.0341 26.6521 43.5784 28.1115C44.0933 29.5318 44.3542 31.0316 44.3491 32.5424C44.3491 35.4786 43.6702 37.9005 42.3125 39.808C40.9458 41.7235 39.0247 43.1739 36.8082 43.9638C34.4964 44.8264 31.9274 45.1189 29.1022 45.1189C28.2946 45.1189 27.7258 45.1098 27.3958 45.0914C27.0656 45.0733 26.5703 45.0641 25.9098 45.0639V56.0457C25.9194 56.113 25.9132 56.1816 25.8917 56.2461C25.8702 56.3106 25.834 56.3692 25.7859 56.4172C25.7378 56.4653 25.6792 56.5015 25.6147 56.523C25.5502 56.5445 25.4816 56.5507 25.4143 56.5411H18.8611C18.604 56.5411 18.4758 56.3948 18.4758 56.1007ZM25.9098 27.1482V38.62C26.3862 38.657 26.8265 38.6753 27.2307 38.675H29.0471C30.3836 38.6706 31.7113 38.4586 32.9828 38.0467C34.0732 37.7228 35.0476 37.0923 35.7899 36.2303C36.5054 35.3866 36.8632 34.2124 36.8633 32.7076C36.8923 31.6428 36.6153 30.5921 36.065 29.6802C35.4866 28.7983 34.6506 28.1161 33.6707 27.7262C32.3913 27.2289 31.0246 26.9949 29.6526 27.0382C28.7718 27.0382 27.9921 27.0473 27.3134 27.0656C26.6339 27.0846 26.1661 27.1121 25.9098 27.1482Z" fill="#31A8FF"/><path d="M65.6311 36.534C64.5967 36.0025 63.495 35.6137 62.3561 35.3781C61.1011 35.0902 59.8181 34.9425 58.5306 34.9377C57.8342 34.9189 57.1387 35.0023 56.4665 35.1855C56.0386 35.2807 55.6583 35.5245 55.3931 35.8735C55.2137 36.1526 55.1182 36.4774 55.118 36.8092C55.128 37.1311 55.2441 37.4407 55.4482 37.6899C55.7697 38.066 56.1626 38.3747 56.604 38.5981C57.3888 39.0207 58.1975 39.3975 59.0259 39.7265C60.8732 40.3449 62.6384 41.1858 64.2825 42.2309C65.4025 42.9378 66.3293 43.9119 66.9796 45.0656C67.5265 46.1581 67.8003 47.3669 67.7778 48.5884C67.8107 50.2013 67.3498 51.7858 66.4568 53.1294C65.5007 54.4933 64.1728 55.5537 62.6312 56.1842C60.961 56.9179 58.8969 57.2849 56.439 57.2851C54.8775 57.3009 53.3186 57.1533 51.7878 56.8448C50.5818 56.6236 49.4077 56.2539 48.2926 55.7439C48.1722 55.6818 48.0721 55.5867 48.0039 55.4697C47.9356 55.3527 47.9021 55.2187 47.9073 55.0834V49.1388C47.9007 49.0806 47.91 49.0217 47.9342 48.9683C47.9585 48.915 47.9968 48.8693 48.045 48.836C48.0923 48.8093 48.1466 48.7976 48.2006 48.8026C48.2547 48.8075 48.306 48.8288 48.3477 48.8636C49.6646 49.6401 51.0945 50.2065 52.5859 50.5424C53.9005 50.8719 55.2489 51.0473 56.604 51.0653C57.8881 51.0653 58.833 50.9001 59.4387 50.5699C59.7123 50.4447 59.9437 50.2429 60.1049 49.9889C60.2661 49.7349 60.3502 49.4396 60.347 49.1388C60.347 48.6623 60.0718 48.2037 59.5214 47.7627C58.971 47.3224 57.8518 46.7903 56.1637 46.1664C54.4354 45.5649 52.7967 44.7317 51.2924 43.6896C50.2165 42.9413 49.3305 41.9516 48.7054 40.7998C48.1641 39.7152 47.8904 38.5167 47.9073 37.3046C47.9042 35.8482 48.3043 34.4194 49.0632 33.1764C49.9284 31.8076 51.1709 30.718 52.641 30.039C54.2553 29.2322 56.2735 28.8286 58.6958 28.828C60.1143 28.8166 61.5315 28.9178 62.934 29.1307C63.9497 29.2596 64.9426 29.5281 65.8847 29.9289C65.9594 29.9503 66.0281 29.9888 66.0854 30.0413C66.1427 30.0939 66.1871 30.159 66.2149 30.2316C66.2521 30.366 66.2706 30.5049 66.27 30.6444V36.2037C66.2738 36.2684 66.2605 36.333 66.2316 36.3909C66.2026 36.4489 66.1589 36.4982 66.1049 36.534C66.0313 36.5706 65.9502 36.5897 65.868 36.5897C65.7858 36.5897 65.7047 36.5706 65.6311 36.534Z" fill="#31A8FF"/></g><defs><clipPath id="lg4-clip0_906_1855"><rect width="82.0513" height="80" fill="white"/></clipPath></defs></svg></span><span class="sw-tx"><b>Photoshop</b><small>Photo editing and mockups</small></span></li><li class="sw-tile" data-enter="0,25"><div data-webgl="panel" data-host="" data-color="#F5F7F8" data-color-dark="#151515" aria-hidden="true" style="position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--stage);"></div><span class="sw-ic full" aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 83 80" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#lg5-clip0_906_1865)"><path d="M67.5214 0H14.5299C6.50526 0 0 6.50526 0 14.5299V65.4701C0 73.4947 6.50526 80 14.5299 80H67.5214C75.546 80 82.0513 73.4947 82.0513 65.4701V14.5299C82.0513 6.50526 75.546 0 67.5214 0Z" fill="#330000"/><path d="M39.7607 48.0096H27.0459L24.4589 56.0459C24.4237 56.1924 24.3384 56.3221 24.2178 56.4125C24.0972 56.503 23.9489 56.5485 23.7984 56.5413H17.3584C16.9911 56.5413 16.8627 56.3395 16.9731 55.9358L27.9815 24.2312C28.0917 23.901 28.2018 23.5249 28.3119 23.1028C28.4559 22.3684 28.5296 21.622 28.5321 20.8736C28.5246 20.8213 28.5294 20.7679 28.5461 20.7178C28.5629 20.6676 28.591 20.6221 28.6284 20.5847C28.6658 20.5473 28.7114 20.5191 28.7615 20.5024C28.8117 20.4856 28.865 20.4808 28.9174 20.4883H37.669C37.9255 20.4883 38.0722 20.58 38.1094 20.7635L50.6042 55.9908C50.7143 56.3581 50.6041 56.5416 50.2739 56.5413H43.1183C42.9954 56.5549 42.8717 56.5233 42.7704 56.4524C42.6692 56.3815 42.5971 56.2761 42.5679 56.156L39.7607 48.0096ZM29.0274 41.0743H37.7241C37.504 40.3407 37.2471 39.515 36.9536 38.5973C36.6594 37.6805 36.3476 36.6989 36.0179 35.6525C35.6876 34.6068 35.3572 33.561 35.027 32.5151C34.6968 31.4693 34.3941 30.4602 34.1189 29.4877C33.8436 28.5159 33.5959 27.6261 33.3759 26.8182H33.3208C33.0109 28.3048 32.6251 29.7745 32.1649 31.2216C31.6506 32.8729 31.1276 34.5609 30.5961 36.2855C30.0637 38.0108 29.5408 39.6071 29.0274 41.0743Z" fill="#FF9A00"/><path d="M58.0343 26.3229C57.4729 26.3455 56.9131 26.2493 56.3914 26.0406C55.8697 25.8319 55.398 25.5155 55.007 25.112C54.6171 24.691 54.3142 24.1971 54.1158 23.6587C53.9174 23.1202 53.8274 22.5479 53.851 21.9746C53.831 21.4069 53.9309 20.8414 54.1443 20.315C54.3577 19.7886 54.6798 19.3131 55.0894 18.9197C55.4951 18.5303 55.974 18.2252 56.4984 18.0221C57.0227 17.8189 57.5822 17.7218 58.1443 17.7363C59.4654 17.7363 60.5021 18.1307 61.2543 18.9197C61.634 19.3297 61.9291 19.8105 62.1227 20.3347C62.3163 20.8589 62.4046 21.4162 62.3826 21.9746C62.4056 22.5501 62.3127 23.1245 62.1094 23.6634C61.9061 24.2024 61.5966 24.695 61.1992 25.112C60.7839 25.5214 60.2882 25.8404 59.7435 26.0488C59.1988 26.2572 58.6169 26.3505 58.0343 26.3229ZM54.2362 55.9909V29.6805C54.2362 29.3503 54.3825 29.1851 54.6766 29.1851H61.4469C61.7403 29.1851 61.887 29.3502 61.8873 29.6805V55.9909C61.8873 56.3582 61.7405 56.5416 61.4469 56.5414H54.7317C54.4015 56.5414 54.2364 56.3579 54.2362 55.9909Z" fill="#FF9A00"/></g><defs><clipPath id="lg5-clip0_906_1865"><rect width="82.0513" height="80" fill="white"/></clipPath></defs></svg></span><span class="sw-tx"><b>Illustrator</b><small>Vectors and icons</small></span></li><li class="sw-tile" data-enter="40,25"><div data-webgl="panel" data-host="" data-color="#F5F7F8" data-color-dark="#151515" aria-hidden="true" style="position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--stage);"></div><span class="sw-ic" aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 122.52 122.523" xmlns="http://www.w3.org/2000/svg"><g fill="#21759b"><path d="m8.708 61.26c0 20.802 12.089 38.779 29.619 47.298l-25.069-68.686c-2.916 6.536-4.55 13.769-4.55 21.388z"/><path d="m96.74 58.608c0-6.495-2.333-10.993-4.334-14.494-2.664-4.329-5.161-7.995-5.161-12.324 0-4.831 3.664-9.328 8.825-9.328.233 0 .454.029.681.042-9.35-8.566-21.807-13.796-35.489-13.796-18.36 0-34.513 9.42-43.91 23.688 1.233.037 2.395.063 3.382.063 5.497 0 14.006-.667 14.006-.667 2.833-.167 3.167 3.994.337 4.329 0 0-2.847.335-6.015.501l19.138 56.925 11.501-34.493-8.188-22.434c-2.83-.166-5.511-.501-5.511-.501-2.832-.166-2.5-4.496.332-4.329 0 0 8.679.667 13.843.667 5.496 0 14.006-.667 14.006-.667 2.835-.167 3.168 3.994.337 4.329 0 0-2.853.335-6.015.501l18.992 56.494 5.242-17.517c2.272-7.269 4.001-12.49 4.001-16.989z"/><path d="m62.184 65.857-15.768 45.819c4.708 1.384 9.687 2.141 14.846 2.141 6.12 0 11.989-1.058 17.452-2.979-.141-.225-.269-.464-.374-.724z"/><path d="m107.376 36.046c.226 1.674.354 3.471.354 5.404 0 5.333-.996 11.328-3.996 18.824l-16.053 46.413c15.624-9.111 26.133-26.038 26.133-45.426.001-9.137-2.333-17.729-6.438-25.215z"/><path d="m61.262 0c-33.779 0-61.262 27.481-61.262 61.26 0 33.783 27.483 61.263 61.262 61.263 33.778 0 61.265-27.48 61.265-61.263-.001-33.779-27.487-61.26-61.265-61.26zm0 119.715c-32.23 0-58.453-26.223-58.453-58.455 0-32.23 26.222-58.451 58.453-58.451 32.229 0 58.45 26.221 58.45 58.451 0 32.232-26.221 58.455-58.45 58.455z"/></g></svg></span><span class="sw-tx"><b>WordPress</b><small>Websites</small></span></li><li class="sw-tile" data-enter="80,25"><div data-webgl="panel" data-host="" data-color="#F5F7F8" data-color-dark="#151515" aria-hidden="true" style="position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--stage);"></div><span class="sw-ic" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none"><g clip-path="url(#lg7-clip0)"><path d="M200 0C89.5321 0 0 89.5321 0 200C0 310.431 89.5321 400 200 400C310.468 400 400 310.468 400 200C399.964 89.5321 310.431 0 200 0ZM150.009 283.306H116.694V116.658H150.009V283.306ZM283.306 283.306H183.324V249.991H283.306V283.306ZM283.306 216.639H183.324V183.324H283.306V216.639ZM283.306 149.973H183.324V116.658H283.306V149.973Z" fill="#92003B"></path></g><defs><clipPath id="lg7-clip0"><rect width="400" height="400" fill="white"></rect></clipPath></defs></svg></span><span class="sw-tx"><b>Elementor</b><small>Page builder</small></span></li>
+      </ul>
+    </div>
+    <div class="sw-grp">
+      <span class="sw-gl" data-enter="0,25">3D <i>08</i></span>
+      <ul class="sw-grid" aria-label="3D software">
+        <li class="sw-tile" data-enter="0,25"><div data-webgl="panel" data-host="" data-color="#F5F7F8" data-color-dark="#151515" aria-hidden="true" style="position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--stage);"></div><span class="sw-ic mid" aria-hidden="true"><svg aria-hidden="true" focusable="false" fill="#37A5CC" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Autodesk Maya</title><path d="M4.348 0 .69 2.203v16.875l3.657-2.203h17.297V1.219c0-.67-.551-1.219-1.22-1.219H4.349zm18.297 3.75v14.125H4.627l-1.943 1.17v3.736c0 .67.55 1.219 1.218 1.219H23.31V3.75h-.664zm-14.471.025h2.937l1.885 7.508 1.977-7.48-.012-.028h2.857v9.354h-2.216v-6.04l-1.565 6.026v.014h-2.203l-1.656-6.28v6.28H8.174V3.775zm1.33 14.762h1.18l1.068 3.543h-.902l-.217-.773H9.568l-.197.773h-.88l1.013-3.543zm1.918 0h.932l.648 1.494.643-1.494h.894l-1.113 2.133v1.41h-.887v-1.406l-1.117-2.137zm3.826 0h1.18l1.068 3.543h-.9l-.217-.773h-1.065l-.197.773h-.88l1.011-3.543zm-5.156.582-.362 1.53h.73l-.368-1.53zm5.744 0-.36 1.53h.73l-.37-1.53z"/></svg></span><span class="sw-tx"><b>Autodesk Maya</b><small>Modeling</small></span></li><li class="sw-tile" data-enter="40,25"><div data-webgl="panel" data-host="" data-color="#F5F7F8" data-color-dark="#151515" aria-hidden="true" style="position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--stage);"></div><span class="sw-ic mid" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path fill="#36697f" d="M23.188.019L114.438 20h9.874v108h-103.5a6.5 6.5 0 0 1-6.5-6.5V94.287L22.996.3Z"/><path fill="#37a5cc" d="M23.188 0h85.75a6.5 6.5 0 0 1 6.5 6.5V90h-92.25z"/><path fill="#7dc6dd" d="M23.188 90V0l-19.5 11.75v90z"/><path fill="#fff" d="M68.53 19c-11.828 0-18.455 6.84-18.81 14.464h11.684c.285-3.135 2.21-5.771 6.413-5.771c3.634 0 5.842 1.639 5.842 4.916v1.71c0 4.133-3.633 5.273-7.196 5.273h-3.848v8.336h3.848c3.563 0 8.978.927 8.978 6.342v1.496c0 4.488-2.85 6.555-7.197 6.555c-4.987 0-7.054-2.85-7.41-5.843H49.15c.784 7.34 5.772 14.678 19.737 14.678c10.901 0 18.952-5.914 18.952-13.965v-3.349c0-6.484-5.913-9.833-10.83-10.688c4.917-1.14 8.907-4.773 8.907-8.977v-2.708C85.915 24.13 78.647 19 68.53 19M41.3 98.865v18.9h4.05v-12.69l3.347 12.69h4.455v-.026l3.16-12.177v12.204h4.481v-18.9h-5.778l.027.053l-3.996 15.12l-3.807-15.174zm27.318 0l-5.4 18.9h4.698l1.053-4.13h5.67l1.16 4.13h4.807l-5.697-18.9Zm13.94 0l5.345 8.91l-5.967 9.99h5.184l3.7-7.127l3.644 7.128h5.32l-5.968-10.395l5.373-8.505h-4.995l-3.267 6.02H90.9l-3.186-6.02zm-10.808 3.106l1.97 8.154h-3.887Z"/></svg></span><span class="sw-tx"><b>3ds Max</b><small>Modeling</small></span></li><li class="sw-tile" data-enter="80,25"><div data-webgl="panel" data-host="" data-color="#F5F7F8" data-color-dark="#151515" aria-hidden="true" style="position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--stage);"></div><span class="sw-ic" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0.1 16.7 2472.8 1996.5"><path fill="#fff" d="M2007 1486a539 539 0 0 1-387 158c-150 0-288-57-387-157-48-49-84-105-106-166a429 429 0 0 1 29-358c29-52 69-100 118-140 96-78 218-120 346-120s250 41 346 119c49 40 89 87 117 140a437 437 0 0 1-77 524z"/><path fill="#005385" d="M1300 1143c5-81 45-153 105-204 59-50 139-81 226-81 86 0 166 31 225 81 60 51 100 123 105 204 4 84-29 162-88 220-61 58-146 95-242 95s-182-37-243-95c-59-58-92-136-88-220z"/><path fill="#ff7021" d="M775 1308c0 32 10 94 26 143 32 102 86 197 162 281 78 85 173 154 284 203a913 913 0 0 0 746-1 844 844 0 0 0 283-205 757 757 0 0 0 193-438 721 721 0 0 0-109-440 795 795 0 0 0-188-208L1408 57l-2-2c-50-38-135-38-190 0-55 39-62 104-12 145l318 259-971 1h-1c-81 0-158 53-173 119-16 68 39 124 122 125l492-1-878 674-3 3c-83 63-110 169-58 235 53 68 166 68 250 1l479-393s-7 53-7 85zm1232 178a539 539 0 0 1-387 158c-150 0-288-57-387-157-48-49-84-105-106-166a429 429 0 0 1 29-358c29-52 69-100 118-140 96-78 218-120 346-120s250 41 346 119c49 40 89 87 117 140a437 437 0 0 1-77 524z"/></svg></span><span class="sw-tx"><b>Blender</b><small>Modeling and rendering</small></span></li><li class="sw-tile" data-enter="120,25"><div data-webgl="panel" data-host="" data-color="#F5F7F8" data-color-dark="#151515" aria-hidden="true" style="position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--stage);"></div><span class="sw-ic" aria-hidden="true"><img src="../assets/sw-zbrush.png" alt="" width="32" height="32"></span><span class="sw-tx"><b>ZBrush</b><small>Digital sculpting</small></span></li><li class="sw-tile" data-enter="0,25"><div data-webgl="panel" data-host="" data-color="#F5F7F8" data-color-dark="#151515" aria-hidden="true" style="position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--stage);"></div><span class="sw-ic" aria-hidden="true"><img src="../assets/sw-marvelous.png" alt="" width="32" height="32"></span><span class="sw-tx"><b>Marvelous Designer</b><small>Clothing and fabrics</small></span></li><li class="sw-tile" data-enter="40,25"><div data-webgl="panel" data-host="" data-color="#F5F7F8" data-color-dark="#151515" aria-hidden="true" style="position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--stage);"></div><span class="sw-ic full" aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#lg11-clip0_2_334)"><path d="M5.66667 0H26.3333C29.4629 0 32 2.53707 32 5.66667V25.5333C32 28.6629 29.4629 31.2 26.3333 31.2H5.66667C2.53707 31.2 0 28.6629 0 25.5333V5.66667C0 2.53707 2.53707 0 5.66667 0Z" fill="#1E3101"/><path d="M6.92146 21.8793V8.16213C6.92146 8.06213 6.9644 8.01186 7.05026 8.01186C7.27906 8.01186 7.55093 8.00826 7.866 8.00106C8.18053 7.99399 8.52053 7.98693 8.8856 7.97959C9.25053 7.97253 9.63693 7.96533 10.0448 7.95813C10.4527 7.95106 10.8569 7.94746 11.2577 7.94733C12.3452 7.94733 13.2611 8.08333 14.0055 8.35519C14.6769 8.58226 15.2892 8.95639 15.7979 9.44999C16.2291 9.87786 16.5623 10.3943 16.7747 10.9635C16.9755 11.5173 17.0772 12.1024 17.0752 12.6915C17.0752 13.8365 16.8104 14.7811 16.2809 15.5251C15.7479 16.2721 14.9987 16.8377 14.1343 17.1459C13.1708 17.4928 12.1528 17.6637 11.1289 17.6504C10.814 17.6504 10.5923 17.6468 10.4635 17.6396C10.3347 17.6325 10.1415 17.6289 9.88386 17.6288V21.8577C9.8972 21.9511 9.8324 22.0376 9.73906 22.0509C9.72306 22.0532 9.7068 22.0532 9.6908 22.0509H7.07173C6.97146 22.0511 6.92146 21.9941 6.92146 21.8793ZM9.88386 10.5879V15.0315C10.0697 15.0459 10.2415 15.0531 10.3991 15.0529H11.1075C11.6271 15.0605 12.1447 14.9881 12.6423 14.8383C13.0676 14.712 13.4476 14.466 13.7371 14.1299C14.0161 13.8008 14.1557 13.3429 14.1557 12.756C14.1671 12.3408 14.0591 11.9309 13.8445 11.5753C13.6189 11.2315 13.2929 10.9653 12.9108 10.8133C12.4119 10.6193 11.8788 10.5281 11.3437 10.5451C11.0003 10.5451 10.6961 10.5487 10.4313 10.5557C10.1663 10.5631 9.98386 10.5739 9.88386 10.5879Z" fill="#99E83F"/><path d="M25.0392 19.9258V21.6861C25.0392 21.8437 24.982 21.9367 24.8675 21.9651C24.5857 22.0534 24.2989 22.1251 24.0088 22.1798C23.6688 22.2403 23.3237 22.2691 22.9784 22.2657C22.0479 22.2657 21.3181 22.0223 20.7888 21.5358C20.2592 21.0494 19.9944 20.2695 19.9945 19.1959V13.8722H18.728C18.6133 13.8722 18.5563 13.8078 18.5563 13.679V11.5538C18.5563 11.4394 18.6207 11.3822 18.7495 11.3821H20.016C20.0301 11.1389 20.048 10.8562 20.0697 10.5342C20.0912 10.2122 20.1197 9.8902 20.1556 9.5682C20.1912 9.2462 20.2233 8.985 20.2521 8.78473C20.2663 8.7418 20.2881 8.7018 20.3165 8.66673C20.3443 8.6318 20.3815 8.60567 20.4239 8.59167L22.9784 8.26967C23.0344 8.26047 23.0707 8.26047 23.0964 8.27553C23.1248 8.28993 23.1287 8.327 23.1287 8.39847C23.0999 8.7278 23.0784 9.17513 23.0643 9.74007C23.0499 10.3055 23.0355 10.853 23.0213 11.3822H25.0177C25.1036 11.3822 25.1465 11.4394 25.1465 11.5539V13.7221C25.1575 13.793 25.1099 13.8597 25.0392 13.8723H22.9999V18.4662C22.9999 18.9529 23.0821 19.2999 23.2468 19.5073C23.4111 19.7149 23.7152 19.8187 24.1591 19.8186C24.2879 19.8186 24.4092 19.8153 24.524 19.8078C24.6384 19.8007 24.7529 19.7901 24.8675 19.7757C24.9064 19.7611 24.9499 19.765 24.9855 19.7863C25.0211 19.8078 25.0392 19.8543 25.0392 19.9258Z" fill="#99E83F"/></g><defs><clipPath id="lg11-clip0_2_334"><rect width="32" height="31.2" fill="white"/></clipPath></defs></svg></span><span class="sw-tx"><b>Adobe Substance 3D</b><small>PBR texturing</small></span></li><li class="sw-tile" data-enter="80,25"><div data-webgl="panel" data-host="" data-color="#F5F7F8" data-color-dark="#151515" aria-hidden="true" style="position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--stage);"></div><span class="sw-ic" aria-hidden="true"><img src="../assets/sw-marmoset.png" alt="" width="32" height="32"></span><span class="sw-tx"><b>Marmoset Toolbag</b><small>Baking and presentation</small></span></li><li class="sw-tile" data-enter="120,25"><div data-webgl="panel" data-host="" data-color="#F5F7F8" data-color-dark="#151515" aria-hidden="true" style="position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--stage);"></div><span class="sw-ic" aria-hidden="true"><svg aria-hidden="true" focusable="false" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Unreal Engine</title><path d="M12 0a12 12 0 1012 12A12 12 0 0012 0zm0 23.52A11.52 11.52 0 1123.52 12 11.52 11.52 0 0112 23.52zm7.13-9.791c-.206.997-1.126 3.557-4.06 4.942l-1.179-1.325-1.988 2a7.338 7.338 0 01-5.804-2.978 2.859 2.859 0 00.65.123c.326.006.678-.114.678-.66v-5.394a.89.89 0 00-1.116-.89c-.92.212-1.656 2.509-1.656 2.509a7.304 7.304 0 012.528-5.597 7.408 7.408 0 013.73-1.721c-1.006.573-1.57 1.507-1.57 2.29 0 1.262.76 1.109.984.923v7.28a1.157 1.157 0 00.148.256 1.075 1.075 0 00.88.445c.76 0 1.747-.868 1.747-.868V9.172c0-.6-.452-1.324-.905-1.572 0 0 .838-.149 1.484.346a5.537 5.537 0 01.387-.425c1.508-1.48 2.929-1.902 4.112-2.112 0 0-2.151 1.69-2.151 3.96 0 1.687.043 5.801.043 5.801.799.771 1.986-.342 3.059-1.441Z"/></svg></span><span class="sw-tx"><b>Unreal Engine 5</b><small>Real-time</small></span></li>
+      </ul>
+    </div>
+    <div class="sw-grp">
+      <span class="sw-gl" data-enter="0,25">AI <i>04</i></span>
+      <ul class="sw-grid" aria-label="AI software">
+        <li class="sw-tile" data-enter="0,25"><div data-webgl="panel" data-host="" data-color="#F5F7F8" data-color-dark="#151515" aria-hidden="true" style="position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--stage);"></div><span class="sw-ic" aria-hidden="true"><svg aria-hidden="true" focusable="false" fill="#D97757" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Claude</title><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span><span class="sw-tx"><b>Claude</b><small>Project assistant</small></span></li><li class="sw-tile" data-enter="40,25"><div data-webgl="panel" data-host="" data-color="#F5F7F8" data-color-dark="#151515" aria-hidden="true" style="position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--stage);"></div><span class="sw-ic" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="180.5 180.5 354.674 354.674"><path d="M508.749 317.399c8.028-30.085.242-63.515-23.36-87.117-23.601-23.601-57.029-31.387-87.116-23.359-22.042-21.995-54.883-31.967-87.125-23.327-32.242 8.638-55.698 33.696-63.788 63.765-30.069 8.09-55.127 31.549-63.765 63.788-8.638 32.242 1.332 65.083 23.329 87.125-8.028 30.085-.241 63.515 23.36 87.117 23.601 23.601 57.029 31.388 87.117 23.359 22.041 21.995 54.885 31.967 87.124 23.329 32.242-8.638 55.698-33.695 63.788-63.764 30.07-8.091 55.127-31.549 63.765-63.789s-1.331-65.083-23.329-87.124zm-37.85-72.623c15.993 15.994 22.589 37.825 19.788 58.636l-75.11-43.366a10.23 10.23 0 0 0-10.232 0l-87.944 50.774v-33.294a6.59 6.59 0 0 1 3.275-5.689l66.968-38.663c26.534-14.821 60.702-10.951 83.257 11.602zm-113.062 66.368 40.438 23.347v46.694l-40.438 23.347-40.439-23.347v-46.694zm-93.061-41.451c.431-30.388 20.868-58.044 51.677-66.3 21.847-5.853 44.052-.649 60.674 12.18l-75.113 43.364a10.23 10.23 0 0 0-5.116 8.861v101.548l-28.833-16.647a6.59 6.59 0 0 1-3.289-5.682v-77.326zm-61.385 46.761c5.853-21.846 21.463-38.476 40.885-46.455v86.731c0 3.654 1.95 7.033 5.116 8.861l87.945 50.774-28.834 16.648a6.59 6.59 0 0 1-6.564.007l-66.968-38.663c-26.103-15.568-39.833-47.096-31.58-77.903M244.775 470.9c-15.994-15.994-22.589-37.825-19.789-58.636l75.11 43.366a10.24 10.24 0 0 0 10.232 0l87.945-50.774v33.293a6.59 6.59 0 0 1-3.276 5.69l-66.968 38.663c-26.534 14.82-60.702 10.95-83.257-11.602zm206.122-24.918c-.431 30.389-20.868 58.045-51.677 66.301-21.847 5.853-44.052.649-60.673-12.181l75.112-43.364a10.23 10.23 0 0 0 5.116-8.861V346.329l28.834 16.648a6.59 6.59 0 0 1 3.288 5.682v77.326zm61.385-46.761c-5.853 21.847-21.463 38.476-40.885 46.455v-86.73a10.23 10.23 0 0 0-5.116-8.861l-87.945-50.774 28.834-16.648a6.59 6.59 0 0 1 6.564-.008l66.968 38.663c26.103 15.569 39.834 47.097 31.58 77.903"/></svg></span><span class="sw-tx"><b>ChatGPT</b><small>AI assistant</small></span></li><li class="sw-tile" data-enter="80,25"><div data-webgl="panel" data-host="" data-color="#F5F7F8" data-color-dark="#151515" aria-hidden="true" style="position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--stage);"></div><span class="sw-ic" aria-hidden="true"><svg aria-hidden="true" focusable="false" viewBox="0 0 54 80" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#lg15-clip0_912_3)"><path d="M13.3333 80.0002C20.6933 80.0002 26.6667 74.0268 26.6667 66.6668V53.3335H13.3333C5.97333 53.3335 0 59.3068 0 66.6668C0 74.0268 5.97333 80.0002 13.3333 80.0002Z" fill="#0ACF83"/><path d="M0 39.9998C0 32.6398 5.97333 26.6665 13.3333 26.6665H26.6667V53.3332H13.3333C5.97333 53.3332 0 47.3598 0 39.9998Z" fill="#A259FF"/><path d="M0 13.3333C0 5.97333 5.97333 0 13.3333 0H26.6667V26.6667H13.3333C5.97333 26.6667 0 20.6933 0 13.3333Z" fill="#F24E1E"/><path d="M26.6667 0H40.0001C47.3601 0 53.3334 5.97333 53.3334 13.3333C53.3334 20.6933 47.3601 26.6667 40.0001 26.6667H26.6667V0Z" fill="#FF7262"/><path d="M53.3334 39.9998C53.3334 47.3598 47.3601 53.3332 40.0001 53.3332C32.6401 53.3332 26.6667 47.3598 26.6667 39.9998C26.6667 32.6398 32.6401 26.6665 40.0001 26.6665C47.3601 26.6665 53.3334 32.6398 53.3334 39.9998Z" fill="#1ABCFE"/></g><defs><clipPath id="lg15-clip0_912_3"><rect width="53.3333" height="80" fill="white"/></clipPath></defs></svg></span><span class="sw-tx"><b>Figma Make</b><small>Code prototypes</small></span></li><li class="sw-tile" data-enter="120,25"><div data-webgl="panel" data-host="" data-color="#F5F7F8" data-color-dark="#151515" aria-hidden="true" style="position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--stage);"></div><span class="sw-ic dk" aria-hidden="true"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>ComfyUI</title><path d="M5.485 23.76c-.568 0-1.026-.207-1.325-.598-.307-.402-.387-.964-.22-1.54l.672-2.315a.605.605 0 00-.1-.536.622.622 0 00-.494-.243H2.085c-.568 0-1.026-.207-1.325-.598-.307-.403-.387-.964-.22-1.54l2.31-7.917.255-.87c.343-1.18 1.592-2.14 2.786-2.14h2.313c.276 0 .519-.18.595-.442l.764-2.633C9.906 1.208 11.155.249 12.35.249l4.945-.008h3.62c.568 0 1.027.206 1.325.597.307.402.387.964.22 1.54l-1.035 3.566c-.343 1.178-1.593 2.137-2.787 2.137l-4.956.01H11.37a.618.618 0 00-.594.441l-1.928 6.604a.605.605 0 00.1.537c.118.153.3.243.495.243l3.275-.006h3.61c.568 0 1.026.206 1.325.598.307.402.387.964.22 1.54l-1.036 3.565c-.342 1.179-1.592 2.138-2.786 2.138l-4.957.01h-3.61z" fill="#F0FF41" /></svg></span><span class="sw-tx"><b>ComfyUI</b><small>Images and concepts</small></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer style="padding-top:150px;padding-bottom:40px;">
+    <div data-enter="0,25" style="display:flex;flex-wrap:wrap;gap:40px 0;">
+      <div style="flex:0 0 180px;display:flex;flex-direction:column;gap:10px;">
+        <span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:#888;">Social</span>
+        <div style="display:flex;flex-direction:column;align-items:flex-start;font-size:21px;line-height:1.333;letter-spacing:-0.01em;">
+          <a href="https://www.linkedin.com/in/lorenzo-selenati-a84012138/" target="_blank" rel="noopener"><span data-roll="">LinkedIn</span></a>
+        </div>
+      </div>
+      <div style="flex:0 0 180px;display:flex;flex-direction:column;gap:10px;">
+        <span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:#888;">Menu</span>
+        <div style="display:flex;flex-direction:column;align-items:flex-start;font-size:21px;line-height:1.333;letter-spacing:-0.01em;">
+          <a href="./"><span data-roll="">Home</span></a><a href="projects"><span data-roll="">Projects</span></a><a href="about"><span data-roll="">About</span></a>
+        </div>
+      </div>
+      <div style="margin-left:auto;flex:0 0 300px;display:flex;flex-direction:column;gap:10px;">
+        <span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:#888;">Contact</span>
+        <div style="display:flex;flex-direction:column;align-items:flex-start;font-size:21px;line-height:1.333;letter-spacing:-0.01em;">
+          <a href="mailto:selenati.lorenzo@gmail.com"><span data-roll="">selenati.lorenzo@gmail.com</span></a><a href="tel:+393911778609"><span data-roll="">+39 391 177 8609</span></a>
+        </div>
+      </div>
+    </div>
+    <div data-logo="" data-enter="0,25" style="position:relative;margin-top:60px;">
+      <div data-logo-text="" style="display:inline-block;font-family:'Inter',sans-serif;font-weight:600;font-size:11.2vw;line-height:0.8;letter-spacing:-0.06em;white-space:nowrap;color:var(--ink,#111);">Lorenzo Selenati</div>
+    </div>
+    <div style="margin-top:60px;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:#888;">
+      <a href="contact" style="justify-self:start;"><span data-roll="">Start a project ↗</span></a>
+      <button data-dc-on="click:toTop" style="all:unset;cursor:pointer;justify-self:center;"><span data-roll="">Back to top ↑</span></button>
+      <span style="justify-self:end;">©2026</span>
+    </div>
+  </footer>
+</div>
+<script src="../js/dc-static.js"></script>
+<script>
+class Component extends DCLogic {
+  rootRef = React.createRef();
+  componentDidMount() {
+    try { document.documentElement.dataset.theme = sessionStorage.getItem('ls-theme') || 'light'; } catch (e) {}
+    this._alive = true; this._cleanup = [];
+    this.reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.noGL = matchMedia('(hover: none) and (pointer: coarse)').matches; // su telefoni e tablet niente livello WebGL: immagini e pannelli restano nel DOM e scorrono insieme alla pagina
+    this.setupEnter();
+    this.setupMenu();
+    this.fitLogos();
+    document.fonts.ready.then(() => this._alive && this.fitLogos());
+    this.waitLibs(0);
+  }
+  componentWillUnmount() {
+    this._alive = false; cancelAnimationFrame(this._raf);
+    this._cleanup.forEach(f => { try { f(); } catch (e) {} });
+    if (this.lenis) this.lenis.destroy();
+  }
+  on(t, e, f, o) { t.addEventListener(e, f, o); this._cleanup.push(() => t.removeEventListener(e, f, o)); }
+  waitLibs(n) {
+    if (!this._alive) return;
+    if (((window.THREE || this.noGL) && window.Lenis) || n > 60) document.fonts.ready.then(() => this._alive && this.init());
+    else setTimeout(() => this.waitLibs(n + 1), 100);
+  }
+  ink() { return document.documentElement.dataset.theme === 'dark' ? '#f2f2f2' : '#111'; }
+  setupMenu() {
+    const root = this.rootRef.current; if (!root) return;
+    const btn = root.querySelector('[data-menu-btn]'), menu = root.querySelector('[data-menu]');
+    if (!btn || !menu) return;
+    const html = document.documentElement;
+    const focusables = () => [...menu.querySelectorAll('a[href],button')].filter(el => el.offsetParent !== null);
+    const set = open => {
+      if (open) html.dataset.menu = 'open'; else delete html.dataset.menu;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (this.lenis) { if (open) this.lenis.stop(); else this.lenis.start(); }
+      if (open) { this._menuFocus = document.activeElement; const c = menu.querySelector('[data-menu-close]'); if (c) setTimeout(() => c.focus(), 50); }
+      else if (this._menuFocus && this._menuFocus.focus) this._menuFocus.focus();
+    };
+    this.on(btn, 'click', () => set(true));
+    menu.querySelectorAll('[data-menu-close]').forEach(b => this.on(b, 'click', () => set(false)));
+    menu.querySelectorAll('.sm-links a').forEach(a => this.on(a, 'click', () => set(false)));
+    this.on(document, 'keydown', e => {
+      if (!html.dataset.menu) return;
+      if (e.key === 'Escape') { e.preventDefault(); set(false); return; }
+      if (e.key === 'Tab') {
+        const f = focusables(); if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    const mq = matchMedia('(min-width: 1101px)');
+    const onMq = () => { if (mq.matches && html.dataset.menu) set(false); };
+    if (mq.addEventListener) { mq.addEventListener('change', onMq); this._cleanup.push(() => mq.removeEventListener('change', onMq)); }
+    this._cleanup.push(() => { delete html.dataset.menu; });
+  }
+  setupEnter() {
+    const root = this.rootRef.current; if (!root) return;
+    const ents = [...root.querySelectorAll('[data-enter]')];
+    if (this.reduce) return;
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      const [d, dy] = e.target.dataset.enter.split(',').map(Number);
+      const a = e.target.animate([{ opacity: 0, transform: `translateY(${dy}px)` }, { opacity: 1, transform: 'none' }], { duration: 600, delay: d, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' });
+      e.target.style.opacity = '';
+      a.onfinish = () => a.cancel();
+    }), { threshold: 0.02 });
+    ents.forEach(el => { el.style.opacity = 0; io.observe(el); });
+    this._cleanup.push(() => io.disconnect());
+  }
+  fitLogos() {
+    const root = this.rootRef.current; if (!root) return;
+    root.querySelectorAll('[data-logo]').forEach(w => {
+      if (w.dataset.logo === 'img') return;
+      const t = w.querySelector('[data-logo-text]');
+      t.style.fontSize = '100px';
+      const m = t.getBoundingClientRect().width;
+      if (m) t.style.fontSize = (100 * w.clientWidth / m) + 'px';
+    });
+  }
+  setupRoll(root) {
+    const ease = 'cubic-bezier(.34,1.56,.64,1)';
+    root.querySelectorAll('[data-roll]').forEach(el => {
+      if (el._rollTxt == null) el._rollTxt = el.textContent;
+      const txt = el._rollTxt, word = el.dataset.roll === 'word';
+      el.textContent = '';
+      const box = document.createElement('span');
+      box.style.cssText = 'display:inline-grid;overflow:hidden;vertical-align:top;';
+      const mk = b => {
+        const r = document.createElement('span');
+        r.style.cssText = 'grid-area:1/1;display:block;white-space:pre;';
+        const parts = word ? [txt] : [...txt];
+        const ls = parts.map(ch => {
+          const s = document.createElement('span'); s.textContent = ch;
+          s.style.cssText = `display:inline-block;white-space:pre;transform:translateY(${b ? 110 : 0}%);transition:transform .5s ${ease};`;
+          r.appendChild(s); return s;
+        });
+        box.appendChild(r); return ls;
+      };
+      const A = mk(false), B = mk(true);
+      el.appendChild(box);
+      const set = inn => {
+        const n = A.length;
+        A.forEach((s, i) => {
+          const d = (inn ? i : n - 1 - i) * 30 + 'ms';
+          s.style.transitionDelay = d; B[i].style.transitionDelay = d;
+          s.style.transform = `translateY(${inn ? -110 : 0}%)`;
+          B[i].style.transform = `translateY(${inn ? 0 : 110}%)`;
+        });
+      };
+      const host = el.closest('[data-roll-host]') || el.closest('a,button') || el;
+      this.on(host, 'mouseenter', () => set(true));
+      this.on(host, 'mouseleave', () => set(false));
+    });
+  }
+  makePlaceholder(T, tone, label) {
+    const c = document.createElement('canvas'); c.width = c.height = 1024;
+    const x = c.getContext('2d');
+    x.fillStyle = tone; x.fillRect(0, 0, 1024, 1024);
+    x.strokeStyle = 'rgba(0,0,0,.08)'; x.lineWidth = 2;
+    for (let i = -1024; i < 2048; i += 34) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + 1024, 1024); x.stroke(); }
+    x.fillStyle = 'rgba(255,255,255,.55)'; x.font = '500 22px "IBM Plex Mono", monospace';
+    x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(label || 'IMAGE', 512, 512);
+    const t = new T.CanvasTexture(c); t.minFilter = T.LinearFilter; return t;
+  }
+  init() {
+    const root = this.rootRef.current; if (!root) return;
+    const T = this.noGL ? null : window.THREE, reduce = this.reduce;
+    if (!reduce) this.setupRoll(root);
+    let lenis = null;
+    if (window.Lenis && !reduce) { lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true, wheelMultiplier: 1 }); this.lenis = lenis; }
+
+    // card hover (arrow swap + GL zoom)
+    const meshes = [];
+    root.querySelectorAll('[data-card]').forEach(card => {
+      const a1 = card.querySelector('[data-a1]'), a2 = card.querySelector('[data-a2]');
+      [a1, a2].forEach(a => a.style.transition = 'transform .45s cubic-bezier(.34,1.56,.64,1), opacity .3s');
+      this.on(card, 'mouseenter', () => { card._h = 1; a1.style.transform = 'translate(120%,-120%)'; a1.style.opacity = 0; a2.style.transform = 'none'; a2.style.opacity = 1; });
+      this.on(card, 'mouseleave', () => { card._h = 0; a1.style.transform = 'none'; a1.style.opacity = 1; a2.style.transform = 'translate(-120%,120%)'; a2.style.opacity = 0; });
+    });
+
+    // ---- Bend GL
+    let renderer = null, scene, cam;
+    if (T) {
+      try {
+        const cv = document.createElement('canvas');
+        cv.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:5;';
+        document.body.appendChild(cv);
+        renderer = new T.WebGLRenderer({ canvas: cv, alpha: true, antialias: true });
+        renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+        renderer.setSize(innerWidth, innerHeight, false);
+        this._cleanup.push(() => { renderer.dispose(); cv.remove(); });
+        scene = new T.Scene(); cam = new T.Camera();
+        const geo = new T.PlaneGeometry(1, 1, 32, 64);
+        const white = new T.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); white.needsUpdate = true;
+        const vs = `uniform vec4 uRect;uniform vec2 uViewport;uniform float uStrength;uniform float uVelocity;varying vec2 vUv;
+void main(){vUv=uv;vec2 p=uRect.xy+vec2(uv.x,1.0-uv.y)*uRect.zw;
+float yv=clamp(p.y/uViewport.y,-0.5,1.6);float v=clamp(uVelocity*0.015,0.,1.);
+float st=mix(0.62,0.40,v);float amt=uStrength*(1.+v);float k=max(0.,yv-st)/(1.-st);float bend=amt*k*k;
+float cx=uViewport.x*.5;p.x=cx+(p.x-cx)*(1.+bend);
+gl_Position=vec4(p.x/uViewport.x*2.-1.,1.-p.y/uViewport.y*2.,0.,1.);}`;
+        const fs = `uniform sampler2D uTex;uniform vec2 uSize;uniform vec2 uImgSize;uniform float uRadius;uniform float uHover;uniform vec3 uColor;uniform float uIsColor;uniform float uAlpha;uniform float uGlass;uniform float uFocus;uniform float uPR;varying vec2 vUv;
+float rr(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+#if GLASS
+float eio(float x){x=clamp(x,0.,1.);return x<.5?4.*x*x*x:1.-pow(-2.*x+2.,3.)*.5;}
+float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+#endif
+void main(){vec2 ratio=vec2(min((uSize.x/uSize.y)/(uImgSize.x/uImgSize.y),1.),min((uSize.y/uSize.x)/(uImgSize.y/uImgSize.x),1.));
+vec4 col;
+#if GLASS
+if(uGlass>.5){
+float n=7.;float fi=min(floor(vUv.x*n),n-1.);float c=(fi+.5)/n;float o=abs(fi-3.);
+float e=eio((uFocus-o*.08)/1.1);float sh=1.-smoothstep(0.,1.,(uFocus-o*.08-.2)/.8);
+float sx=mix(.38,1.,e),sy=mix(1.35,1.,e);
+vec2 s=vec2(c+(vUv.x-c)/sx,.5+(vUv.y-.5)/sy);
+vec2 uv=vec2(s.x*ratio.x+(1.-ratio.x)*.5,s.y*ratio.y+(1.-ratio.y)*.5);
+uv=(uv-.5)/(1.+0.05*uHover)+.5;
+vec2 tpc=uImgSize*ratio/uSize;
+float lb=max(0.,log2(max(tpc.x/sx,tpc.y/sy)/uPR));
+float sig=22.*(1.-e);
+vec4 acc;
+if(sig<.3){acc=textureLod(uTex,uv,lb);}else{
+float lod=max(lb,log2(sig*max(tpc.x,tpc.y))-1.);vec2 rad=sig*ratio/uSize;float ws=0.;acc=vec4(0.);
+for(int k=0;k<12;k++){float fk=float(k);float rr2=sqrt((fk+.5)/12.)*2.;float a=fk*2.39996;float w=exp(-.5*rr2*rr2);
+acc+=textureLod(uTex,uv+vec2(cos(a),sin(a))*rr2*rad,lod)*w;ws+=w;}
+acc/=ws;}
+vec3 cc=acc.rgb;float L=dot(cc,vec3(.2126,.7152,.0722));cc=mix(vec3(L),cc,mix(1.15,1.,e));
+float u=vUv.x*n-fi;float wpx=uSize.x/n;float px=u*wpx;
+float gn=.5+(hs(floor(vUv*uSize))-.5)*.35;
+vec3 ov=mix(2.*cc*gn,1.-2.*(1.-cc)*(1.-gn),step(.5,cc));cc=mix(cc,ov,.26*sh);
+cc=mix(cc,vec3(1.),.07*sh);
+float aw=u<.07?mix(.2,.07,u/.07):(u<.32?mix(.07,0.,(u-.07)/.25):0.);
+float ab=u<.62?0.:(u<.9?mix(0.,.1,(u-.62)/.28):mix(.1,.16,(u-.9)/.1));
+cc=mix(cc,vec3(1.),aw*sh);cc=mix(cc,vec3(0.),ab*sh);
+cc=mix(cc,vec3(0.),(1.-smoothstep(0.,1.,wpx-px))*.06*sh);
+col=vec4(cc,acc.a);
+}else{
+#endif
+vec2 uv=vec2(vUv.x*ratio.x+(1.-ratio.x)*.5,vUv.y*ratio.y+(1.-ratio.y)*.5);
+uv=(uv-.5)/(1.+0.05*uHover)+.5;
+col=mix(texture2D(uTex,uv),vec4(uColor,1.),uIsColor);
+#if GLASS
+}
+#endif
+float d=rr((vUv-.5)*uSize,uSize*.5,uRadius);col.a*=(1.-smoothstep(-1.,0.,d))*uAlpha;gl_FragColor=col;}`;
+        root.querySelectorAll('[data-webgl]').forEach(el => {
+          const kind = el.dataset.webgl, isPanel = kind === 'panel', isVideo = kind === 'video';
+          if (isVideo && reduce) return; // con movimento ridotto il video resta nel DOM, con i suoi controlli
+          const glass = kind === 'img' && !!el.closest('[data-card]') && renderer.capabilities.isWebGL2; // copertina di progetto: vetro cannettato
+          const u = {
+            uRect: { value: new T.Vector4() }, uViewport: { value: new T.Vector2(innerWidth, innerHeight) },
+            uStrength: { value: 0.05 }, uVelocity: { value: 0 },
+            uTex: { value: isPanel ? white : this.makePlaceholder(T, el.dataset.tone || '#e9e9e9', isVideo ? ' ' : el.dataset.label) },
+            uSize: { value: new T.Vector2(1, 1) }, uImgSize: { value: new T.Vector2(1024, 1024) },
+            uRadius: { value: el.dataset.radius ? +el.dataset.radius : 8 }, uHover: { value: 0 }, uColor: { value: new T.Vector3(17 / 255, 17 / 255, 17 / 255) },
+            uIsColor: { value: isPanel ? 1 : 0 }, uAlpha: { value: 1 },
+            uGlass: { value: glass ? 1 : 0 }, uFocus: { value: 0 }, uPR: { value: renderer.getPixelRatio() }
+          };
+          const resMeta = el.dataset.src && document.querySelector(`meta[name="ext-resource-dependency"][content="${el.dataset.src}"]`);
+          const texSrc = (resMeta && window.__resources && window.__resources[resMeta.dataset.resourceId]) || el.dataset.src;
+          if (glass && u.uTex.value.isTexture) { u.uTex.value.minFilter = T.LinearMipmapLinearFilter; u.uTex.value.needsUpdate = true; }
+          if (!isPanel && el.dataset.src) new T.TextureLoader().load(texSrc, t => { t.minFilter = glass ? T.LinearMipmapLinearFilter : T.LinearFilter; u.uTex.value = t; u.uImgSize.value.set(t.image.width, t.image.height); });
+          if (isVideo) {
+            // il video diventa una texture che si aggiorna a ogni fotogramma; prima di partire mostra il poster
+            let vt = null;
+            const use = () => { if (vt) return; vt = new T.VideoTexture(el); vt.minFilter = T.LinearFilter; vt.generateMipmaps = false; u.uTex.value = vt; u.uImgSize.value.set(el.videoWidth || 16, el.videoHeight || 9); };
+            if (el.poster) new T.TextureLoader().load(el.poster, t => { if (vt) return; t.minFilter = T.LinearFilter; u.uTex.value = t; u.uImgSize.value.set(t.image.width, t.image.height); });
+            if (el.readyState >= 2) use(); else el.addEventListener('loadeddata', use, { once: true });
+          }
+          const mat = new T.ShaderMaterial({ uniforms: u, defines: { GLASS: renderer.capabilities.isWebGL2 ? 1 : 0 }, vertexShader: vs, fragmentShader: fs, transparent: true, depthTest: false, depthWrite: false });
+          const mesh = new T.Mesh(geo, mat); mesh.frustumCulled = false; scene.add(mesh);
+          el.style.opacity = 0;
+          if (el.hasAttribute('data-host') && el.parentElement) el.parentElement.style.background = 'transparent'; // lo sfondo della scheda lo disegna la mesh
+          const cl = el.dataset.color ? [new T.Color(el.dataset.color), new T.Color(el.dataset.colorDark || el.dataset.color)] : null;
+          meshes.push({ el, u, mesh, cl, glass, ft: 0, card: el.closest('[data-card]'), ent: el.closest('[data-enter]') });
+        });
+      } catch (e) { renderer = null; root.querySelectorAll('[data-webgl]').forEach(el => el.style.opacity = ''); }
+    }
+
+    const onResize = () => {
+      this.fitLogos();
+      if (renderer) { renderer.setSize(innerWidth, innerHeight, false); meshes.forEach(m => m.u.uViewport.value.set(innerWidth, innerHeight)); }
+    };
+    this.on(window, 'resize', onResize);
+    this._onTheme = null;
+
+    const rolo = root.querySelector('[data-rolo]');
+    const ring = root.querySelector('[data-ring]'), stage = root.querySelector('[data-ring-stage]');
+    let ringCur = null, vel = 0, lastY = scrollY;
+    // vetro: ogni copertina va a fuoco una sola volta, quando la scheda entra nello schermo
+    const noHover = matchMedia('(hover: none)').matches; let glT = 0;
+    const tick = t => {
+      const dt = glT ? Math.min(0.05, (t - glT) / 1000) : 0; glT = t;
+      if (!this._alive) return;
+      if (lenis) lenis.raf(t);
+      const sy = scrollY, dark = document.documentElement.dataset.theme === 'dark';
+      const v = lenis ? Math.abs(lenis.velocity || 0) : Math.abs(sy - lastY); lastY = sy;
+      vel += (v - vel) * 0.1;
+      if (renderer) {
+        const vh = innerHeight, str = reduce ? 0 : (this.props.bendStrength ?? 0.05);
+        meshes.forEach(m => {
+          const r = m.el.getBoundingClientRect();
+          const vis = r.bottom > -150 && r.top < vh + 150; m.mesh.visible = vis; if (!vis) return;
+          m.u.uRect.value.set(r.left, r.top, r.width, r.height); m.u.uSize.value.set(r.width, r.height);
+          m.u.uStrength.value = str; m.u.uVelocity.value = vel;
+          const h = m.card && m.card._h ? 1 : 0; m.u.uHover.value += (h - m.u.uHover.value) * 0.08;
+          if (m.glass) { if (!m.seen && m.u.uAlpha.value > 0.6 && r.top < vh * 0.85 && r.bottom > vh * 0.1) m.seen = 1; m.ft = reduce ? 1.4 : (m.seen ? Math.min(1.4, m.ft + dt) : 0); m.u.uFocus.value = m.ft; } // vetro solo all'ingresso: la copertina va a fuoco una volta e poi resta nitida
+          if (m.u.uIsColor.value) { if (m.cl) { const c = m.cl[dark ? 1 : 0]; m.u.uColor.value.set(c.r, c.g, c.b); } else m.u.uColor.value.setScalar((dark ? 27 : 17) / 255); }
+          m.u.uAlpha.value = m.ent ? parseFloat(getComputedStyle(m.ent).opacity) : 1;
+        });
+        renderer.render(scene, cam);
+      }
+      if (ring && stage && !reduce) {
+        const target = -stage.getBoundingClientRect().top * (this.props.ringDegPerPx ?? 0.242) + 210;
+        ringCur = ringCur == null ? target : ringCur + (target - ringCur) * 0.08;
+        ring.style.transform = `rotateY(${ringCur}deg)`;
+      }
+      if (rolo && !reduce) rolo.style.transform = `rotateX(${-t * 0.0276}deg)`;
+      this._raf = requestAnimationFrame(tick);
+    };
+    this._raf = requestAnimationFrame(tick);
+  }
+  renderVals() {
+    return {
+      rootRef: this.rootRef,
+      videoRef: this._vref || (this._vref = v => {
+        if (!v || v._lsv) return; v._lsv = 1;
+        v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
+        const go = () => v.play().catch(() => {});
+        v.addEventListener('canplay', go); v.addEventListener('loadeddata', go); go();
+      }),
+      toggleTheme: () => {
+        const h = document.documentElement, t = h.dataset.theme === 'dark' ? 'light' : 'dark';
+        h.dataset.theme = t; try { sessionStorage.setItem('ls-theme', t); } catch (e) {}
+        if (this._onTheme) this._onTheme();
+      },
+      toTop: () => { if (this.lenis) this.lenis.scrollTo(0, { duration: 1.4 }); else window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    };
+  }
+}
+DC.mount(Component, {"bendStrength": 0.15, "ringDegPerPx": 0.28});
+</script>
+</body>
+</html>

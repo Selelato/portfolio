@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Material — Lorenzo Selenati</title>
+<meta name="description" content="A new interface for my Kindle, in the style of Material 3 Expressive but entirely in grayscale, designed for the e-ink screen. I designed it screen by…">
+<link rel="canonical" href="https://www.lorenzoselenati.com/en/home-material">
+<link rel="alternate" hreflang="it" href="https://www.lorenzoselenati.com/home-material">
+<link rel="alternate" hreflang="en" href="https://www.lorenzoselenati.com/en/home-material">
+<link rel="alternate" hreflang="x-default" href="https://www.lorenzoselenati.com/home-material">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lorenzo Selenati">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Home Material — Lorenzo Selenati">
+<meta property="og:description" content="A new interface for my Kindle, in the style of Material 3 Expressive but entirely in grayscale, designed for the e-ink screen. I designed it screen by…">
+<meta property="og:url" content="https://www.lorenzoselenati.com/en/home-material">
+<meta property="og:image" content="https://www.lorenzoselenati.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link href="../fonts/fonts.css" rel="stylesheet">
+<script src="../js/lenis.min.js"></script>
+<script>if(!matchMedia('(hover: none) and (pointer: coarse)').matches){var s=document.createElement('script');s.src='../js/three.min.js';document.head.appendChild(s);}</script>
+<script>try{document.documentElement.dataset.theme=sessionStorage.getItem('ls-theme')||'light'}catch(e){}</script>
+<style>
+:root{--mute:#5c5c5c;--lbl:#6b6b6b;--line2:#e2e2e2;--stage:#F5F7F8;--card:#fff;}
+html[data-theme="dark"]{--ink:#f2f2f2;--bg:#0c0c0c;--panel:#1b1b1b;--logo-filter:invert(1);--knob:22px;--lt:#888;--dk:#f2f2f2;--mute:#a8a8a8;--lbl:#9a9a9a;--line2:#2a2a2a;--stage:#151515;--card:#161616;color-scheme:dark;}
+html,body{margin:0;background:var(--bg,#fff);color:var(--ink,#111);transition:background .4s;}
+body{overflow-x:clip;-webkit-font-smoothing:antialiased;font-family:'Inter',sans-serif;}
+a{color:inherit;text-decoration:none;}
+a:hover{color:inherit;}
+html.lenis,html.lenis body{height:auto;}
+.lenis.lenis-smooth{scroll-behavior:auto !important;}
+.lenis.lenis-stopped{overflow:clip;}
+.lenis.lenis-smooth iframe{pointer-events:none;}
+
+.cs-lbl{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:.025em;line-height:1.6;text-transform:uppercase;color:var(--lbl);}
+.cs-sec{margin-top:150px;}
+.cs-split{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px 40px;}
+.cs-split>.cs-lbl{flex:1 1 200px;}
+.cs-statement{flex:0 1 880px;margin:0;font-size:clamp(26px,3vw,42px);line-height:1.2;letter-spacing:-.025em;font-weight:500;text-wrap:pretty;}
+.cs-statement span{color:var(--mute);}
+.cs-body{flex:0 1 640px;margin:0;font-size:19px;line-height:1.5;color:var(--mute);text-wrap:pretty;}
+.cs-stats{margin-top:64px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;}
+.cs-stats div{border-top:1px solid var(--line2);padding-top:24px;}
+.cs-stats b{display:block;font-size:clamp(64px,7.5vw,120px);font-weight:600;letter-spacing:-.06em;line-height:.85;}
+.cs-stats span{display:block;margin-top:14px;font-size:17px;line-height:1.4;color:var(--mute);max-width:24ch;}
+.st-grid{margin-top:40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+.st-card{position:relative;z-index:6;border-radius:8px;background:var(--stage);overflow:hidden;display:flex;flex-direction:column;}
+.st-card img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;}
+.st-card div{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px;}
+.st-card b{font-size:19px;font-weight:600;letter-spacing:-.015em;}
+.st-card span{font-size:15px;line-height:1.45;color:var(--mute);text-wrap:pretty;}
+.cs-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;border-top:1px solid var(--line2);}
+.cs-list li{padding:14px 0;border-bottom:1px solid var(--line2);font-size:17px;line-height:1.45;color:var(--mute);}
+.cs-list li b{color:var(--ink,#111);font-weight:600;}
+.cs-spot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;}
+.cs-txt{padding:clamp(8px,3vw,48px);display:flex;flex-direction:column;justify-content:center;gap:16px;}
+.cs-txt h3{margin:0;font-size:clamp(28px,2.6vw,40px);font-weight:600;letter-spacing:-.03em;line-height:1.1;text-wrap:balance;}
+.cs-txt p{margin:0;font-size:19px;line-height:1.5;color:var(--mute);text-wrap:pretty;max-width:46ch;}
+.vid{position:relative;z-index:6;border-radius:8px;overflow:hidden;background:#fff;aspect-ratio:3/2;}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.vid-tag{position:absolute;left:20px;bottom:20px;height:26px;padding:0 10px;display:flex;align-items:center;border-radius:100px;background:rgba(15,28,46,.72);font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:13px;letter-spacing:.025em;text-transform:uppercase;color:#fff;}
+.st-card video{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:#fff;}
+.md-list{margin-top:48px;display:flex;flex-direction:column;gap:10px;}
+.md-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px;align-items:stretch;}
+.md-row.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);}
+.md-row.rev .md-vid{order:2;}
+.md-vid{position:relative;z-index:6;border-radius:8px;overflow:hidden;background:#F6F5F9;aspect-ratio:918/660;}
+.md-vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.md-txt{border-radius:8px;background:var(--stage);padding:clamp(24px,3vw,48px);display:flex;flex-direction:column;justify-content:flex-end;gap:14px;}
+.md-txt h3{margin:0;font-size:clamp(28px,2.6vw,40px);font-weight:600;letter-spacing:-.03em;line-height:1.1;}
+.md-txt p{margin:0;font-size:18px;line-height:1.5;color:var(--mute);text-wrap:pretty;max-width:46ch;}
+@media (max-width:900px){.md-row,.md-row.rev{grid-template-columns:1fr;}.md-row.rev .md-vid{order:0;}}
+.flow{margin:40px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;counter-reset:f;}
+.flow li{counter-increment:f;display:flex;align-items:center;gap:10px;height:44px;padding:0 16px 0 8px;border-radius:100px;background:var(--stage);font-size:17px;font-weight:500;}
+.flow li::before{content:counter(f);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ink,#111);color:var(--bg,#fff);font-family:'IBM Plex Mono',monospace;font-size:13px;}
+.g-grid{margin-top:40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.g-card{position:relative;z-index:6;margin:0;border-radius:8px;background:var(--stage);overflow:hidden;display:flex;flex-direction:column;}
+.g-card img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;}
+.g-card figcaption{padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px;}
+.g-card b{font-size:21px;font-weight:600;letter-spacing:-.015em;}
+.g-card span{font-size:16px;line-height:1.45;color:var(--mute);text-wrap:pretty;}
+.ct{margin-top:40px;display:flex;flex-direction:column;border-top:1px solid var(--line2);}
+.ct-row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line2);font-size:18px;line-height:1.4;}
+.ct-row span:nth-child(2){color:var(--mute);}
+.ct-row span:nth-child(3){font-weight:600;}
+.ct-head span{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:.025em;text-transform:uppercase;color:var(--lbl) !important;}
+@media (max-width:700px){.g-grid{grid-template-columns:1fr;}.ct-row{grid-template-columns:1fr 1fr;}.ct-row span:first-child{grid-column:1/-1;}}
+@media (max-width:1000px){.cs-stats,.st-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:900px){.cs-spot{grid-template-columns:1fr;}}
+@media (max-width:560px){.cs-stats{grid-template-columns:1fr;}}
+
+/* ---- Argos ---- */
+.ag-cl{margin-top:40px;list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+.ag-cl li{position:relative;z-index:6;display:flex;flex-direction:column;gap:14px;padding:12px 12px 16px;border-radius:8px;background:var(--stage);}
+.ag-logo{height:104px;border-radius:6px;background:#fff;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);}
+.ag-logo svg{display:block;width:auto;}
+.ag-am{display:flex;align-items:center;gap:10px;color:#0E1F3E;font-weight:600;font-size:19px;letter-spacing:-.02em;}
+.ag-cl b{display:block;padding:0 4px;font-size:19px;font-weight:600;letter-spacing:-.015em;line-height:1.2;}
+.ag-cl small{display:block;padding:0 4px;margin-top:4px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:12px;letter-spacing:.025em;line-height:1.4;text-transform:uppercase;color:var(--lbl);}
+.ag-steps{flex:0 1 640px;}
+.ag-pill{position:absolute;z-index:7;height:26px;padding:0 10px;display:flex;align-items:center;border-radius:100px;background:#fff;color:#111;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:13px;letter-spacing:.025em;text-transform:uppercase;pointer-events:none;}
+@media (max-width:1000px){.ag-cl{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:560px){.ag-pill{height:22px;font-size:11px;padding:0 8px;}}
+/* ---- header responsive + menu ---- */
+.nav-burger{display:none !important;}
+.site-menu{position:fixed;inset:0;z-index:100;box-sizing:border-box;padding:30px 5vw 40px;display:flex;flex-direction:column;background:var(--bg,#fff);color:var(--ink,#111);visibility:hidden;opacity:0;transition:opacity .35s ease,visibility 0s linear .35s;overflow-y:auto;overscroll-behavior:contain;}
+html[data-menu="open"] .site-menu{visibility:visible;opacity:1;transition:opacity .35s ease,visibility 0s;}
+html[data-menu="open"],html[data-menu="open"] body{overflow:hidden;}
+.sm-top{display:flex;justify-content:space-between;align-items:center;gap:20px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:.025em;line-height:1.6;text-transform:uppercase;color:#888;}
+.sm-close,.nav-burger{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:44px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:.025em;text-transform:uppercase;color:var(--ink,#111);}
+.burger-ic{position:relative;width:22px;height:12px;display:inline-block;}
+.burger-ic i{position:absolute;left:0;right:0;height:2px;border-radius:2px;background:currentColor;transition:transform .45s cubic-bezier(.34,1.56,.64,1);}
+.burger-ic i:first-child{top:0;}
+.burger-ic i:last-child{bottom:0;}
+.sm-close .burger-ic i:first-child{top:5px;transform:rotate(45deg);}
+.sm-close .burger-ic i:last-child{bottom:5px;transform:rotate(-45deg);}
+.nav-burger:focus-visible,.sm-close:focus-visible,.sm-links a:focus-visible,.sm-foot a:focus-visible{outline:2px solid var(--ink,#111);outline-offset:4px;border-radius:4px;}
+.sm-links{margin:auto 0;padding:48px 0;display:flex;flex-direction:column;}
+.sm-links a{display:flex;align-items:baseline;gap:16px;padding:6px 0;border-bottom:1px solid var(--line2,#e2e2e2);font-family:'Inter',sans-serif;font-weight:600;font-size:clamp(44px,11vw,112px);line-height:1;letter-spacing:-.055em;color:var(--ink,#111);text-decoration:none;opacity:0;transform:translateY(28px);transition:opacity .5s ease,transform .6s cubic-bezier(.16,1,.3,1);}
+.sm-links a:first-child{border-top:1px solid var(--line2,#e2e2e2);}
+.sm-links a[aria-current="page"]{color:#888;}
+.sm-i{flex:none;width:2.2em;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:.025em;color:#888;}
+.sm-n{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:.025em;color:#888;align-self:flex-start;margin-top:.6em;}
+html[data-menu="open"] .sm-links a{opacity:1;transform:none;}
+html[data-menu="open"] .sm-links a:nth-child(2){transition-delay:.05s;}
+html[data-menu="open"] .sm-links a:nth-child(3){transition-delay:.1s;}
+html[data-menu="open"] .sm-links a:nth-child(4){transition-delay:.15s;}
+.sm-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 40px;}
+.sm-col{display:flex;flex-direction:column;gap:6px;}
+.sm-col span{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:.025em;text-transform:uppercase;color:#888;}
+.sm-col a{font-size:19px;line-height:1.4;letter-spacing:-.01em;color:var(--ink,#111);text-decoration:none;}
+@media (max-width:1100px){
+  .site-nav{grid-template-columns:1fr auto !important;}
+  .nav-links,.nav-theme{display:none !important;}
+  .nav-burger{display:flex !important;justify-self:end;}
+}
+@media (max-width:700px){
+  .pg-eyebrow,.pg-title,.pg-intro{text-align:left !important;}
+  .pg-intro{margin-left:0 !important;margin-right:0 !important;}
+  .pg-title{font-size:clamp(44px,15vw,96px) !important;white-space:normal !important;line-height:.92 !important;text-wrap:balance;}
+  .pg-logo [data-logo-text]{font-size:clamp(44px,15vw,96px) !important;white-space:normal !important;line-height:.92 !important;display:block !important;}
+  .pg-intro-row{flex-direction:column;align-items:flex-start;}
+  .pg-intro-row p{text-align:left !important;}
+}
+@media (prefers-reduced-motion:reduce){.site-menu,.sm-links a,.burger-ic i{transition:none !important;}}
+</style>
+<style>.nav-right{justify-self:end;display:flex;align-items:center;gap:36px;}.lang-switch{display:inline-flex;align-items:center;gap:6px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:.025em;text-transform:uppercase;color:#888;}.lang-switch a{color:#888;transition:color .3s;}.lang-switch a:hover,.lang-switch a[aria-current]{color:var(--ink,#111);}.lang-switch a:focus-visible{outline:2px solid var(--ink,#111);outline-offset:3px;border-radius:2px;}.sm-lang .lang-switch{font-size:16px;gap:10px;}@media (max-width:1100px){.nav-right{display:none !important;}}</style>
+</head>
+<body>
+<div data-dc-ref="rootRef" style="padding:0 5vw;font-family:'Inter',sans-serif;color:var(--ink,#111);background:var(--bg,#fff);transition:background .4s,color .4s;min-height:100vh;">
+
+  <nav class="site-nav" style="padding-top:30px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:#888;">
+    <a href="./" data-enter="0,40" style="justify-self:start;"><span data-roll="">Lorenzo Selenati</span></a>
+    <div class="nav-links" style="display:flex;gap:75px;flex-wrap:wrap;justify-content:center;">
+      <a href="./" data-enter="80,40"><span data-roll="">Home</span></a>
+      <a href="projects" data-enter="160,40"><span data-roll="">Projects(9)</span></a>
+      <a href="about" data-enter="240,40"><span data-roll="">About</span></a>
+      <a href="contact" data-enter="320,40"><span data-roll="">Contact</span></a>
+    </div>
+    <div class="nav-right"><span class="lang-switch" role="group" aria-label="Language"><a href="../home-material" hreflang="it" lang="it">IT</a><span aria-hidden="true">/</span><a href="home-material" hreflang="en" lang="en" aria-current="true">EN</a></span><button data-dc-on="click:toggleTheme" class="nav-theme" aria-label="Toggle dark theme" data-enter="320,40" style="all:unset;cursor:pointer;justify-self:end;display:flex;align-items:center;gap:10px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;">
+      <span style="color:var(--lt,#111);transition:color .3s;">Light</span>
+      <span style="position:relative;width:44px;height:22px;border-radius:100px;background:var(--ink,#111);transition:background .3s;">
+        <span style="position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--bg,#fff);transform:translateX(var(--knob,0px));transition:transform .45s cubic-bezier(.34,1.56,.64,1),background .3s;"></span>
+      </span>
+      <span style="color:var(--dk,#888);transition:color .3s;">Dark</span>
+    </button></div>
+    <button type="button" class="nav-burger" data-menu-btn="" aria-expanded="false" aria-controls="site-menu">Menu<span class="burger-ic" aria-hidden="true"><i></i><i></i></span></button>
+  </nav>
+
+  <div class="site-menu" id="site-menu" data-menu="" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="sm-top">
+      <a href="./" style="color:#888;text-decoration:none;">Lorenzo Selenati</a>
+      <button type="button" class="sm-close" data-menu-close="" aria-label="Close menu">Close<span class="burger-ic" aria-hidden="true"><i></i><i></i></span></button>
+    </div>
+    <nav class="sm-links" aria-label="Main menu">
+      <a href="./"><span class="sm-i">01</span><span data-roll="">Home</span></a>
+      <a href="projects"><span class="sm-i">02</span><span data-roll="">Projects</span><sup class="sm-n">9</sup></a>
+      <a href="about"><span class="sm-i">03</span><span data-roll="">About</span></a>
+      <a href="contact"><span class="sm-i">04</span><span data-roll="">Contact</span></a>
+    </nav>
+    <div class="sm-foot">
+      <div class="sm-col"><span>Contact</span><a href="mailto:selenati.lorenzo@gmail.com">selenati.lorenzo@gmail.com</a><a href="tel:+393911778609">+39 391 177 8609</a></div>
+      <div class="sm-col sm-lang"><span>Language</span><span class="lang-switch" role="group" aria-label="Language"><a href="../home-material" hreflang="it" lang="it">IT</a><span aria-hidden="true">/</span><a href="home-material" hreflang="en" lang="en" aria-current="true">EN</a></span></div><div class="sm-col"><span>Social</span><a href="https://www.linkedin.com/in/lorenzo-selenati-a84012138/" target="_blank" rel="noopener">LinkedIn</a></div>
+      <button data-dc-on="click:toggleTheme" aria-label="Toggle dark theme" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;">
+        <span style="color:var(--lt,#111);transition:color .3s;">Light</span>
+        <span style="position:relative;width:44px;height:22px;border-radius:100px;background:var(--ink,#111);transition:background .3s;">
+          <span style="position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--bg,#fff);transform:translateX(var(--knob,0px));transition:transform .45s cubic-bezier(.34,1.56,.64,1),background .3s;"></span>
+        </span>
+        <span style="color:var(--dk,#888);transition:color .3s;">Dark</span>
+      </button>
+    </div>
+  </div>
+
+
+
+  <p class="cs-lbl pg-eyebrow" data-enter="100,25" style="margin:100px 0 0;text-align:center;">UX/UI — E-reader interface</p>
+  <h1 class="pg-title" data-enter="150,25" style="margin:22px 0 0;text-align:center;font-size:9vw;font-weight:600;letter-spacing:-0.06em;line-height:0.874;color:var(--ink,#111);white-space:nowrap;">Home Material</h1>
+  <p class="pg-intro" data-enter="250,25" style="margin:48px auto 0;max-width:820px;text-align:center;font-size:clamp(19px,1.8vw,24px);line-height:1.4;letter-spacing:-0.01em;color:var(--mute);text-wrap:pretty;">A new interface for my <span style="color:var(--ink,#111);">Kindle</span>, in the style of <span style="color:var(--ink,#111);">Material 3 Expressive</span> but entirely in grayscale, designed for the e-ink screen. I designed it screen by screen and brought it to the device as a plugin for <span style="color:var(--ink,#111);">KOReader</span>, the open-source reader. Alongside it is <span style="color:var(--ink,#111);">Scaffale</span>, a desktop app that manages books over USB.</p>
+
+  <div data-enter="400,25" style="position:relative;margin-top:64px;aspect-ratio:1365/768;border-radius:8px;overflow:clip;"><div data-webgl="img" data-tone="#E5E3DE" data-src="../assets/kindle-hero.jpg" role="img" aria-label="Three Kindles with Home Material&#x27;s Library, Home and Stats screens" style="position:absolute;inset:0;border-radius:8px;background:#E5E3DE url(../assets/kindle-hero.jpg) center/cover no-repeat;"></div></div>
+
+  <section data-enter="0,25" style="position:relative;z-index:6;margin-top:10px;border-radius:8px;padding:40px;box-sizing:border-box;color:#fff;">
+    <div data-webgl="panel" style="position:absolute;inset:0;border-radius:8px;background:var(--panel,#111);"></div>
+    <div style="position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px 40px;">
+      <span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:#888;flex:1 1 200px;">Overview</span>
+      <div style="flex:0 1 640px;display:flex;flex-direction:column;gap:28px;">
+        <p style="margin:0;font-size:21px;line-height:1.4;letter-spacing:-0.01em;color:rgba(255,255,255,.8);text-wrap:pretty;">I wanted a home screen of my own design on my Kindle, like the launchers you install on smart TVs. I designed Home Material: a Home that picks the book up where I left off, a library with filters, reading stats, a screensaver with the cover and the panels you need while reading.</p>
+        <p style="margin:0;font-size:21px;line-height:1.4;letter-spacing:-0.01em;color:rgba(255,255,255,.8);text-wrap:pretty;">The project made it all the way to the device: the screens became a plugin for KOReader, installed and working on my Kindle. To load books, I then designed Scaffale, a desktop app with the same visual language.</p>
+        <div style="display:flex;flex-direction:column;border-top:1px solid #2a2a2a;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding:8px 0;border-bottom:1px solid #2a2a2a;"><span style="font-size:21px;line-height:1.333;letter-spacing:-0.01em;color:#fff;">Type</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:rgba(255,255,255,.8);">Concept, personal project</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding:8px 0;border-bottom:1px solid #2a2a2a;"><span style="font-size:21px;line-height:1.333;letter-spacing:-0.01em;color:#fff;">Role</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:rgba(255,255,255,.8);">Idea, UX/UI, development with AI</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding:8px 0;border-bottom:1px solid #2a2a2a;"><span style="font-size:21px;line-height:1.333;letter-spacing:-0.01em;color:#fff;">Device</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:rgba(255,255,255,.8);">Kindle 2022 / e-ink 300 ppi</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding:8px 0;border-bottom:1px solid #2a2a2a;"><span style="font-size:21px;line-height:1.333;letter-spacing:-0.01em;color:#fff;">Tools</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:rgba(255,255,255,.8);">KOReader / Lua / Claude</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding:8px 0;border-bottom:1px solid #2a2a2a;"><span style="font-size:21px;line-height:1.333;letter-spacing:-0.01em;color:#fff;">Year</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:rgba(255,255,255,.8);">2026</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-sec" data-enter="0,25">
+    <div class="cs-split">
+      <span class="cs-lbl">The challenge</span>
+      <p class="cs-statement">Material 3 Expressive thrives on bright colors and motion. <span>A Kindle has neither: sixteen shades of gray and a screen that refreshes slowly and leaves ghosting. The challenge was bringing that language to a device that takes away its main tools, without losing its character.</span></p>
+    </div>
+    <div class="cs-stats">
+      <div><b>9</b><span>screens designed in Material style</span></div>
+      <div><b>2</b><span>directions explored, minimal and Material</span></div>
+      <div><b>16</b><span>shades of gray, the only palette available</span></div>
+      <div><b>1</b><span>desktop app, to manage books over USB</span></div>
+    </div>
+  </section>
+
+  <section class="cs-sec">
+    <div class="cs-split" data-enter="0,25">
+      <span class="cs-lbl">Two directions</span>
+      <p class="cs-body">I started from two proposals for the same Home. The first is minimal, almost typographic: thin lines, lots of white and the cover as the only strong element. The second brings Material 3 Expressive to the Kindle, with rounded surfaces, filled buttons and shapes. I chose the second, and all the other screens grew from there.</p>
+    </div>
+    <div data-enter="0,25" style="position:relative;margin-top:40px;aspect-ratio:1365/768;border-radius:8px;overflow:clip;"><div data-webgl="img" data-tone="#E5E3DE" data-src="../assets/kindle-direzioni.jpg" role="img" aria-label="Two Kindles side by side: the minimal Home on the left, the Material 3 Expressive Home on the right" style="position:absolute;inset:0;border-radius:8px;background:#E5E3DE url(../assets/kindle-direzioni.jpg) center/cover no-repeat;"></div></div>
+  </section>
+
+  <section class="cs-sec">
+    <div class="cs-spot">
+      <div class="cs-txt" data-enter="0,25">
+        <span class="cs-lbl">Shapes instead of color</span>
+        <h3>On e-ink, expressiveness moves to shapes</h3>
+        <p>Without color, I entrusted Material 3 Expressive's character to its shapes: the “cookie” that counts your streak, the wavy ring of today's goal, the progress bar that waves up to where you've reached. Solid black marks the main actions, light grays act as surfaces.</p>
+      </div>
+      <div data-enter="80,25" style="position:relative;aspect-ratio:1/1;border-radius:8px;overflow:clip;"><div data-webgl="img" data-tone="#E5E3DE" data-src="../assets/kindle-forme.jpg" role="img" aria-label="The Home up close: the current book with the wavy progress bar, the goal ring at 34 of 45 minutes and the cookie shape with a 6-day streak" style="position:absolute;inset:0;border-radius:8px;background:#E5E3DE url(../assets/kindle-forme.jpg) center/cover no-repeat;"></div></div>
+    </div>
+  </section>
+
+  <section class="cs-sec" data-enter="0,25">
+    <div class="cs-split">
+      <span class="cs-lbl">Made for e-ink</span>
+      <p class="cs-body">Every choice takes into account how the screen works: no gradients or transparency, only solid fills and crisp outlines; strong contrast between text and surfaces; large buttons; paginated lists instead of scrolling. The settings also include screen cleaning, which every few pages clears the ghosting left by previous images.</p>
+    </div>
+  </section>
+
+  <section class="cs-sec">
+    <div class="cs-split" data-enter="0,25">
+      <span class="cs-lbl">Library, contents and notes</span>
+      <p class="cs-body">On e-ink, scrolling is slow and leaves traces, so lists are paginated: the library shows five books at a time, and the table of contents is browsed with arrows. The library can be filtered by reading, to read and finished, with each book's progress in a ring. Notes and highlights are gathered on a single screen and can be exported to a text file.</p>
+    </div>
+    <div data-enter="0,25" style="position:relative;margin-top:40px;aspect-ratio:1365/768;border-radius:8px;overflow:clip;"><div data-webgl="img" data-tone="#E5E3DE" data-src="../assets/kindle-libreria.jpg" role="img" aria-label="Three Kindles with the filterable Library, the table of contents with the current chapter highlighted and the Notes and highlights screen" style="position:absolute;inset:0;border-radius:8px;background:#E5E3DE url(../assets/kindle-libreria.jpg) center/cover no-repeat;"></div></div>
+  </section>
+
+  <section class="cs-sec">
+    <div class="cs-split" data-enter="0,25">
+      <span class="cs-lbl">While reading</span>
+      <p class="cs-body">The Appearance panel gathers everything that changes the page: three typefaces (Literata, Source Serif and Atkinson, designed for maximum legibility), size, line spacing, margins, dark theme, justified text and light. Selecting a word opens the offline dictionary, with syllabification, meanings, the sentence it appears in, etymology and synonyms; from there you can highlight it, add a note or look it up on Wikipedia.</p>
+    </div>
+    <div data-enter="0,25" style="position:relative;margin-top:40px;aspect-ratio:1365/768;border-radius:8px;overflow:clip;"><div data-webgl="img" data-tone="#E5E3DE" data-src="../assets/kindle-lettura.jpg" role="img" aria-label="Two Kindles while reading: the Appearance panel with typefaces, size, line spacing, margins and light, and the dictionary open on the word “dovizioso”" style="position:absolute;inset:0;border-radius:8px;background:#E5E3DE url(../assets/kindle-lettura.jpg) center/cover no-repeat;"></div></div>
+  </section>
+
+  <section class="cs-sec">
+    <div class="cs-spot">
+      <div data-enter="0,25" style="position:relative;aspect-ratio:1/1;border-radius:8px;overflow:clip;"><div data-webgl="img" data-tone="#E5E3DE" data-src="../assets/kindle-statistiche.jpg" role="img" aria-label="The week&#x27;s Stats with 4 hours and 10 minutes of reading, and the screensaver with the cover of I promessi sposi in a wavy shape" style="position:absolute;inset:0;border-radius:8px;background:#E5E3DE url(../assets/kindle-statistiche.jpg) center/cover no-repeat;"></div></div>
+      <div class="cs-txt" data-enter="80,25">
+        <span class="cs-lbl">Stats and screensaver</span>
+        <h3>Your reading pace, even with the Kindle off</h3>
+        <p>The stats show reading time by week, month or year, your streak and an estimate of when you'll finish the book at your pace. The screensaver, which on e-ink stays visible even while the Kindle sleeps, shows the current book's cover inside a wavy shape, with the percentage and the pages left to the end of the chapter.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-sec">
+    <div class="cs-split" data-enter="0,25">
+      <span class="cs-lbl">Scaffale, the desktop app</span>
+      <p class="cs-body">To load books without going through system folders, I designed Scaffale (“Bookshelf”), a twin of the Kindle library: same grays, same typefaces, same wavy bars. It recognizes the Kindle as soon as you plug in the USB cable and shows books as typographic covers, filterable by format. You add them by dragging them into the window, and rename, move or delete them together with the progress KOReader saves next to each book. It warns you when a format only opens with KOReader and, at the end, ejects the Kindle.</p>
+    </div>
+    <div data-enter="0,25" style="position:relative;margin-top:40px;aspect-ratio:1365/768;border-radius:8px;overflow:clip;"><div data-webgl="img" data-tone="#E5E3DE" data-src="../assets/kindle-scaffale.jpg" role="img" aria-label="The Scaffale window on the computer: the connected Kindle with free space, folders, the cover library and a book card with its actions; next to it, a Kindle with the Library" style="position:absolute;inset:0;border-radius:8px;background:#E5E3DE url(../assets/kindle-scaffale.jpg) center/cover no-repeat;"></div></div>
+  </section>
+
+  <section data-enter="0,25" style="position:relative;z-index:6;margin-top:150px;border-radius:8px;padding:40px;box-sizing:border-box;color:#fff;">
+    <div data-webgl="panel" style="position:absolute;inset:0;border-radius:8px;background:var(--panel,#111);"></div>
+    <div style="position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px 40px;">
+      <span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:#888;flex:1 1 200px;">The result</span>
+      <div style="flex:0 1 640px;display:flex;flex-direction:column;gap:28px;">
+        <p style="margin:0;font-size:21px;line-height:1.4;letter-spacing:-0.01em;color:rgba(255,255,255,.8);text-wrap:pretty;">Home Material didn't stay a mockup: it became a KOReader plugin, and the complete version, with every screen, is installed and working on my Kindle.</p>
+        <p style="margin:0;font-size:21px;line-height:1.4;letter-spacing:-0.01em;color:rgba(255,255,255,.8);text-wrap:pretty;">It's the project where I brought a design language created for color phones to a black-and-white screen, keeping its character while respecting the device's limits.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:#111;background:#fff;border-radius:100px;padding:8px 16px;">Concept</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:rgba(255,255,255,.8);background:#2a2a2a;border-radius:100px;padding:8px 16px;">UX/UI</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:rgba(255,255,255,.8);background:#2a2a2a;border-radius:100px;padding:8px 16px;">E-ink</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:rgba(255,255,255,.8);background:#2a2a2a;border-radius:100px;padding:8px 16px;">Material 3 Expressive</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:rgba(255,255,255,.8);background:#2a2a2a;border-radius:100px;padding:8px 16px;">KOReader</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:rgba(255,255,255,.8);background:#2a2a2a;border-radius:100px;padding:8px 16px;">Desktop app</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div style="padding-top:150px;display:flex;flex-direction:column;gap:20px;">
+    <span data-enter="0,25" style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:#888;">More projects</span>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:10px;">
+    <a href="pianta-viva" data-card="" data-roll-host="" data-enter="0,25" style="position:relative;z-index:6;display:block;aspect-ratio:1/1;container-type:inline-size;border-radius:8px;overflow:clip;color:#fff;">
+      <div data-webgl="img" data-tone="#2E5BD8" data-src="../assets/pv-cover.jpg" style="position:absolute;inset:0;border-radius:8px;background:#2E5BD8 url(../assets/pv-cover.jpg) center/cover no-repeat;"></div>
+      <div style="position:absolute;left:30px;right:30px;top:30px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;">
+        <h2 style="margin:0;flex:0 1 auto;min-width:0;max-width:calc(100% - 50px);font-size:clamp(30px,3.2vw,52px);font-size:clamp(26px,8.6cqw,48px);font-weight:600;line-height:0.95;letter-spacing:-0.045em;">Pianta<br>Viva</h2>
+        <span data-arrow="" aria-hidden="true" style="position:relative;flex:none;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.15);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);overflow:hidden;font-size:18px;">
+          <span data-a1="" style="position:absolute;inset:0;display:grid;place-items:center;">↗</span>
+          <span data-a2="" style="position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:translate(-120%,120%);">↗</span>
+        </span>
+      </div>
+      <div style="position:absolute;bottom:30px;display:flex;gap:5px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;text-transform:uppercase;left:30px;">
+        <span style="height:26px;padding:0 10px;display:flex;align-items:center;border-radius:100px;background:#fff;color:#111;">Concept</span>
+        <span style="height:26px;padding:0 10px;display:flex;align-items:center;border-radius:100px;background:rgba(0,0,0,.15);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);">3D web app</span>
+      </div>
+      <div style="position:absolute;bottom:30px;display:flex;gap:5px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;text-transform:uppercase;right:30px;">
+        <span style="height:26px;padding:0 10px;display:flex;align-items:center;border-radius:100px;background:rgba(0,0,0,.15);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);">2026</span>
+      </div>
+    </a>
+    <a href="ai-assistant-lab" data-card="" data-roll-host="" data-enter="0,25" style="position:relative;z-index:6;display:block;aspect-ratio:1/1;container-type:inline-size;border-radius:8px;overflow:clip;color:#fff;">
+      <div data-webgl="img" data-tone="#6D3FE0" data-src="../assets/tut-cover.jpg" style="position:absolute;inset:0;border-radius:8px;background:#6D3FE0 url(../assets/tut-cover.jpg) center/cover no-repeat;"></div>
+      <div style="position:absolute;left:30px;right:30px;top:30px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;">
+        <h2 style="margin:0;flex:0 1 auto;min-width:0;max-width:calc(100% - 50px);font-size:clamp(30px,3.2vw,52px);font-size:clamp(26px,8.6cqw,48px);font-weight:600;line-height:0.95;letter-spacing:-0.045em;">AI Assistant<br>Lab</h2>
+        <span data-arrow="" aria-hidden="true" style="position:relative;flex:none;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.15);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);overflow:hidden;font-size:18px;">
+          <span data-a1="" style="position:absolute;inset:0;display:grid;place-items:center;">↗</span>
+          <span data-a2="" style="position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:translate(-120%,120%);">↗</span>
+        </span>
+      </div>
+      <div style="position:absolute;left:30px;bottom:30px;display:flex;gap:5px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;text-transform:uppercase;">
+        <span style="height:26px;padding:0 10px;display:flex;align-items:center;border-radius:100px;background:#fff;color:#111;">Concept</span>
+        <span style="height:26px;padding:0 10px;display:flex;align-items:center;border-radius:100px;background:rgba(0,0,0,.15);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);">Motion / UI</span>
+      </div>
+      <div style="position:absolute;right:30px;bottom:30px;display:flex;gap:5px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;text-transform:uppercase;">
+        <span style="height:26px;padding:0 10px;display:flex;align-items:center;border-radius:100px;background:rgba(0,0,0,.15);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);">2026</span>
+      </div>
+    </a>
+    </div>
+  </div>
+
+  <footer style="padding-top:150px;padding-bottom:40px;">
+    <div data-enter="0,25" style="display:flex;flex-wrap:wrap;gap:40px 0;">
+      <div style="flex:0 0 180px;display:flex;flex-direction:column;gap:10px;">
+        <span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:#888;">Social</span>
+        <div style="display:flex;flex-direction:column;align-items:flex-start;font-size:21px;line-height:1.333;letter-spacing:-0.01em;">
+          <a href="https://www.linkedin.com/in/lorenzo-selenati-a84012138/" target="_blank" rel="noopener"><span data-roll="">LinkedIn</span></a>
+        </div>
+      </div>
+      <div style="flex:0 0 180px;display:flex;flex-direction:column;gap:10px;">
+        <span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:#888;">Menu</span>
+        <div style="display:flex;flex-direction:column;align-items:flex-start;font-size:21px;line-height:1.333;letter-spacing:-0.01em;">
+          <a href="./"><span data-roll="">Home</span></a><a href="projects"><span data-roll="">Projects</span></a><a href="about"><span data-roll="">About</span></a>
+        </div>
+      </div>
+      <div style="margin-left:auto;flex:0 0 300px;display:flex;flex-direction:column;gap:10px;">
+        <span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:#888;">Contact</span>
+        <div style="display:flex;flex-direction:column;align-items:flex-start;font-size:21px;line-height:1.333;letter-spacing:-0.01em;">
+          <a href="mailto:selenati.lorenzo@gmail.com"><span data-roll="">selenati.lorenzo@gmail.com</span></a><a href="tel:+393911778609"><span data-roll="">+39 391 177 8609</span></a>
+        </div>
+      </div>
+    </div>
+    <div data-logo="" data-enter="0,25" style="position:relative;margin-top:60px;">
+      <div data-logo-text="" style="display:inline-block;font-family:'Inter',sans-serif;font-weight:600;font-size:11.2vw;line-height:0.8;letter-spacing:-0.06em;white-space:nowrap;color:var(--ink,#111);">Lorenzo Selenati</div>
+    </div>
+    <div style="margin-top:60px;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:#888;">
+      <a href="contact" style="justify-self:start;"><span data-roll="">Start a project ↗</span></a>
+      <button data-dc-on="click:toTop" style="all:unset;cursor:pointer;justify-self:center;"><span data-roll="">Back to top ↑</span></button>
+      <span style="justify-self:end;">©2026</span>
+    </div>
+  </footer>
+</div>
+<script src="../js/dc-static.js"></script>
+<script>
+class Component extends DCLogic {
+  rootRef = React.createRef();
+  componentDidMount() {
+    try { document.documentElement.dataset.theme = sessionStorage.getItem('ls-theme') || 'light'; } catch (e) {}
+    this._alive = true; this._cleanup = [];
+    this.reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.noGL = matchMedia('(hover: none) and (pointer: coarse)').matches; // su telefoni e tablet niente livello WebGL: immagini e pannelli restano nel DOM e scorrono insieme alla pagina
+    this.setupEnter();
+    this.setupMenu();
+    this.setupVideos();
+    this.fitLogos();
+    document.fonts.ready.then(() => this._alive && this.fitLogos());
+    this.waitLibs(0);
+  }
+  componentWillUnmount() {
+    this._alive = false; cancelAnimationFrame(this._raf);
+    this._cleanup.forEach(f => { try { f(); } catch (e) {} });
+    if (this.lenis) this.lenis.destroy();
+  }
+  on(t, e, f, o) { t.addEventListener(e, f, o); this._cleanup.push(() => t.removeEventListener(e, f, o)); }
+  waitLibs(n) {
+    if (!this._alive) return;
+    if (((window.THREE || this.noGL) && window.Lenis) || n > 60) document.fonts.ready.then(() => this._alive && this.init());
+    else setTimeout(() => this.waitLibs(n + 1), 100);
+  }
+  ink() { return document.documentElement.dataset.theme === 'dark' ? '#f2f2f2' : '#111'; }
+  setupMenu() {
+    const root = this.rootRef.current; if (!root) return;
+    const btn = root.querySelector('[data-menu-btn]'), menu = root.querySelector('[data-menu]');
+    if (!btn || !menu) return;
+    const html = document.documentElement;
+    const focusables = () => [...menu.querySelectorAll('a[href],button')].filter(el => el.offsetParent !== null);
+    const set = open => {
+      if (open) html.dataset.menu = 'open'; else delete html.dataset.menu;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (this.lenis) { if (open) this.lenis.stop(); else this.lenis.start(); }
+      if (open) { this._menuFocus = document.activeElement; const c = menu.querySelector('[data-menu-close]'); if (c) setTimeout(() => c.focus(), 50); }
+      else if (this._menuFocus && this._menuFocus.focus) this._menuFocus.focus();
+    };
+    this.on(btn, 'click', () => set(true));
+    menu.querySelectorAll('[data-menu-close]').forEach(b => this.on(b, 'click', () => set(false)));
+    menu.querySelectorAll('.sm-links a').forEach(a => this.on(a, 'click', () => set(false)));
+    this.on(document, 'keydown', e => {
+      if (!html.dataset.menu) return;
+      if (e.key === 'Escape') { e.preventDefault(); set(false); return; }
+      if (e.key === 'Tab') {
+        const f = focusables(); if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    const mq = matchMedia('(min-width: 1101px)');
+    const onMq = () => { if (mq.matches && html.dataset.menu) set(false); };
+    if (mq.addEventListener) { mq.addEventListener('change', onMq); this._cleanup.push(() => mq.removeEventListener('change', onMq)); }
+    this._cleanup.push(() => { delete html.dataset.menu; });
+  }
+  setupEnter() {
+    const root = this.rootRef.current; if (!root) return;
+    const ents = [...root.querySelectorAll('[data-enter]')];
+    if (this.reduce) return;
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      const [d, dy] = e.target.dataset.enter.split(',').map(Number);
+      const a = e.target.animate([{ opacity: 0, transform: `translateY(${dy}px)` }, { opacity: 1, transform: 'none' }], { duration: 600, delay: d, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' });
+      e.target.style.opacity = '';
+      a.onfinish = () => a.cancel();
+    }), { threshold: 0.02 });
+    ents.forEach(el => { el.style.opacity = 0; io.observe(el); });
+    this._cleanup.push(() => io.disconnect());
+  }
+  setupVideos() {
+    const root = this.rootRef.current; if (!root) return;
+    const vids = [...root.querySelectorAll('video[data-play]')];
+    vids.forEach(v => { v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; if (this.reduce) v.controls = true; });
+    if (this.reduce || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: 0.2 });
+    vids.forEach(v => io.observe(v));
+    this._cleanup.push(() => io.disconnect());
+  }
+  fitLogos() {
+    const root = this.rootRef.current; if (!root) return;
+    root.querySelectorAll('[data-logo]').forEach(w => {
+      const t = w.querySelector('[data-logo-text]');
+      t.style.fontSize = '100px';
+      const m = t.getBoundingClientRect().width;
+      if (m) t.style.fontSize = (100 * w.clientWidth / m) + 'px';
+    });
+  }
+  setupRoll(root) {
+    const ease = 'cubic-bezier(.34,1.56,.64,1)';
+    root.querySelectorAll('[data-roll]').forEach(el => {
+      if (el._rollTxt == null) el._rollTxt = el.textContent;
+      const txt = el._rollTxt, word = el.dataset.roll === 'word';
+      el.textContent = '';
+      const box = document.createElement('span');
+      box.style.cssText = 'display:inline-grid;overflow:hidden;vertical-align:top;';
+      const mk = b => {
+        const r = document.createElement('span');
+        r.style.cssText = 'grid-area:1/1;display:block;white-space:pre;';
+        const parts = word ? [txt] : [...txt];
+        const ls = parts.map(ch => {
+          const s = document.createElement('span'); s.textContent = ch;
+          s.style.cssText = `display:inline-block;white-space:pre;transform:translateY(${b ? 110 : 0}%);transition:transform .5s ${ease};`;
+          r.appendChild(s); return s;
+        });
+        box.appendChild(r); return ls;
+      };
+      const A = mk(false), B = mk(true);
+      el.appendChild(box);
+      const set = inn => {
+        const n = A.length;
+        A.forEach((s, i) => {
+          const d = (inn ? i : n - 1 - i) * 30 + 'ms';
+          s.style.transitionDelay = d; B[i].style.transitionDelay = d;
+          s.style.transform = `translateY(${inn ? -110 : 0}%)`;
+          B[i].style.transform = `translateY(${inn ? 0 : 110}%)`;
+        });
+      };
+      const host = el.closest('[data-roll-host]') || el.closest('a,button') || el;
+      this.on(host, 'mouseenter', () => set(true));
+      this.on(host, 'mouseleave', () => set(false));
+    });
+  }
+  makePlaceholder(T, tone, label) {
+    const c = document.createElement('canvas'); c.width = c.height = 1024;
+    const x = c.getContext('2d');
+    x.fillStyle = tone; x.fillRect(0, 0, 1024, 1024);
+    x.strokeStyle = 'rgba(0,0,0,.08)'; x.lineWidth = 2;
+    for (let i = -1024; i < 2048; i += 34) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + 1024, 1024); x.stroke(); }
+    x.fillStyle = 'rgba(255,255,255,.55)'; x.font = '500 22px "IBM Plex Mono", monospace';
+    x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(label || 'IMAGE', 512, 512);
+    const t = new T.CanvasTexture(c); t.minFilter = T.LinearFilter; return t;
+  }
+  init() {
+    const root = this.rootRef.current; if (!root) return;
+    const T = this.noGL ? null : window.THREE, reduce = this.reduce;
+    if (!reduce) this.setupRoll(root);
+    let lenis = null;
+    if (window.Lenis && !reduce) { lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true, wheelMultiplier: 1 }); this.lenis = lenis; }
+
+    // card hover (arrow swap + GL zoom)
+    const meshes = [];
+    root.querySelectorAll('[data-card]').forEach(card => {
+      const a1 = card.querySelector('[data-a1]'), a2 = card.querySelector('[data-a2]');
+      [a1, a2].forEach(a => a.style.transition = 'transform .45s cubic-bezier(.34,1.56,.64,1), opacity .3s');
+      this.on(card, 'mouseenter', () => { card._h = 1; a1.style.transform = 'translate(120%,-120%)'; a1.style.opacity = 0; a2.style.transform = 'none'; a2.style.opacity = 1; });
+      this.on(card, 'mouseleave', () => { card._h = 0; a1.style.transform = 'none'; a1.style.opacity = 1; a2.style.transform = 'translate(-120%,120%)'; a2.style.opacity = 0; });
+    });
+
+    // ---- Bend GL
+    let renderer = null, scene, cam;
+    if (T) {
+      try {
+        const cv = document.createElement('canvas');
+        cv.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:5;';
+        document.body.appendChild(cv);
+        renderer = new T.WebGLRenderer({ canvas: cv, alpha: true, antialias: true });
+        renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+        renderer.setSize(innerWidth, innerHeight, false);
+        this._cleanup.push(() => { renderer.dispose(); cv.remove(); });
+        scene = new T.Scene(); cam = new T.Camera();
+        const geo = new T.PlaneGeometry(1, 1, 32, 64);
+        const white = new T.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); white.needsUpdate = true;
+        const vs = `uniform vec4 uRect;uniform vec2 uViewport;uniform float uStrength;uniform float uVelocity;varying vec2 vUv;
+void main(){vUv=uv;vec2 p=uRect.xy+vec2(uv.x,1.0-uv.y)*uRect.zw;
+float yv=clamp(p.y/uViewport.y,-0.5,1.6);float v=clamp(uVelocity*0.015,0.,1.);
+float st=mix(0.62,0.40,v);float amt=uStrength*(1.+v);float k=max(0.,yv-st)/(1.-st);float bend=amt*k*k;
+float cx=uViewport.x*.5;p.x=cx+(p.x-cx)*(1.+bend);
+gl_Position=vec4(p.x/uViewport.x*2.-1.,1.-p.y/uViewport.y*2.,0.,1.);}`;
+        const fs = `uniform sampler2D uTex;uniform vec2 uSize;uniform vec2 uImgSize;uniform float uRadius;uniform float uHover;uniform vec3 uColor;uniform float uIsColor;uniform float uAlpha;uniform float uGlass;uniform float uFocus;uniform float uPR;varying vec2 vUv;
+float rr(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+#if GLASS
+float eio(float x){x=clamp(x,0.,1.);return x<.5?4.*x*x*x:1.-pow(-2.*x+2.,3.)*.5;}
+float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+#endif
+void main(){vec2 ratio=vec2(min((uSize.x/uSize.y)/(uImgSize.x/uImgSize.y),1.),min((uSize.y/uSize.x)/(uImgSize.y/uImgSize.x),1.));
+vec4 col;
+#if GLASS
+if(uGlass>.5){
+float n=7.;float fi=min(floor(vUv.x*n),n-1.);float c=(fi+.5)/n;float o=abs(fi-3.);
+float e=eio((uFocus-o*.08)/1.1);float sh=1.-smoothstep(0.,1.,(uFocus-o*.08-.2)/.8);
+float sx=mix(.38,1.,e),sy=mix(1.35,1.,e);
+vec2 s=vec2(c+(vUv.x-c)/sx,.5+(vUv.y-.5)/sy);
+vec2 uv=vec2(s.x*ratio.x+(1.-ratio.x)*.5,s.y*ratio.y+(1.-ratio.y)*.5);
+uv=(uv-.5)/(1.+0.05*uHover)+.5;
+vec2 tpc=uImgSize*ratio/uSize;
+float lb=max(0.,log2(max(tpc.x/sx,tpc.y/sy)/uPR));
+float sig=22.*(1.-e);
+vec4 acc;
+if(sig<.3){acc=textureLod(uTex,uv,lb);}else{
+float lod=max(lb,log2(sig*max(tpc.x,tpc.y))-1.);vec2 rad=sig*ratio/uSize;float ws=0.;acc=vec4(0.);
+for(int k=0;k<12;k++){float fk=float(k);float rr2=sqrt((fk+.5)/12.)*2.;float a=fk*2.39996;float w=exp(-.5*rr2*rr2);
+acc+=textureLod(uTex,uv+vec2(cos(a),sin(a))*rr2*rad,lod)*w;ws+=w;}
+acc/=ws;}
+vec3 cc=acc.rgb;float L=dot(cc,vec3(.2126,.7152,.0722));cc=mix(vec3(L),cc,mix(1.15,1.,e));
+float u=vUv.x*n-fi;float wpx=uSize.x/n;float px=u*wpx;
+float gn=.5+(hs(floor(vUv*uSize))-.5)*.35;
+vec3 ov=mix(2.*cc*gn,1.-2.*(1.-cc)*(1.-gn),step(.5,cc));cc=mix(cc,ov,.26*sh);
+cc=mix(cc,vec3(1.),.07*sh);
+float aw=u<.07?mix(.2,.07,u/.07):(u<.32?mix(.07,0.,(u-.07)/.25):0.);
+float ab=u<.62?0.:(u<.9?mix(0.,.1,(u-.62)/.28):mix(.1,.16,(u-.9)/.1));
+cc=mix(cc,vec3(1.),aw*sh);cc=mix(cc,vec3(0.),ab*sh);
+cc=mix(cc,vec3(0.),(1.-smoothstep(0.,1.,wpx-px))*.06*sh);
+col=vec4(cc,acc.a);
+}else{
+#endif
+vec2 uv=vec2(vUv.x*ratio.x+(1.-ratio.x)*.5,vUv.y*ratio.y+(1.-ratio.y)*.5);
+uv=(uv-.5)/(1.+0.05*uHover)+.5;
+col=mix(texture2D(uTex,uv),vec4(uColor,1.),uIsColor);
+#if GLASS
+}
+#endif
+float d=rr((vUv-.5)*uSize,uSize*.5,uRadius);col.a*=(1.-smoothstep(-1.,0.,d))*uAlpha;gl_FragColor=col;}`;
+        root.querySelectorAll('[data-webgl]').forEach(el => {
+          const kind = el.dataset.webgl, isPanel = kind === 'panel', isVideo = kind === 'video';
+          if (isVideo && reduce) return; // con movimento ridotto il video resta nel DOM, con i suoi controlli
+          const glass = kind === 'img' && !!el.closest('[data-card]') && renderer.capabilities.isWebGL2; // copertina di progetto: vetro cannettato
+          const u = {
+            uRect: { value: new T.Vector4() }, uViewport: { value: new T.Vector2(innerWidth, innerHeight) },
+            uStrength: { value: 0.05 }, uVelocity: { value: 0 },
+            uTex: { value: isPanel ? white : this.makePlaceholder(T, el.dataset.tone || '#e9e9e9', isVideo ? ' ' : el.dataset.label) },
+            uSize: { value: new T.Vector2(1, 1) }, uImgSize: { value: new T.Vector2(1024, 1024) },
+            uRadius: { value: el.dataset.radius ? +el.dataset.radius : 8 }, uHover: { value: 0 }, uColor: { value: new T.Vector3(17 / 255, 17 / 255, 17 / 255) },
+            uIsColor: { value: isPanel ? 1 : 0 }, uAlpha: { value: 1 },
+            uGlass: { value: glass ? 1 : 0 }, uFocus: { value: 0 }, uPR: { value: renderer.getPixelRatio() }
+          };
+          if (glass && u.uTex.value.isTexture) { u.uTex.value.minFilter = T.LinearMipmapLinearFilter; u.uTex.value.needsUpdate = true; }
+          if (!isPanel && el.dataset.src) new T.TextureLoader().load(el.dataset.src, t => { t.minFilter = glass ? T.LinearMipmapLinearFilter : T.LinearFilter; u.uTex.value = t; u.uImgSize.value.set(t.image.width, t.image.height); });
+          if (isVideo) {
+            // il video diventa una texture che si aggiorna a ogni fotogramma; prima di partire mostra il poster
+            let vt = null;
+            const use = () => { if (vt) return; vt = new T.VideoTexture(el); vt.minFilter = T.LinearFilter; vt.generateMipmaps = false; u.uTex.value = vt; u.uImgSize.value.set(el.videoWidth || 16, el.videoHeight || 9); };
+            if (el.poster) new T.TextureLoader().load(el.poster, t => { if (vt) return; t.minFilter = T.LinearFilter; u.uTex.value = t; u.uImgSize.value.set(t.image.width, t.image.height); });
+            if (el.readyState >= 2) use(); else el.addEventListener('loadeddata', use, { once: true });
+          }
+          const mat = new T.ShaderMaterial({ uniforms: u, defines: { GLASS: renderer.capabilities.isWebGL2 ? 1 : 0 }, vertexShader: vs, fragmentShader: fs, transparent: true, depthTest: false, depthWrite: false });
+          const mesh = new T.Mesh(geo, mat); mesh.frustumCulled = false; scene.add(mesh);
+          el.style.opacity = 0;
+          if (el.hasAttribute('data-host') && el.parentElement) el.parentElement.style.background = 'transparent'; // lo sfondo della scheda lo disegna la mesh
+          const cl = el.dataset.color ? [new T.Color(el.dataset.color), new T.Color(el.dataset.colorDark || el.dataset.color)] : null;
+          meshes.push({ el, u, mesh, cl, glass, ft: 0, card: el.closest('[data-card]'), ent: el.closest('[data-enter]') });
+        });
+      } catch (e) { renderer = null; root.querySelectorAll('[data-webgl]').forEach(el => el.style.opacity = ''); }
+    }
+
+    const onResize = () => {
+      this.fitLogos();
+      if (renderer) { renderer.setSize(innerWidth, innerHeight, false); meshes.forEach(m => m.u.uViewport.value.set(innerWidth, innerHeight)); }
+    };
+    this.on(window, 'resize', onResize);
+    this._onTheme = null;
+
+    let vel = 0, lastY = scrollY;
+    // vetro: ogni copertina va a fuoco una sola volta, quando la scheda entra nello schermo
+    const noHover = matchMedia('(hover: none)').matches; let glT = 0;
+    const tick = t => {
+      const dt = glT ? Math.min(0.05, (t - glT) / 1000) : 0; glT = t;
+      if (!this._alive) return;
+      if (lenis) lenis.raf(t);
+      const sy = scrollY, dark = document.documentElement.dataset.theme === 'dark';
+      const v = lenis ? Math.abs(lenis.velocity || 0) : Math.abs(sy - lastY); lastY = sy;
+      vel += (v - vel) * 0.1;
+      if (renderer) {
+        const vh = innerHeight, str = reduce ? 0 : (this.props.bendStrength ?? 0.05);
+        meshes.forEach(m => {
+          const r = m.el.getBoundingClientRect();
+          const vis = r.bottom > -150 && r.top < vh + 150; m.mesh.visible = vis; if (!vis) return;
+          m.u.uRect.value.set(r.left, r.top, r.width, r.height); m.u.uSize.value.set(r.width, r.height);
+          m.u.uStrength.value = str; m.u.uVelocity.value = vel;
+          const h = m.card && m.card._h ? 1 : 0; m.u.uHover.value += (h - m.u.uHover.value) * 0.08;
+          if (m.glass) { if (!m.seen && m.u.uAlpha.value > 0.6 && r.top < vh * 0.85 && r.bottom > vh * 0.1) m.seen = 1; m.ft = reduce ? 1.4 : (m.seen ? Math.min(1.4, m.ft + dt) : 0); m.u.uFocus.value = m.ft; } // vetro solo all'ingresso: la copertina va a fuoco una volta e poi resta nitida
+          if (m.u.uIsColor.value) { if (m.cl) { const c = m.cl[dark ? 1 : 0]; m.u.uColor.value.set(c.r, c.g, c.b); } else m.u.uColor.value.setScalar((dark ? 27 : 17) / 255); }
+          m.u.uAlpha.value = m.ent ? parseFloat(getComputedStyle(m.ent).opacity) : 1;
+        });
+        renderer.render(scene, cam);
+      }
+      this._raf = requestAnimationFrame(tick);
+    };
+    this._raf = requestAnimationFrame(tick);
+  }
+  renderVals() {
+    return {
+      rootRef: this.rootRef,
+      videoRef: this._vref || (this._vref = v => {
+        if (!v || v._lsv) return; v._lsv = 1;
+        v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.autoplay = false; v.controls = true; v.pause(); return; }
+        v.autoplay = true;
+        const go = () => v.play().catch(() => {});
+        v.addEventListener('canplay', go); v.addEventListener('loadeddata', go); go();
+      }),
+      toggleTheme: () => {
+        const h = document.documentElement, t = h.dataset.theme === 'dark' ? 'light' : 'dark';
+        h.dataset.theme = t; try { sessionStorage.setItem('ls-theme', t); } catch (e) {}
+        if (this._onTheme) this._onTheme();
+      },
+      toTop: () => { if (this.lenis) this.lenis.scrollTo(0, { duration: 1.4 }); else window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    };
+  }
+}
+DC.mount(Component, {"bendStrength": 0.15});
+</script>
+</body>
+</html>
