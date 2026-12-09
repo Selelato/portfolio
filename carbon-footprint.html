@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carbon Footprint — Lorenzo Selenati</title>
+<meta name="description" content="Una web app che guida le aziende nel calcolo della propria Carbon Footprint di Organizzazione secondo il GHG Protocol: tre Scope, quindici categorie, più…">
+<link rel="canonical" href="https://www.lorenzoselenati.com/carbon-footprint">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lorenzo Selenati">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Carbon Footprint — Lorenzo Selenati">
+<meta property="og:description" content="Una web app che guida le aziende nel calcolo della propria Carbon Footprint di Organizzazione secondo il GHG Protocol: tre Scope, quindici categorie, più…">
+<meta property="og:url" content="https://www.lorenzoselenati.com/carbon-footprint">
+<meta property="og:image" content="https://www.lorenzoselenati.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link href="fonts/fonts.css" rel="stylesheet">
+<script src="js/lenis.min.js"></script>
+<script src="js/three.min.js"></script>
+<script>try{document.documentElement.dataset.theme=sessionStorage.getItem('ls-theme')||'light'}catch(e){}</script>
+<style>
+:root{--mute:#5c5c5c;--lbl:#6b6b6b;--line2:#e2e2e2;--stage:#EEF3EF;}
+html[data-theme="dark"]{--ink:#f2f2f2;--bg:#0c0c0c;--panel:#1b1b1b;--logo-filter:invert(1);--knob:22px;--lt:#888;--dk:#f2f2f2;--mute:#a8a8a8;--lbl:#9a9a9a;--line2:#2a2a2a;--stage:#141a16;color-scheme:dark;}
+html,body{margin:0;background:var(--bg,#fff);color:var(--ink,#111);transition:background .4s;}
+body{overflow-x:clip;-webkit-font-smoothing:antialiased;font-family:'Inter',sans-serif;}
+a{color:inherit;text-decoration:none;}
+a:hover{color:inherit;}
+html.lenis,html.lenis body{height:auto;}
+.lenis.lenis-smooth{scroll-behavior:auto !important;}
+.lenis.lenis-stopped{overflow:clip;}
+.lenis.lenis-smooth iframe{pointer-events:none;}
+
+/* ---- case study ---- */
+.cs-lbl{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:.025em;line-height:1.6;text-transform:uppercase;color:var(--lbl);}
+.cs-sec{margin-top:150px;}
+.cs-split{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px 40px;}
+.cs-split>.cs-lbl{flex:1 1 200px;}
+.cs-body{flex:0 1 640px;margin:0;font-size:19px;line-height:1.5;color:var(--mute);text-wrap:pretty;}
+.cs-statement{flex:0 1 880px;margin:0;font-size:clamp(26px,3vw,42px);line-height:1.2;letter-spacing:-.025em;font-weight:500;text-wrap:pretty;}
+.cs-statement span{color:var(--mute);}
+.cs-stats{margin-top:64px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;}
+.cs-stats div{border-top:1px solid var(--line2);padding-top:24px;}
+.cs-stats b{display:block;font-size:clamp(64px,7.5vw,120px);font-weight:600;letter-spacing:-.06em;line-height:.85;}
+.cs-stats span{display:block;margin-top:14px;font-size:17px;line-height:1.4;color:var(--mute);max-width:24ch;}
+.cs-steps{margin-top:48px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;}
+.cs-step{border-top:1px solid var(--line2);padding-top:20px;display:flex;flex-direction:column;gap:12px;}
+.cs-step h3{margin:0;font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.2;}
+.cs-step p{margin:0;font-size:16px;line-height:1.55;color:var(--mute);text-wrap:pretty;}
+@media (max-width:1000px){.cs-stats,.cs-steps{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:560px){.cs-stats,.cs-steps{grid-template-columns:1fr;}}
+.cs-spot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;margin-top:10px;}
+.cs-spot.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);}
+.cs-spot.rev .cs-show{order:2;}
+.cs-show{position:relative;z-index:6;border-radius:8px;background:var(--stage);padding:clamp(20px,4vw,56px);display:grid;place-items:center;min-height:480px;overflow:hidden;}
+.cs-txt{padding:clamp(8px,3vw,48px);display:flex;flex-direction:column;justify-content:center;gap:16px;}
+.cs-txt h3{margin:0;font-size:clamp(28px,2.6vw,40px);font-weight:600;letter-spacing:-.03em;line-height:1.1;text-wrap:balance;}
+.cs-txt p{margin:0;font-size:19px;line-height:1.5;color:var(--mute);text-wrap:pretty;max-width:46ch;}
+@media (max-width:900px){.cs-spot,.cs-spot.rev{grid-template-columns:1fr;}.cs-spot.rev .cs-show{order:0;}.cs-show{min-height:0;}}
+
+/* ---- ricostruzione UI (dati dimostrativi) ---- */
+.cfo{font-family:'Inter',sans-serif;color:#101828;font-size:13px;line-height:1.4;text-align:left;}
+.cfo svg{flex:none;}
+.cfo-stage{position:relative;z-index:6;border-radius:8px;background:linear-gradient(143.5deg,#00704A 0%,#7DBF3F 100%);padding:64px clamp(14px,5vw,80px) 0;overflow:hidden;}
+.cfo-demo{position:absolute;left:24px;top:22px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:12px;letter-spacing:.025em;text-transform:uppercase;color:#fff;background:rgba(0,40,25,.35);border-radius:100px;padding:4px 12px;}
+.cfo-app{display:grid;grid-template-columns:84px minmax(0,1fr);background:#F9FAFB;border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,40,20,.55);max-width:1180px;margin:0 auto;}
+.cfo-side{background:linear-gradient(180deg,#008236 0%,#7DBF3F 100%);padding:14px 8px;display:flex;flex-direction:column;gap:4px;}
+.cfo-mark{width:36px;height:36px;border-radius:50%;background:#fff;color:#00704A;display:grid;place-items:center;margin:0 auto 12px;}
+.cfo-mark svg,.cfo-nav svg{width:18px;height:18px;}
+.cfo-nav{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 2px;border-radius:14px;border:1px solid transparent;font-size:9.5px;line-height:1.2;text-align:center;color:#fff;}
+.cfo-nav.on{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.25);}
+.cfo-main{padding:16px 22px 28px;display:flex;flex-direction:column;gap:16px;min-width:0;}
+.cfo-top{display:flex;justify-content:flex-end;}
+.cfo-pill{display:flex;align-items:center;gap:6px;background:#008236;border-radius:12px;padding:6px;flex-wrap:wrap;box-shadow:0 10px 24px -10px rgba(0,60,30,.55);}
+.cfo-b{height:32px;padding:0 10px;border-radius:9px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.2);color:#fff;display:inline-flex;align-items:center;gap:6px;font-size:12px;white-space:nowrap;}
+.cfo-b svg{width:14px;height:14px;}
+.cfo-av{width:24px;height:24px;border-radius:50%;background:#fff;color:#00704A;display:grid;place-items:center;font-size:10px;font-weight:700;}
+.cfo-hero{border-radius:14px;padding:22px;color:#fff;display:flex;flex-direction:column;gap:16px;background:linear-gradient(180deg,#008236 0%,#6DB33F 100%);}
+.cfo-eb{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.88);}
+.cfo-big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;}
+.cfo-big b{font-size:clamp(32px,3.6vw,48px);font-weight:700;letter-spacing:-.03em;line-height:1;}
+.cfo-big small{font-size:14px;font-weight:500;color:rgba(255,255,255,.9);}
+.cfo-trend{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.2);font-size:12px;font-weight:600;}
+.cfo-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+.cfo-kpi{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0;}
+.cfo-kpi span{font-size:11px;color:rgba(255,255,255,.9);}
+.cfo-kpi b{font-size:20px;font-weight:700;letter-spacing:-.02em;}
+.cfo-kpi b small{font-size:11px;font-weight:500;margin-left:3px;}
+.cfo-kh{display:flex;justify-content:space-between;align-items:center;gap:6px;}
+.cfo-seg{display:inline-flex;gap:2px;padding:2px;border-radius:7px;background:rgba(0,40,25,.25);}
+.cfo-seg i{font-style:normal;font-size:9.5px;font-weight:700;padding:2px 6px;border-radius:5px;color:#fff;}
+.cfo-seg i.on{background:#fff;color:#00704A;}
+.cfo-card{background:#fff;border:1px solid rgba(16,24,40,.10);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px;box-shadow:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06);min-width:0;}
+.cfo-h{margin:0;font-size:18px;font-weight:600;color:#00704A;letter-spacing:-.02em;}
+.cfo-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.cfo-stato{display:grid;grid-template-columns:1.3fr 1fr 1.1fr;border:1px solid rgba(16,24,40,.10);border-radius:12px;overflow:hidden;}
+.cfo-stato>div{padding:14px;min-width:0;}
+.cfo-stato>div+div{border-left:1px solid #E5E7EB;}
+.cfo-lbl{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#6A7282;margin-bottom:10px;}
+.cfo-muted{margin:0;font-size:12px;line-height:1.55;color:#4A5565;}
+.cfo-ring{display:flex;align-items:center;gap:12px;}
+.cfo-ring svg{width:96px;height:96px;}
+.cfo-leg{display:flex;flex-direction:column;gap:6px;font-size:11px;color:#4A5565;}
+.cfo-leg span{display:flex;align-items:center;gap:6px;}
+.cfo-leg i{width:8px;height:8px;border-radius:50%;display:inline-block;}
+.cfo-path{display:flex;flex-direction:column;gap:9px;}
+.cfo-path div{display:flex;gap:8px;align-items:center;font-size:12px;color:#4A5565;}
+.cfo-path i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:10px;font-weight:700;background:#F3F4F6;color:#6A7282;}
+.cfo-path i svg{width:12px;height:12px;}
+.cfo-path .ok i,.cfo-path .now i{background:#008236;color:#fff;}
+.cfo-path .now i{box-shadow:0 0 0 3px #DCFCE7;}
+.cfo-path .now{color:#00704A;font-weight:600;}
+.cfo-chip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap;}
+.cfo-chip.g{background:#ECFDF3;color:#047857;}
+.cfo-chip.o{background:#FFF7ED;color:#C2410C;}
+.cfo-chip.n{background:#F3F4F6;color:#4A5565;}
+.cfo-chip.b{background:#EFF6FF;color:#1D4ED8;}
+.cfo-q{width:min(440px,100%);}
+.cfo-qt{margin:0;font-size:16px;font-weight:600;line-height:1.35;color:#101828;}
+.cfo-hint{margin:-6px 0 0;font-size:12.5px;line-height:1.5;color:#4A5565;}
+.cfo-opt{display:flex;align-items:center;gap:10px;padding:11px 14px;border:1.5px solid #E5E7EB;border-radius:12px;font-size:14px;background:#fff;}
+.cfo-opt i{width:18px;height:18px;border-radius:50%;border:2px solid #CBD5E1;display:grid;place-items:center;flex:none;box-sizing:border-box;}
+.cfo-opt.on{border-color:#00704A;background:#F0FDF4;}
+.cfo-opt.on i{border-color:#00704A;}
+.cfo-opt.on i::after{content:"";width:8px;height:8px;border-radius:50%;background:#00704A;}
+.cfo-res{display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:1px solid #E5E7EB;}
+.cfo-res div{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;color:#101828;}
+.cfo-res .off{color:#6A7282;}
+.cfo-filters{width:min(470px,100%);display:flex;flex-direction:column;gap:10px;}
+.cfo-menu{width:230px;max-width:100%;background:#fff;border:1px solid rgba(16,24,40,.10);border-radius:12px;padding:6px;box-shadow:0 16px 32px -12px rgba(16,24,40,.25);display:flex;flex-direction:column;gap:2px;}
+.cfo-menu span{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;font-size:12.5px;color:#101828;}
+.cfo-menu span.on{background:#F0FDF4;color:#00704A;font-weight:600;}
+.cfo-menu svg{width:14px;height:14px;}
+.cfo-s2{border-radius:14px;padding:16px;background:linear-gradient(180deg,#008236 0%,#6DB33F 100%);color:#fff;display:flex;flex-direction:column;gap:12px;}
+.cfo-s2 .cfo-kpis{grid-template-columns:1fr 1fr;}
+.cfo-kpi.sel{background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.55);}
+.cfo-s3{width:min(560px,100%);}
+.cfo-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+.cfo-t{border-radius:12px;border:1px solid #E5E7EB;background:#F9FAFB;padding:10px;display:flex;flex-direction:column;gap:6px;min-height:118px;}
+.cfo-t .n{font-size:10.5px;font-weight:700;color:#6A7282;}
+.cfo-t b{font-size:12px;font-weight:600;line-height:1.3;flex:1;color:#101828;}
+.cfo-t .c{display:flex;gap:4px;flex-wrap:wrap;}
+.cfo-t .cfo-chip{height:19px;font-size:10px;padding:0 7px;}
+.cfo-t.ok{background:#F0FDF4;border-color:#BBF7D0;}
+.cfo-ai{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;border:1.5px solid transparent;background-image:linear-gradient(#fff,#fff),linear-gradient(135deg,#E07D3A 0%,#E60076 100%);background-origin:border-box;background-clip:padding-box,border-box;font-size:12.5px;line-height:1.5;color:#4A5565;}
+.cfo-ai .s{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#E07D3A 0%,#E60076 100%);display:grid;place-items:center;color:#fff;flex:none;}
+.cfo-ai .s svg{width:14px;height:14px;}
+.cfo-ai b{color:#101828;}
+@media (max-width:760px){.cfo-app{grid-template-columns:1fr;}.cfo-side{display:none;}.cfo-kpis{grid-template-columns:1fr 1fr;}.cfo-stato{grid-template-columns:1fr;}.cfo-stato>div+div{border-left:0;border-top:1px solid #E5E7EB;}.cfo-main{padding:12px;}.cfo-stage{padding:56px 12px 0;}}
+@media (max-width:560px){.cfo-tiles{grid-template-columns:1fr 1fr;}}
+
+/* ---- header responsive + menu ---- */
+.nav-burger{display:none !important;}
+.site-menu{position:fixed;inset:0;z-index:100;box-sizing:border-box;padding:30px 5vw 40px;display:flex;flex-direction:column;background:var(--bg,#fff);color:var(--ink,#111);visibility:hidden;opacity:0;transition:opacity .35s ease,visibility 0s linear .35s;overflow-y:auto;overscroll-behavior:contain;}
+html[data-menu="open"] .site-menu{visibility:visible;opacity:1;transition:opacity .35s ease,visibility 0s;}
+html[data-menu="open"],html[data-menu="open"] body{overflow:hidden;}
+.sm-top{display:flex;justify-content:space-between;align-items:center;gap:20px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:.025em;line-height:1.6;text-transform:uppercase;color:#888;}
+.sm-close,.nav-burger{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:44px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:.025em;text-transform:uppercase;color:var(--ink,#111);}
+.burger-ic{position:relative;width:22px;height:12px;display:inline-block;}
+.burger-ic i{position:absolute;left:0;right:0;height:2px;border-radius:2px;background:currentColor;transition:transform .45s cubic-bezier(.34,1.56,.64,1);}
+.burger-ic i:first-child{top:0;}
+.burger-ic i:last-child{bottom:0;}
+.sm-close .burger-ic i:first-child{top:5px;transform:rotate(45deg);}
+.sm-close .burger-ic i:last-child{bottom:5px;transform:rotate(-45deg);}
+.nav-burger:focus-visible,.sm-close:focus-visible,.sm-links a:focus-visible,.sm-foot a:focus-visible{outline:2px solid var(--ink,#111);outline-offset:4px;border-radius:4px;}
+.sm-links{margin:auto 0;padding:48px 0;display:flex;flex-direction:column;}
+.sm-links a{display:flex;align-items:baseline;gap:16px;padding:6px 0;border-bottom:1px solid var(--line2,#e2e2e2);font-family:'Inter',sans-serif;font-weight:600;font-size:clamp(44px,11vw,112px);line-height:1;letter-spacing:-.055em;color:var(--ink,#111);text-decoration:none;opacity:0;transform:translateY(28px);transition:opacity .5s ease,transform .6s cubic-bezier(.16,1,.3,1);}
+.sm-links a:first-child{border-top:1px solid var(--line2,#e2e2e2);}
+.sm-links a[aria-current="page"]{color:#888;}
+.sm-i{flex:none;width:2.2em;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:.025em;color:#888;}
+.sm-n{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:.025em;color:#888;align-self:flex-start;margin-top:.6em;}
+html[data-menu="open"] .sm-links a{opacity:1;transform:none;}
+html[data-menu="open"] .sm-links a:nth-child(2){transition-delay:.05s;}
+html[data-menu="open"] .sm-links a:nth-child(3){transition-delay:.1s;}
+html[data-menu="open"] .sm-links a:nth-child(4){transition-delay:.15s;}
+.sm-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 40px;}
+.sm-col{display:flex;flex-direction:column;gap:6px;}
+.sm-col span{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:.025em;text-transform:uppercase;color:#888;}
+.sm-col a{font-size:19px;line-height:1.4;letter-spacing:-.01em;color:var(--ink,#111);text-decoration:none;}
+@media (max-width:1100px){
+  .site-nav{grid-template-columns:1fr auto !important;}
+  .nav-links,.nav-theme{display:none !important;}
+  .nav-burger{display:flex !important;justify-self:end;}
+}
+@media (max-width:700px){
+  .pg-eyebrow,.pg-title,.pg-intro{text-align:left !important;}
+  .pg-intro{margin-left:0 !important;margin-right:0 !important;}
+  .pg-title{font-size:clamp(44px,15vw,96px) !important;white-space:normal !important;line-height:.92 !important;text-wrap:balance;}
+  .pg-logo [data-logo-text]{font-size:clamp(44px,15vw,96px) !important;white-space:normal !important;line-height:.92 !important;display:block !important;}
+  .pg-intro-row{flex-direction:column;align-items:flex-start;}
+  .pg-intro-row p{text-align:left !important;}
+}
+@media (prefers-reduced-motion:reduce){.site-menu,.sm-links a,.burger-ic i{transition:none !important;}}
+</style>
+</head>
+<body>
+<div data-dc-ref="rootRef" style="padding:0 5vw;font-family:'Inter',sans-serif;color:var(--ink,#111);background:var(--bg,#fff);transition:background .4s,color .4s;min-height:100vh;">
+
+  <nav class="site-nav" style="padding-top:30px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:#888;">
+    <a href="./" data-enter="0,40" style="justify-self:start;"><span data-roll="">Lorenzo Selenati</span></a>
+    <div class="nav-links" style="display:flex;gap:75px;flex-wrap:wrap;justify-content:center;">
+      <a href="./" data-enter="80,40"><span data-roll="">Home</span></a>
+      <a href="progetti" data-enter="160,40"><span data-roll="">Progetti(9)</span></a>
+      <a href="chi-sono" data-enter="240,40"><span data-roll="">Chi sono</span></a>
+      <a href="contatti" data-enter="320,40"><span data-roll="">Contattami</span></a>
+    </div>
+    <button data-dc-on="click:toggleTheme" class="nav-theme" aria-label="Attiva o disattiva il tema scuro" data-enter="320,40" style="all:unset;cursor:pointer;justify-self:end;display:flex;align-items:center;gap:10px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;">
+      <span style="color:var(--lt,#111);transition:color .3s;">Chiaro</span>
+      <span style="position:relative;width:44px;height:22px;border-radius:100px;background:var(--ink,#111);transition:background .3s;">
+        <span style="position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--bg,#fff);transform:translateX(var(--knob,0px));transition:transform .45s cubic-bezier(.34,1.56,.64,1),background .3s;"></span>
+      </span>
+      <span style="color:var(--dk,#888);transition:color .3s;">Scuro</span>
+    </button>
+    <button type="button" class="nav-burger" data-menu-btn="" aria-expanded="false" aria-controls="site-menu">Menu<span class="burger-ic" aria-hidden="true"><i></i><i></i></span></button>
+  </nav>
+
+  <div class="site-menu" id="site-menu" data-menu="" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="sm-top">
+      <a href="./" style="color:#888;text-decoration:none;">Lorenzo Selenati</a>
+      <button type="button" class="sm-close" data-menu-close="" aria-label="Chiudi il menu">Chiudi<span class="burger-ic" aria-hidden="true"><i></i><i></i></span></button>
+    </div>
+    <nav class="sm-links" aria-label="Menu principale">
+      <a href="./"><span class="sm-i">01</span><span data-roll="">Home</span></a>
+      <a href="progetti"><span class="sm-i">02</span><span data-roll="">Progetti</span><sup class="sm-n">9</sup></a>
+      <a href="chi-sono"><span class="sm-i">03</span><span data-roll="">Chi sono</span></a>
+      <a href="contatti"><span class="sm-i">04</span><span data-roll="">Contattami</span></a>
+    </nav>
+    <div class="sm-foot">
+      <div class="sm-col"><span>Contatti</span><a href="mailto:selenati.lorenzo@gmail.com">selenati.lorenzo@gmail.com</a><a href="tel:+393911778609">+39 391 177 8609</a></div>
+      <div class="sm-col"><span>Social</span><a href="https://www.linkedin.com/in/lorenzo-selenati-a84012138/" target="_blank" rel="noopener">LinkedIn</a></div>
+      <button data-dc-on="click:toggleTheme" aria-label="Attiva o disattiva il tema scuro" style="all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:44px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;">
+        <span style="color:var(--lt,#111);transition:color .3s;">Chiaro</span>
+        <span style="position:relative;width:44px;height:22px;border-radius:100px;background:var(--ink,#111);transition:background .3s;">
+          <span style="position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--bg,#fff);transform:translateX(var(--knob,0px));transition:transform .45s cubic-bezier(.34,1.56,.64,1),background .3s;"></span>
+        </span>
+        <span style="color:var(--dk,#888);transition:color .3s;">Scuro</span>
+      </button>
+    </div>
+  </div>
+
+
+  <p class="cs-lbl pg-eyebrow" data-enter="100,25" style="margin:100px 0 0;text-align:center;">Piattaforma ESG — CFO 2.0</p>
+  <h1 class="pg-title" data-enter="150,25" style="margin:22px 0 0;text-align:center;font-size:9vw;font-weight:600;letter-spacing:-0.06em;line-height:0.874;color:var(--ink,#111);white-space:nowrap;">Carbon Footprint</h1>
+  <p class="pg-intro" data-enter="250,25" style="margin:48px auto 0;max-width:820px;text-align:center;font-size:clamp(19px,1.8vw,24px);line-height:1.4;letter-spacing:-0.01em;color:var(--mute);text-wrap:pretty;">Una web app che guida le aziende nel calcolo della propria <span style="color:var(--ink,#111);">Carbon Footprint di Organizzazione</span> secondo il GHG Protocol: tre Scope, quindici categorie, più sedi e più anni, in un percorso che anche <span style="color:var(--ink,#111);">chi non è un esperto</span> riesce a seguire. Ho riprogettato la <span style="color:var(--ink,#111);">versione 2.0</span> con Upthere, dal Figma al prototipo fino al controllo dello sviluppo.</p>
+
+  <div class="cfo-stage cfo" data-enter="400,25" style="margin-top:64px;"><div data-webgl="img" data-host="" data-src="assets/esg-stage-bg.jpg" data-tone="#3A985A" aria-hidden="true" style="position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(143.5deg,#00704A 0%,#7DBF3F 100%);"></div>
+    <span class="cfo-demo">Ricostruzione UI · dati dimostrativi</span>
+    <div class="cfo-app">
+      <aside class="cfo-side" aria-hidden="true">
+        <span class="cfo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:2;stroke-linecap:round;stroke-linejoin:round;"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg></span>
+        <span class="cfo-nav on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>Home</span>
+        <span class="cfo-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .5 2 1.5 3 2.5 3 0-3-1-5 0-8z"></path></svg>Scope 1</span>
+        <span class="cfo-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;"><path d="M13 2 4 14h7l-1 8 9-12h-7z"></path></svg>Scope 2</span>
+        <span class="cfo-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;"><circle cx="6" cy="18" r="2"></circle><circle cx="18" cy="6" r="2"></circle><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"></path></svg>Scope 3</span>
+        <span class="cfo-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"></path><path d="M14 3v5h5M9 13h6M9 17h6"></path></svg>Report GHG</span>
+        <span class="cfo-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle></svg>Supporto</span>
+      </aside>
+      <div class="cfo-main">
+        <div class="cfo-top">
+          <div class="cfo-pill">
+            <span class="cfo-b">Sede: Consolidato <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" style="stroke-width:2.4;stroke-linecap:round;"><path d="m6 9 6 6 6-6"></path></svg></span>
+            <span class="cfo-b">Anno: 2025 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" style="stroke-width:2.4;stroke-linecap:round;"><path d="m6 9 6 6 6-6"></path></svg></span>
+            <span class="cfo-b"><span class="cfo-av">AD</span>Azienda Demo</span>
+          </div>
+        </div>
+        <div class="cfo-hero">
+          <span class="cfo-eb">Emissioni totali 2025 · Consolidato</span>
+          <div class="cfo-big"><b>1.850</b><small>t CO₂eq</small><span class="cfo-trend">↓ −6,5% vs 2024</span></div>
+          <div class="cfo-kpis">
+            <div class="cfo-kpi"><span>Scope 1 · dirette</span><b>410<small>t</small></b></div>
+            <div class="cfo-kpi"><div class="cfo-kh"><span>Scope 2</span><span class="cfo-seg"><i class="on">LB</i><i>MB</i></span></div><b>265<small>t</small></b></div>
+            <div class="cfo-kpi"><span>Scope 3 · catena del valore</span><b>1.175<small>t</small></b></div>
+            <div class="cfo-kpi"><span>Per dipendente</span><b>15,4<small>t</small></b></div>
+          </div>
+        </div>
+        <div class="cfo-card">
+          <div class="cfo-row"><h2 class="cfo-h">Il tuo stato CFO</h2><span class="cfo-chip g">3 sedi</span></div>
+          <div class="cfo-stato">
+            <div>
+              <div class="cfo-lbl">Carbon Footprint</div>
+              <p class="cfo-muted">Misura e rendiconta le emissioni di gas serra della tua organizzazione secondo il GHG Protocol: compila Scope 1, Scope 2 e Scope 3 per ottenere il Report GHG.</p>
+            </div>
+            <div>
+              <div class="cfo-lbl">Completamento</div>
+              <div class="cfo-ring">
+                <svg viewBox="0 0 110 110" role="img" aria-label="Step completati 63%, documenti 67%"><circle cx="55" cy="55" r="44" fill="none" stroke="#EEF0F3" style="stroke-width:9;"></circle><circle cx="55" cy="55" r="32" fill="none" stroke="#EEF0F3" style="stroke-width:9;"></circle><g transform="rotate(-90 55 55)"><circle cx="55" cy="55" r="44" fill="none" stroke="#008236" style="stroke-width:9;stroke-linecap:round;stroke-dasharray:174.2 276.5;"></circle><circle cx="55" cy="55" r="32" fill="none" stroke="#E07D3A" style="stroke-width:9;stroke-linecap:round;stroke-dasharray:134.7 201.1;"></circle></g><text x="55" y="61" fill="#101828" style="text-anchor:middle;font-size:17px;font-weight:700;font-family:Inter,sans-serif;">63%</text></svg>
+                <div class="cfo-leg"><span><i style="background:#008236;"></i>Step completati</span><span><i style="background:#E07D3A;"></i>Documenti 67%</span></div>
+              </div>
+            </div>
+            <div>
+              <div class="cfo-lbl">Percorso</div>
+              <div class="cfo-path">
+                <div class="ok"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" style="stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"><path d="M20 6 9 17l-5-5"></path></svg></i>Configura la tua analisi</div>
+                <div class="ok"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" style="stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"><path d="M20 6 9 17l-5-5"></path></svg></i>Dai i permessi ai collaboratori</div>
+                <div class="now"><i>3</i>Misura i diversi Scope</div>
+                <div><i>4</i>Scarica il Report GHG</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section data-enter="0,25" style="position:relative;z-index:6;margin-top:10px;border-radius:8px;padding:40px;box-sizing:border-box;color:#fff;">
+    <div data-webgl="panel" style="position:absolute;inset:0;border-radius:8px;background:var(--panel,#111);"></div>
+    <div style="position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px 40px;">
+      <span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:#888;flex:1 1 200px;">Panoramica</span>
+      <div style="flex:0 1 640px;display:flex;flex-direction:column;gap:28px;">
+        <p style="margin:0;font-size:21px;line-height:1.4;letter-spacing:-0.01em;color:rgba(255,255,255,.8);text-wrap:pretty;">Il cliente è una società che aiuta le aziende a misurare e comunicare la propria sostenibilità. Il servizio CFO, Carbon Footprint di Organizzazione, calcola le emissioni di gas serra di tutte le sedi e genera il Report GHG.</p>
+        <p style="margin:0;font-size:21px;line-height:1.4;letter-spacing:-0.01em;color:rgba(255,255,255,.8);text-wrap:pretty;">In Upthere ho riprogettato la UX/UI della versione 2.0, lavorando a stretto contatto con il PM e con gli sviluppatori back end e front end, e con una call ogni settimana con il team del cliente per i feedback. Oggi seguo il design di tutto il suo ecosistema di piattaforme.</p>
+        <div style="display:flex;flex-direction:column;border-top:1px solid #2a2a2a;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding:8px 0;border-bottom:1px solid #2a2a2a;"><span style="font-size:21px;line-height:1.333;letter-spacing:-0.01em;color:#fff;">Cliente</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:rgba(255,255,255,.8);">Società di servizi ESG</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding:8px 0;border-bottom:1px solid #2a2a2a;"><span style="font-size:21px;line-height:1.333;letter-spacing:-0.01em;color:#fff;">Azienda</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:rgba(255,255,255,.8);">Upthere</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding:8px 0;border-bottom:1px solid #2a2a2a;"><span style="font-size:21px;line-height:1.333;letter-spacing:-0.01em;color:#fff;">Team</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:rgba(255,255,255,.8);">PM / Dev back e front end</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding:8px 0;border-bottom:1px solid #2a2a2a;"><span style="font-size:21px;line-height:1.333;letter-spacing:-0.01em;color:#fff;">Ruolo</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:rgba(255,255,255,.8);">UX/UI Designer</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding:8px 0;border-bottom:1px solid #2a2a2a;"><span style="font-size:21px;line-height:1.333;letter-spacing:-0.01em;color:#fff;">Ambito</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:rgba(255,255,255,.8);">Web app / Dashboard / Sostenibilità</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding:8px 0;border-bottom:1px solid #2a2a2a;"><span style="font-size:21px;line-height:1.333;letter-spacing:-0.01em;color:#fff;">Strumenti</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:rgba(255,255,255,.8);">Figma / Figma Make</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding:8px 0;border-bottom:1px solid #2a2a2a;"><span style="font-size:21px;line-height:1.333;letter-spacing:-0.01em;color:#fff;">Anno</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:rgba(255,255,255,.8);">2026</span></div>
+        </div>
+        <span style="align-self:flex-start;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:rgba(255,255,255,.6);">In sviluppo · uscita prevista a dicembre 2026</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-sec" data-enter="0,25">
+    <div class="cs-split">
+      <span class="cs-lbl">La sfida</span>
+      <p class="cs-statement">La prima versione aveva carenze di UX: tabelle fuori posto e pagine difficili da trovare, in una piattaforma piena di dati, e un aspetto poco moderno. <span>Calcolare la Carbon Footprint vuol dire raccogliere bollette, fatture e registri da più sedi e seguire uno standard internazionale: il mio compito era riorganizzare tutto in un percorso chiaro, che anche chi non è un consulente ESG riesce a seguire.</span></p>
+    </div>
+    <div class="cs-stats">
+      <div><b>3</b><span>Scope del GHG Protocol da misurare</span></div>
+      <div><b>15</b><span>categorie nello Scope 3, a monte e a valle</span></div>
+      <div><b>2</b><span>metodi di calcolo per lo Scope 2, location e market-based</span></div>
+      <div><b>4</b><span>passi nel percorso guidato, dalla configurazione al report</span></div>
+    </div>
+  </section>
+
+  <section class="cs-sec" data-enter="0,25">
+    <span class="cs-lbl">Il processo</span>
+    <div class="cs-steps">
+      <div class="cs-step"><span class="cs-lbl">01</span><h3>Capire i dati</h3><p>Il database Excel del cliente era complesso e fuori dal mio settore. L'ho letto testando e ritestando la piattaforma esistente, fino a definirne lo schema. Da lì la domanda non era più cosa fosse ogni dato, ma come mostrarlo al meglio.</p></div>
+      <div class="cs-step"><span class="cs-lbl">02</span><h3>Dal Figma al prototipo</h3><p>Progetto le schermate in Figma, poi le porto in Figma Make e le rendo interattive. Al cliente mostriamo un prototipo navigabile, non una serie di immagini.</p></div>
+      <div class="cs-step"><span class="cs-lbl">03</span><h3>Feedback ogni settimana</h3><p>Una call a settimana con il team del cliente. Ogni sezione, da Scope 2 alla Home, dal Report GHG allo Scope 3, è stata aggiornata punto per punto sui loro commenti, e passa allo sviluppo solo dopo l'approvazione.</p></div>
+      <div class="cs-step"><span class="cs-lbl">04</span><h3>Controllo dello sviluppo</h3><p>Gli sviluppatori mi mandano aggiornamenti continui sullo sviluppo, e io li controllo uno per uno, perché in produzione arrivi quello che il cliente ha approvato.</p></div>
+    </div>
+  </section>
+
+  <section class="cs-sec">
+    <span class="cs-lbl" data-enter="0,25">Scelte di design</span>
+
+    <div class="cs-spot" style="margin-top:24px;">
+      <div class="cs-show cfo" data-enter="0,25"><div data-webgl="panel" data-host="" data-color="#EEF3EF" data-color-dark="#141a16" aria-hidden="true" style="position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--stage);"></div>
+        <div class="cfo-card cfo-q">
+          <div class="cfo-row"><span class="cfo-chip g">Scope 1</span><span style="font-size:11.5px;color:#6A7282;">Questionario di pertinenza · 2 di 5</span></div>
+          <p class="cfo-qt">La vostra azienda possiede o utilizza veicoli aziendali?</p>
+          <p class="cfo-hint">Auto, furgoni, camion, mezzi agricoli e operativi. I mezzi 100% elettrici vanno nello Scope 2.</p>
+          <div class="cfo-opt on"><i></i>Sì</div>
+          <div class="cfo-opt"><i></i>No</div>
+          <div class="cfo-res">
+            <div>Combustione stazionaria<span class="cfo-chip g">Attiva</span></div>
+            <div>Combustione mobile<span class="cfo-chip g">Attiva</span></div>
+            <div class="off">Emissioni di processo<span class="cfo-chip n">Non pertinente</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="cs-txt" data-enter="80,25">
+        <span class="cs-lbl">01 — Questionario · richiesta del cliente</span>
+        <h3>Prima le domande, poi i dati</h3>
+        <p>Non tutte le fonti di emissione riguardano ogni azienda. Il cliente ha chiesto un breve questionario all'inizio di ogni Scope, che attiva solo le sottosezioni pertinenti: meno campi e nessuna tabella vuota da riempire. Io ne ho curato l'aspetto e la disposizione dei comandi.</p>
+      </div>
+    </div>
+
+    <div class="cs-spot rev">
+      <div class="cs-show cfo" data-enter="0,25"><div data-webgl="panel" data-host="" data-color="#EEF3EF" data-color-dark="#141a16" aria-hidden="true" style="position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--stage);"></div>
+        <div class="cfo-card" style="width:min(520px,100%);">
+          <h2 class="cfo-h">Il tuo stato CFO</h2>
+          <div class="cfo-ring" style="justify-content:space-between;flex-wrap:wrap;gap:20px;">
+            <div class="cfo-ring">
+              <svg viewBox="0 0 110 110" role="img" aria-label="Step completati 63%, documenti 67%" style="width:120px;height:120px;"><circle cx="55" cy="55" r="44" fill="none" stroke="#EEF0F3" style="stroke-width:9;"></circle><circle cx="55" cy="55" r="32" fill="none" stroke="#EEF0F3" style="stroke-width:9;"></circle><g transform="rotate(-90 55 55)"><circle cx="55" cy="55" r="44" fill="none" stroke="#008236" style="stroke-width:9;stroke-linecap:round;stroke-dasharray:174.2 276.5;"></circle><circle cx="55" cy="55" r="32" fill="none" stroke="#E07D3A" style="stroke-width:9;stroke-linecap:round;stroke-dasharray:134.7 201.1;"></circle></g><text x="55" y="61" fill="#101828" style="text-anchor:middle;font-size:17px;font-weight:700;font-family:Inter,sans-serif;">63%</text></svg>
+              <div class="cfo-leg"><span><i style="background:#008236;"></i>Step completati 63%</span><span><i style="background:#E07D3A;"></i>Documenti 67%</span></div>
+            </div>
+            <div class="cfo-path">
+              <div class="ok"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" style="stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"><path d="M20 6 9 17l-5-5"></path></svg></i>Configura la tua analisi</div>
+              <div class="ok"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" style="stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"><path d="M20 6 9 17l-5-5"></path></svg></i>Dai i permessi ai collaboratori</div>
+              <div class="now"><i>3</i>Misura i diversi Scope</div>
+              <div><i>4</i>Scarica il Report GHG</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cs-txt" data-enter="80,25">
+        <span class="cs-lbl">02 — Home · mia proposta</span>
+        <h3>Riprendere da dove avevi lasciato</h3>
+        <p>Ho pensato la Home come il punto da cui riprendere la compilazione: widget e resoconti mostrano a che punto sei, separando gli step completati dai documenti raccolti, accanto al percorso in quattro passi.</p>
+      </div>
+    </div>
+
+    <div class="cs-spot">
+      <div class="cs-show cfo" data-enter="0,25"><div data-webgl="panel" data-host="" data-color="#EEF3EF" data-color-dark="#141a16" aria-hidden="true" style="position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--stage);"></div>
+        <div class="cfo-filters">
+          <div class="cfo-pill" style="align-self:flex-start;">
+            <span class="cfo-b">Sede: Consolidato <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" style="stroke-width:2.4;stroke-linecap:round;"><path d="m18 15-6-6-6 6"></path></svg></span>
+            <span class="cfo-b">Anno: 2025 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" style="stroke-width:2.4;stroke-linecap:round;"><path d="m6 9 6 6 6-6"></path></svg></span>
+          </div>
+          <div class="cfo-menu">
+            <span class="on">Consolidato <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" style="stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"><path d="M20 6 9 17l-5-5"></path></svg></span>
+            <span>HQ Milano</span>
+            <span>Stabilimento Brescia</span>
+            <span>Filiale Madrid</span>
+          </div>
+          <div class="cfo-s2">
+            <div class="cfo-row"><span class="cfo-eb">Scope 2 · energia acquistata · 2025</span><span class="cfo-seg"><i>LB</i><i class="on">MB</i></span></div>
+            <div class="cfo-kpis">
+              <div class="cfo-kpi"><span>Location-based</span><b>265<small>t CO₂eq</small></b></div>
+              <div class="cfo-kpi sel"><span>Market-based</span><b>190<small>t CO₂eq</small></b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cs-txt" data-enter="80,25">
+        <span class="cs-lbl">03 — Sedi, anni e metodi</span>
+        <h3>Stessa struttura, qualsiasi vista</h3>
+        <p>Ogni schermata risponde agli stessi filtri: la sede o la vista consolidata del gruppo, l'anno di riferimento e, per lo Scope 2, il metodo location-based o market-based. Cambiano i numeri, non il modo di leggerli.</p>
+      </div>
+    </div>
+
+    <div class="cs-spot rev">
+      <div class="cs-show cfo" data-enter="0,25"><div data-webgl="panel" data-host="" data-color="#EEF3EF" data-color-dark="#141a16" aria-hidden="true" style="position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--stage);"></div>
+        <div class="cfo-card cfo-s3">
+          <div class="cfo-row"><h2 class="cfo-h">Scope 3 · Catena del valore</h2><span style="font-size:11.5px;color:#6A7282;">15 categorie GHG Protocol</span></div>
+          <div class="cfo-tiles">
+            <div class="cfo-t ok"><span class="n">CAT. 1</span><b>Beni e servizi acquistati</b><span class="c"><span class="cfo-chip g">Fatto</span><span class="cfo-chip b">Tu</span></span></div>
+            <div class="cfo-t"><span class="n">CAT. 2</span><b>Beni capitali</b><span class="c"><span class="cfo-chip n">Da fare</span><span class="cfo-chip n">Amministrazione</span></span></div>
+            <div class="cfo-t"><span class="n">CAT. 4</span><b>Trasporto upstream</b><span class="c"><span class="cfo-chip o">Da valutare</span><span class="cfo-chip n">Logistica</span></span></div>
+            <div class="cfo-t"><span class="n">CAT. 6</span><b>Viaggi di lavoro</b><span class="c"><span class="cfo-chip n">Da fare</span><span class="cfo-chip n">Non assegnato</span></span></div>
+            <div class="cfo-t ok"><span class="n">CAT. 7</span><b>Pendolarismo dipendenti</b><span class="c"><span class="cfo-chip g">Fatto</span><span class="cfo-chip n">HR</span></span></div>
+            <div class="cfo-t"><span class="n">CAT. 14</span><b>Franchising</b><span class="c"><span class="cfo-chip n">Non da fare</span></span></div>
+          </div>
+          <div class="cfo-ai"><span class="s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" style="stroke-width:2;stroke-linecap:round;stroke-linejoin:round;"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"></path></svg></span><span><b>Assistente · Cat. 6</b><br>Per i viaggi in aereo ricordati di specificare la tratta e la classe: incidono molto sul fattore emissivo.</span></div>
+        </div>
+      </div>
+      <div class="cs-txt" data-enter="80,25">
+        <span class="cs-lbl">04 — Scope 3</span>
+        <h3>Lo Scope 3, diviso tra chi ha i dati</h3>
+        <p>Le 15 categorie della catena del valore diventano schede con stato e assegnatario, così ognuno compila la propria parte. Dentro ogni categoria l'assistente AI della piattaforma suggerisce cosa includere e cosa lasciare fuori.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-sec" data-enter="0,25">
+    <div class="cs-split">
+      <span class="cs-lbl">Una navbar per l'ecosistema</span>
+      <p class="cs-body">Oltre alla sidebar della dashboard ho aggiunto una navbar per gestire l'utente. Il cliente ha molte piattaforme, e dalla navbar si passa dall'una all'altra con un clic.</p>
+    </div>
+  </section>
+
+  <section class="cs-sec">
+    <div class="cs-split" data-enter="0,25">
+      <span class="cs-lbl">Un report da comporre</span>
+      <p class="cs-body">Dopo i feedback del cliente il report è passato da un solo grafico per Scope a un documento intero, con grafici e più modi di visualizzare i dati. Su mia proposta, poi, il report si modifica direttamente in piattaforma: ogni azienda lo adatta prima di scaricarlo, e il documento che ottiene è solo suo. È una delle scelte che il cliente ha apprezzato di più.</p>
+    </div>
+    <div data-enter="0,25" style="position:relative;margin-top:40px;aspect-ratio:1365/768;border-radius:8px;overflow:clip;"><div data-webgl="img" data-tone="#1d6b4a" data-src="assets/esg-cfo-report.jpg" role="img" aria-label="Report GHG: copertina e tabella dei risultati per Scope e categoria" style="position:absolute;inset:0;border-radius:8px;background:#1d6b4a url(assets/esg-cfo-report.jpg) center/cover no-repeat;"></div></div>
+  </section>
+
+  <section class="cs-sec" data-enter="0,25">
+    <div class="cs-split">
+      <span class="cs-lbl">Tutto l'ecosistema</span>
+      <p class="cs-body">Il CFO è uno dei servizi del cliente, accanto a molte altre piattaforme, non tutte nate con noi. Colori, componenti e pattern seguono un design system comune, così ogni servizio è riconoscibile ma parte dello stesso ecosistema. Oggi seguo il design dell'intero ecosistema: per esempio sto dando ai report scaricabili di tutte le piattaforme un gradiente proprio, sempre con il verde del brand e un secondo colore legato al servizio, per riconoscerli a colpo d'occhio.</p>
+    </div>
+  </section>
+
+  <section data-enter="0,25" style="position:relative;z-index:6;margin-top:150px;border-radius:8px;padding:40px;box-sizing:border-box;color:#fff;">
+    <div data-webgl="panel" style="position:absolute;inset:0;border-radius:8px;background:var(--panel,#111);"></div>
+    <div style="position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px 40px;">
+      <span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:#888;flex:1 1 200px;">Il risultato</span>
+      <div style="flex:0 1 640px;display:flex;flex-direction:column;gap:28px;">
+        <p style="margin:0;font-size:21px;line-height:1.4;letter-spacing:-0.01em;color:rgba(255,255,255,.8);text-wrap:pretty;">Il CFO è un servizio a pagamento per le aziende. La versione 2.0 è in sviluppo e uscirà a dicembre 2026: al termine del percorso genera il Report GHG, con le emissioni per Scope e per categoria secondo GHG Protocol e ISO 14064-1.</p>
+        <p style="margin:0;font-size:21px;line-height:1.4;letter-spacing:-0.01em;color:rgba(255,255,255,.8);text-wrap:pretty;">In anteprima l'hanno provato gli studenti di Economia della Sapienza, con commenti positivi sull'aspetto e sull'usabilità. Il suo design è diventato anche la base della demo Carbon Footprint per il nuovo sito del cliente.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:rgba(255,255,255,.8);background:#2a2a2a;border-radius:100px;padding:8px 16px;">GHG Protocol</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:rgba(255,255,255,.8);background:#2a2a2a;border-radius:100px;padding:8px 16px;">ISO 14064-1</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:rgba(255,255,255,.8);background:#2a2a2a;border-radius:100px;padding:8px 16px;">Report PDF</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:rgba(255,255,255,.8);background:#2a2a2a;border-radius:100px;padding:8px 16px;">Multi-sede e multi-anno</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:rgba(255,255,255,.8);background:#2a2a2a;border-radius:100px;padding:8px 16px;">Design System</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div style="margin-top:10px;display:flex;flex-direction:column;gap:10px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:10px;">
+      <div data-enter="0,25" style="position:relative;aspect-ratio:1/1;border-radius:8px;overflow:clip;"><div data-webgl="img" data-tone="#1d6b4a" data-src="assets/esg-cfo-home.jpg" role="img" aria-label="Home della piattaforma: emissioni consolidate, Scope e stato di avanzamento" style="position:absolute;inset:0;border-radius:8px;background:#1d6b4a url(assets/esg-cfo-home.jpg) center/cover no-repeat;"></div></div>
+      <div data-enter="50,25" style="position:relative;aspect-ratio:1/1;border-radius:8px;overflow:clip;"><div data-webgl="img" data-tone="#EEF3EF" data-src="assets/esg-cfo-scope1.jpg" role="img" aria-label="Scope 1, combustione stazionaria: tabella di inserimento dei consumi per sede" style="position:absolute;inset:0;border-radius:8px;background:#EEF3EF url(assets/esg-cfo-scope1.jpg) center/cover no-repeat;"></div></div>
+    </div>
+    <div data-enter="0,25" style="position:relative;aspect-ratio:1365/768;border-radius:8px;overflow:clip;"><div data-webgl="img" data-tone="#EEF3EF" data-src="assets/esg-cfo-scope3.jpg" role="img" aria-label="Scope 3, categoria 1 beni e servizi acquistati: carbon counter e scelta delle fonti dati" style="position:absolute;inset:0;border-radius:8px;background:#EEF3EF url(assets/esg-cfo-scope3.jpg) center/cover no-repeat;"></div></div>
+  </div>
+
+  <div style="padding-top:150px;display:flex;flex-direction:column;gap:20px;">
+    <span data-enter="0,25" style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:#888;">Altri progetti</span>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:10px;">
+    <a href="laboratorio-ai" data-card="" data-roll-host="" data-enter="0,25" style="position:relative;z-index:6;display:block;aspect-ratio:1/1;container-type:inline-size;border-radius:8px;overflow:clip;color:#fff;">
+      <div data-webgl="img" data-tone="#6D3FE0" data-src="assets/tut-cover.jpg" style="position:absolute;inset:0;border-radius:8px;background:#6D3FE0 url(assets/tut-cover.jpg) center/cover no-repeat;"></div>
+      <div style="position:absolute;left:30px;right:30px;top:30px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;">
+        <h2 style="margin:0;flex:0 1 auto;min-width:0;max-width:calc(100% - 50px);font-size:clamp(30px,3.2vw,52px);font-size:clamp(26px,8.6cqw,48px);font-weight:600;line-height:0.95;letter-spacing:-0.045em;">Laboratorio<br>assistente AI</h2>
+        <span data-arrow="" aria-hidden="true" style="position:relative;flex:none;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.15);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);overflow:hidden;font-size:18px;">
+          <span data-a1="" style="position:absolute;inset:0;display:grid;place-items:center;">↗</span>
+          <span data-a2="" style="position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:translate(-120%,120%);">↗</span>
+        </span>
+      </div>
+      <div style="position:absolute;left:30px;bottom:30px;display:flex;gap:5px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;text-transform:uppercase;">
+        <span style="height:26px;padding:0 10px;display:flex;align-items:center;border-radius:100px;background:#fff;color:#111;">Concept</span>
+        <span style="height:26px;padding:0 10px;display:flex;align-items:center;border-radius:100px;background:rgba(0,0,0,.15);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);">Motion / UI</span>
+      </div>
+    </a>
+    <a href="appia-time-machine" data-card="" data-roll-host="" data-enter="50,25" style="position:relative;z-index:6;display:block;aspect-ratio:1/1;container-type:inline-size;border-radius:8px;overflow:clip;color:#fff;">
+      <div data-webgl="img" data-tone="#1E1E1A" data-src="assets/appia-cover.jpg" style="position:absolute;inset:0;border-radius:8px;background:#1E1E1A url(assets/appia-cover.jpg) center/cover no-repeat;"></div>
+      <div style="position:absolute;left:30px;right:30px;top:30px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;">
+        <h2 style="margin:0;flex:0 1 auto;min-width:0;max-width:calc(100% - 50px);font-size:clamp(30px,3.2vw,52px);font-size:clamp(26px,8.6cqw,48px);font-weight:600;line-height:0.95;letter-spacing:-0.045em;">Appia<br>Time Machine</h2>
+        <span data-arrow="" aria-hidden="true" style="position:relative;flex:none;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.15);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);overflow:hidden;font-size:18px;">
+          <span data-a1="" style="position:absolute;inset:0;display:grid;place-items:center;">↗</span>
+          <span data-a2="" style="position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:translate(-120%,120%);">↗</span>
+        </span>
+      </div>
+      <div style="position:absolute;left:30px;bottom:30px;display:flex;gap:5px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;text-transform:uppercase;">
+        <span style="height:26px;padding:0 10px;display:flex;align-items:center;border-radius:100px;background:rgba(0,0,0,.15);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);">UX/UI</span>
+        <span style="height:26px;padding:0 10px;display:flex;align-items:center;border-radius:100px;background:rgba(0,0,0,.15);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);">App mobile</span>
+      </div>
+    </a>
+    <a href="italiano-l2" data-card="" data-roll-host="" data-enter="0,25" style="position:relative;z-index:6;display:block;aspect-ratio:1/1;container-type:inline-size;border-radius:8px;overflow:clip;color:#fff;">
+      <div data-webgl="img" data-tone="#2A1A3A" data-src="assets/italiano-cover.jpg" style="position:absolute;inset:0;border-radius:8px;background:#2A1A3A url(assets/italiano-cover.jpg) center/cover no-repeat;"></div>
+      <div style="position:absolute;left:30px;right:30px;top:30px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;">
+        <h2 style="margin:0;flex:0 1 auto;min-width:0;max-width:calc(100% - 50px);font-size:clamp(30px,3.2vw,52px);font-size:clamp(26px,8.6cqw,48px);font-weight:600;line-height:0.95;letter-spacing:-0.045em;">Italiano<br>L2</h2>
+        <span data-arrow="" aria-hidden="true" style="position:relative;flex:none;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.15);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);overflow:hidden;font-size:18px;">
+          <span data-a1="" style="position:absolute;inset:0;display:grid;place-items:center;">↗</span>
+          <span data-a2="" style="position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:translate(-120%,120%);">↗</span>
+        </span>
+      </div>
+      <div style="position:absolute;bottom:30px;display:flex;gap:5px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;text-transform:uppercase;left:30px;">
+        <span style="height:26px;padding:0 10px;display:flex;align-items:center;border-radius:100px;background:rgba(0,0,0,.15);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);">UX/UI</span>
+        <span style="height:26px;padding:0 10px;display:flex;align-items:center;border-radius:100px;background:rgba(0,0,0,.15);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);">App mobile</span>
+      </div>
+      <div style="position:absolute;bottom:30px;display:flex;gap:5px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;text-transform:uppercase;right:30px;">
+        <span style="height:26px;padding:0 10px;display:flex;align-items:center;border-radius:100px;background:rgba(0,0,0,.15);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);">2026</span>
+      </div>
+    </a>
+    </div>
+  </div>
+
+  <footer style="padding-top:150px;padding-bottom:40px;">
+    <div data-enter="0,25" style="display:flex;flex-wrap:wrap;gap:40px 0;">
+      <div style="flex:0 0 180px;display:flex;flex-direction:column;gap:10px;">
+        <span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:#888;">Social</span>
+        <div style="display:flex;flex-direction:column;align-items:flex-start;font-size:21px;line-height:1.333;letter-spacing:-0.01em;">
+          <a href="https://www.linkedin.com/in/lorenzo-selenati-a84012138/" target="_blank" rel="noopener"><span data-roll="">LinkedIn</span></a>
+        </div>
+      </div>
+      <div style="flex:0 0 180px;display:flex;flex-direction:column;gap:10px;">
+        <span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:#888;">Menu</span>
+        <div style="display:flex;flex-direction:column;align-items:flex-start;font-size:21px;line-height:1.333;letter-spacing:-0.01em;">
+          <a href="./"><span data-roll="">Home</span></a><a href="progetti"><span data-roll="">Progetti</span></a><a href="chi-sono"><span data-roll="">Chi sono</span></a>
+        </div>
+      </div>
+      <div style="margin-left:auto;flex:0 0 300px;display:flex;flex-direction:column;gap:10px;">
+        <span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:#888;">Contatti</span>
+        <div style="display:flex;flex-direction:column;align-items:flex-start;font-size:21px;line-height:1.333;letter-spacing:-0.01em;">
+          <a href="mailto:selenati.lorenzo@gmail.com"><span data-roll="">selenati.lorenzo@gmail.com</span></a><a href="tel:+393911778609"><span data-roll="">+39 391 177 8609</span></a>
+        </div>
+      </div>
+    </div>
+    <div data-logo="" data-enter="0,25" style="position:relative;margin-top:60px;">
+      <div data-logo-text="" style="display:inline-block;font-family:'Inter',sans-serif;font-weight:600;font-size:11.2vw;line-height:0.8;letter-spacing:-0.06em;white-space:nowrap;color:var(--ink,#111);">Lorenzo Selenati</div>
+    </div>
+    <div style="margin-top:60px;display:grid;grid-template-columns:1fr auto 1fr;gap:20px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:14px;letter-spacing:0.025em;line-height:1.6;text-transform:uppercase;color:#888;">
+      <a href="contatti" style="justify-self:start;"><span data-roll="">Iniziamo un progetto ↗</span></a>
+      <button data-dc-on="click:toTop" style="all:unset;cursor:pointer;justify-self:center;"><span data-roll="">Torna su ↑</span></button>
+      <span style="justify-self:end;">©2026</span>
+    </div>
+  </footer>
+</div>
+<script src="js/dc-static.js"></script>
+<script>
+class Component extends DCLogic {
+  rootRef = React.createRef();
+  componentDidMount() {
+    try { if (!sessionStorage.getItem('ls-session')) { location.replace('Home.dc.html'); return; } document.documentElement.dataset.theme = sessionStorage.getItem('ls-theme') || 'light'; } catch (e) {}
+    this._alive = true; this._cleanup = [];
+    this.reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.setupEnter();
+    this.setupMenu();
+    this.fitLogos();
+    document.fonts.ready.then(() => this._alive && this.fitLogos());
+    this.waitLibs(0);
+  }
+  componentWillUnmount() {
+    this._alive = false; cancelAnimationFrame(this._raf);
+    this._cleanup.forEach(f => { try { f(); } catch (e) {} });
+    if (this.lenis) this.lenis.destroy();
+  }
+  on(t, e, f, o) { t.addEventListener(e, f, o); this._cleanup.push(() => t.removeEventListener(e, f, o)); }
+  waitLibs(n) {
+    if (!this._alive) return;
+    if ((window.THREE && window.Lenis) || n > 60) document.fonts.ready.then(() => this._alive && this.init());
+    else setTimeout(() => this.waitLibs(n + 1), 100);
+  }
+  ink() { return document.documentElement.dataset.theme === 'dark' ? '#f2f2f2' : '#111'; }
+  setupMenu() {
+    const root = this.rootRef.current; if (!root) return;
+    const btn = root.querySelector('[data-menu-btn]'), menu = root.querySelector('[data-menu]');
+    if (!btn || !menu) return;
+    const html = document.documentElement;
+    const focusables = () => [...menu.querySelectorAll('a[href],button')].filter(el => el.offsetParent !== null);
+    const set = open => {
+      if (open) html.dataset.menu = 'open'; else delete html.dataset.menu;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (this.lenis) { if (open) this.lenis.stop(); else this.lenis.start(); }
+      if (open) { this._menuFocus = document.activeElement; const c = menu.querySelector('[data-menu-close]'); if (c) setTimeout(() => c.focus(), 50); }
+      else if (this._menuFocus && this._menuFocus.focus) this._menuFocus.focus();
+    };
+    this.on(btn, 'click', () => set(true));
+    menu.querySelectorAll('[data-menu-close]').forEach(b => this.on(b, 'click', () => set(false)));
+    menu.querySelectorAll('.sm-links a').forEach(a => this.on(a, 'click', () => set(false)));
+    this.on(document, 'keydown', e => {
+      if (!html.dataset.menu) return;
+      if (e.key === 'Escape') { e.preventDefault(); set(false); return; }
+      if (e.key === 'Tab') {
+        const f = focusables(); if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    const mq = matchMedia('(min-width: 1101px)');
+    const onMq = () => { if (mq.matches && html.dataset.menu) set(false); };
+    if (mq.addEventListener) { mq.addEventListener('change', onMq); this._cleanup.push(() => mq.removeEventListener('change', onMq)); }
+    this._cleanup.push(() => { delete html.dataset.menu; });
+  }
+  setupEnter() {
+    const root = this.rootRef.current; if (!root) return;
+    const ents = [...root.querySelectorAll('[data-enter]')];
+    if (this.reduce) return;
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      const [d, dy] = e.target.dataset.enter.split(',').map(Number);
+      const a = e.target.animate([{ opacity: 0, transform: `translateY(${dy}px)` }, { opacity: 1, transform: 'none' }], { duration: 600, delay: d, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' });
+      e.target.style.opacity = '';
+      a.onfinish = () => a.cancel();
+    }), { threshold: 0.02 });
+    ents.forEach(el => { el.style.opacity = 0; io.observe(el); });
+    this._cleanup.push(() => io.disconnect());
+  }
+  fitLogos() {
+    const root = this.rootRef.current; if (!root) return;
+    root.querySelectorAll('[data-logo]').forEach(w => {
+      const t = w.querySelector('[data-logo-text]');
+      t.style.fontSize = '100px';
+      const m = t.getBoundingClientRect().width;
+      if (m) t.style.fontSize = (100 * w.clientWidth / m) + 'px';
+    });
+  }
+  setupRoll(root) {
+    const ease = 'cubic-bezier(.34,1.56,.64,1)';
+    root.querySelectorAll('[data-roll]').forEach(el => {
+      if (el._rollTxt == null) el._rollTxt = el.textContent;
+      const txt = el._rollTxt, word = el.dataset.roll === 'word';
+      el.textContent = '';
+      const box = document.createElement('span');
+      box.style.cssText = 'display:inline-grid;overflow:hidden;vertical-align:top;';
+      const mk = b => {
+        const r = document.createElement('span');
+        r.style.cssText = 'grid-area:1/1;display:block;white-space:pre;';
+        const parts = word ? [txt] : [...txt];
+        const ls = parts.map(ch => {
+          const s = document.createElement('span'); s.textContent = ch;
+          s.style.cssText = `display:inline-block;white-space:pre;transform:translateY(${b ? 110 : 0}%);transition:transform .5s ${ease};`;
+          r.appendChild(s); return s;
+        });
+        box.appendChild(r); return ls;
+      };
+      const A = mk(false), B = mk(true);
+      el.appendChild(box);
+      const set = inn => {
+        const n = A.length;
+        A.forEach((s, i) => {
+          const d = (inn ? i : n - 1 - i) * 30 + 'ms';
+          s.style.transitionDelay = d; B[i].style.transitionDelay = d;
+          s.style.transform = `translateY(${inn ? -110 : 0}%)`;
+          B[i].style.transform = `translateY(${inn ? 0 : 110}%)`;
+        });
+      };
+      const host = el.closest('[data-roll-host]') || el.closest('a,button') || el;
+      this.on(host, 'mouseenter', () => set(true));
+      this.on(host, 'mouseleave', () => set(false));
+    });
+  }
+  makePlaceholder(T, tone, label) {
+    const c = document.createElement('canvas'); c.width = c.height = 1024;
+    const x = c.getContext('2d');
+    x.fillStyle = tone; x.fillRect(0, 0, 1024, 1024);
+    x.strokeStyle = 'rgba(0,0,0,.08)'; x.lineWidth = 2;
+    for (let i = -1024; i < 2048; i += 34) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + 1024, 1024); x.stroke(); }
+    x.fillStyle = 'rgba(255,255,255,.55)'; x.font = '500 22px "IBM Plex Mono", monospace';
+    x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(label || 'IMAGE', 512, 512);
+    const t = new T.CanvasTexture(c); t.minFilter = T.LinearFilter; return t;
+  }
+  init() {
+    const root = this.rootRef.current; if (!root) return;
+    const T = window.THREE, reduce = this.reduce;
+    if (!reduce) this.setupRoll(root);
+    let lenis = null;
+    if (window.Lenis && !reduce) { lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true, wheelMultiplier: 1 }); this.lenis = lenis; }
+
+    // card hover (arrow swap + GL zoom)
+    const meshes = [];
+    root.querySelectorAll('[data-card]').forEach(card => {
+      const a1 = card.querySelector('[data-a1]'), a2 = card.querySelector('[data-a2]');
+      [a1, a2].forEach(a => a.style.transition = 'transform .45s cubic-bezier(.34,1.56,.64,1), opacity .3s');
+      this.on(card, 'mouseenter', () => { card._h = 1; a1.style.transform = 'translate(120%,-120%)'; a1.style.opacity = 0; a2.style.transform = 'none'; a2.style.opacity = 1; });
+      this.on(card, 'mouseleave', () => { card._h = 0; a1.style.transform = 'none'; a1.style.opacity = 1; a2.style.transform = 'translate(-120%,120%)'; a2.style.opacity = 0; });
+    });
+
+    // ---- Bend GL
+    let renderer = null, scene, cam;
+    if (T) {
+      try {
+        const cv = document.createElement('canvas');
+        cv.style.cssText = 'position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:5;';
+        document.body.appendChild(cv);
+        renderer = new T.WebGLRenderer({ canvas: cv, alpha: true, antialias: true });
+        renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+        renderer.setSize(innerWidth, innerHeight, false);
+        this._cleanup.push(() => { renderer.dispose(); cv.remove(); });
+        scene = new T.Scene(); cam = new T.Camera();
+        const geo = new T.PlaneGeometry(1, 1, 32, 64);
+        const white = new T.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); white.needsUpdate = true;
+        const vs = `uniform vec4 uRect;uniform vec2 uViewport;uniform float uStrength;uniform float uVelocity;varying vec2 vUv;
+void main(){vUv=uv;vec2 p=uRect.xy+vec2(uv.x,1.0-uv.y)*uRect.zw;
+float yv=clamp(p.y/uViewport.y,-0.5,1.6);float v=clamp(uVelocity*0.015,0.,1.);
+float st=mix(0.62,0.40,v);float amt=uStrength*(1.+v);float k=max(0.,yv-st)/(1.-st);float bend=amt*k*k;
+float cx=uViewport.x*.5;p.x=cx+(p.x-cx)*(1.+bend);
+gl_Position=vec4(p.x/uViewport.x*2.-1.,1.-p.y/uViewport.y*2.,0.,1.);}`;
+        const fs = `uniform sampler2D uTex;uniform vec2 uSize;uniform vec2 uImgSize;uniform float uRadius;uniform float uHover;uniform vec3 uColor;uniform float uIsColor;uniform float uAlpha;uniform float uGlass;uniform float uFocus;uniform float uPR;varying vec2 vUv;
+float rr(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+#if GLASS
+float eio(float x){x=clamp(x,0.,1.);return x<.5?4.*x*x*x:1.-pow(-2.*x+2.,3.)*.5;}
+float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+#endif
+void main(){vec2 ratio=vec2(min((uSize.x/uSize.y)/(uImgSize.x/uImgSize.y),1.),min((uSize.y/uSize.x)/(uImgSize.y/uImgSize.x),1.));
+vec4 col;
+#if GLASS
+if(uGlass>.5){
+float n=7.;float fi=min(floor(vUv.x*n),n-1.);float c=(fi+.5)/n;float o=abs(fi-3.);
+float e=eio((uFocus-o*.08)/1.1);float sh=1.-smoothstep(0.,1.,(uFocus-o*.08-.2)/.8);
+float sx=mix(.38,1.,e),sy=mix(1.35,1.,e);
+vec2 s=vec2(c+(vUv.x-c)/sx,.5+(vUv.y-.5)/sy);
+vec2 uv=vec2(s.x*ratio.x+(1.-ratio.x)*.5,s.y*ratio.y+(1.-ratio.y)*.5);
+uv=(uv-.5)/(1.+0.05*uHover)+.5;
+vec2 tpc=uImgSize*ratio/uSize;
+float lb=max(0.,log2(max(tpc.x/sx,tpc.y/sy)/uPR));
+float sig=22.*(1.-e);
+vec4 acc;
+if(sig<.3){acc=textureLod(uTex,uv,lb);}else{
+float lod=max(lb,log2(sig*max(tpc.x,tpc.y))-1.);vec2 rad=sig*ratio/uSize;float ws=0.;acc=vec4(0.);
+for(int k=0;k<12;k++){float fk=float(k);float rr2=sqrt((fk+.5)/12.)*2.;float a=fk*2.39996;float w=exp(-.5*rr2*rr2);
+acc+=textureLod(uTex,uv+vec2(cos(a),sin(a))*rr2*rad,lod)*w;ws+=w;}
+acc/=ws;}
+vec3 cc=acc.rgb;float L=dot(cc,vec3(.2126,.7152,.0722));cc=mix(vec3(L),cc,mix(1.15,1.,e));
+float u=vUv.x*n-fi;float wpx=uSize.x/n;float px=u*wpx;
+float gn=.5+(hs(floor(vUv*uSize))-.5)*.35;
+vec3 ov=mix(2.*cc*gn,1.-2.*(1.-cc)*(1.-gn),step(.5,cc));cc=mix(cc,ov,.26*sh);
+cc=mix(cc,vec3(1.),.07*sh);
+float aw=u<.07?mix(.2,.07,u/.07):(u<.32?mix(.07,0.,(u-.07)/.25):0.);
+float ab=u<.62?0.:(u<.9?mix(0.,.1,(u-.62)/.28):mix(.1,.16,(u-.9)/.1));
+cc=mix(cc,vec3(1.),aw*sh);cc=mix(cc,vec3(0.),ab*sh);
+cc=mix(cc,vec3(0.),(1.-smoothstep(0.,1.,wpx-px))*.06*sh);
+col=vec4(cc,acc.a);
+}else{
+#endif
+vec2 uv=vec2(vUv.x*ratio.x+(1.-ratio.x)*.5,vUv.y*ratio.y+(1.-ratio.y)*.5);
+uv=(uv-.5)/(1.+0.05*uHover)+.5;
+col=mix(texture2D(uTex,uv),vec4(uColor,1.),uIsColor);
+#if GLASS
+}
+#endif
+float d=rr((vUv-.5)*uSize,uSize*.5,uRadius);col.a*=(1.-smoothstep(-1.,0.,d))*uAlpha;gl_FragColor=col;}`;
+        root.querySelectorAll('[data-webgl]').forEach(el => {
+          const kind = el.dataset.webgl, isPanel = kind === 'panel', isVideo = kind === 'video';
+          if (isVideo && reduce) return; // con movimento ridotto il video resta nel DOM, con i suoi controlli
+          const glass = kind === 'img' && !!el.closest('[data-card]') && renderer.capabilities.isWebGL2; // copertina di progetto: vetro cannettato
+          const u = {
+            uRect: { value: new T.Vector4() }, uViewport: { value: new T.Vector2(innerWidth, innerHeight) },
+            uStrength: { value: 0.05 }, uVelocity: { value: 0 },
+            uTex: { value: isPanel ? white : this.makePlaceholder(T, el.dataset.tone || '#e9e9e9', isVideo ? ' ' : el.dataset.label) },
+            uSize: { value: new T.Vector2(1, 1) }, uImgSize: { value: new T.Vector2(1024, 1024) },
+            uRadius: { value: el.dataset.radius ? +el.dataset.radius : 8 }, uHover: { value: 0 }, uColor: { value: new T.Vector3(17 / 255, 17 / 255, 17 / 255) },
+            uIsColor: { value: isPanel ? 1 : 0 }, uAlpha: { value: 1 },
+            uGlass: { value: glass ? 1 : 0 }, uFocus: { value: 0 }, uPR: { value: renderer.getPixelRatio() }
+          };
+          if (glass && u.uTex.value.isTexture) { u.uTex.value.minFilter = T.LinearMipmapLinearFilter; u.uTex.value.needsUpdate = true; }
+          if (!isPanel && el.dataset.src) new T.TextureLoader().load(el.dataset.src, t => { t.minFilter = glass ? T.LinearMipmapLinearFilter : T.LinearFilter; u.uTex.value = t; u.uImgSize.value.set(t.image.width, t.image.height); });
+          if (isVideo) {
+            // il video diventa una texture che si aggiorna a ogni fotogramma; prima di partire mostra il poster
+            let vt = null;
+            const use = () => { if (vt) return; vt = new T.VideoTexture(el); vt.minFilter = T.LinearFilter; vt.generateMipmaps = false; u.uTex.value = vt; u.uImgSize.value.set(el.videoWidth || 16, el.videoHeight || 9); };
+            if (el.poster) new T.TextureLoader().load(el.poster, t => { if (vt) return; t.minFilter = T.LinearFilter; u.uTex.value = t; u.uImgSize.value.set(t.image.width, t.image.height); });
+            if (el.readyState >= 2) use(); else el.addEventListener('loadeddata', use, { once: true });
+          }
+          const mat = new T.ShaderMaterial({ uniforms: u, defines: { GLASS: renderer.capabilities.isWebGL2 ? 1 : 0 }, vertexShader: vs, fragmentShader: fs, transparent: true, depthTest: false, depthWrite: false });
+          const mesh = new T.Mesh(geo, mat); mesh.frustumCulled = false; scene.add(mesh);
+          el.style.opacity = 0;
+          if (el.hasAttribute('data-host') && el.parentElement) el.parentElement.style.background = 'transparent'; // lo sfondo della scheda lo disegna la mesh
+          const cl = el.dataset.color ? [new T.Color(el.dataset.color), new T.Color(el.dataset.colorDark || el.dataset.color)] : null;
+          meshes.push({ el, u, mesh, cl, glass, ft: 0, card: el.closest('[data-card]'), ent: el.closest('[data-enter]') });
+        });
+      } catch (e) { renderer = null; root.querySelectorAll('[data-webgl]').forEach(el => el.style.opacity = ''); }
+    }
+
+    const onResize = () => {
+      this.fitLogos();
+      if (renderer) { renderer.setSize(innerWidth, innerHeight, false); meshes.forEach(m => m.u.uViewport.value.set(innerWidth, innerHeight)); }
+    };
+    this.on(window, 'resize', onResize);
+    this._onTheme = null;
+
+    let vel = 0, lastY = scrollY;
+    // vetro: ogni copertina va a fuoco una sola volta, quando la scheda entra nello schermo
+    const noHover = matchMedia('(hover: none)').matches; let glT = 0;
+    const tick = t => {
+      const dt = glT ? Math.min(0.05, (t - glT) / 1000) : 0; glT = t;
+      if (!this._alive) return;
+      if (lenis) lenis.raf(t);
+      const sy = scrollY, dark = document.documentElement.dataset.theme === 'dark';
+      const v = lenis ? Math.abs(lenis.velocity || 0) : Math.abs(sy - lastY); lastY = sy;
+      vel += (v - vel) * 0.1;
+      if (renderer) {
+        const vh = innerHeight, str = reduce ? 0 : (this.props.bendStrength ?? 0.05);
+        meshes.forEach(m => {
+          const r = m.el.getBoundingClientRect();
+          const vis = r.bottom > -150 && r.top < vh + 150; m.mesh.visible = vis; if (!vis) return;
+          m.u.uRect.value.set(r.left, r.top, r.width, r.height); m.u.uSize.value.set(r.width, r.height);
+          m.u.uStrength.value = str; m.u.uVelocity.value = vel;
+          const h = m.card && m.card._h ? 1 : 0; m.u.uHover.value += (h - m.u.uHover.value) * 0.08;
+          if (m.glass) { if (!m.seen && m.u.uAlpha.value > 0.6 && r.top < vh * 0.85 && r.bottom > vh * 0.1) m.seen = 1; m.ft = reduce ? 1.4 : (m.seen ? Math.min(1.4, m.ft + dt) : 0); m.u.uFocus.value = m.ft; } // vetro solo all'ingresso: la copertina va a fuoco una volta e poi resta nitida
+          if (m.u.uIsColor.value) { if (m.cl) { const c = m.cl[dark ? 1 : 0]; m.u.uColor.value.set(c.r, c.g, c.b); } else m.u.uColor.value.setScalar((dark ? 27 : 17) / 255); }
+          m.u.uAlpha.value = m.ent ? parseFloat(getComputedStyle(m.ent).opacity) : 1;
+        });
+        renderer.render(scene, cam);
+      }
+      this._raf = requestAnimationFrame(tick);
+    };
+    this._raf = requestAnimationFrame(tick);
+  }
+  renderVals() {
+    return {
+      rootRef: this.rootRef,
+      toggleTheme: () => {
+        const h = document.documentElement, t = h.dataset.theme === 'dark' ? 'light' : 'dark';
+        h.dataset.theme = t; try { sessionStorage.setItem('ls-theme', t); } catch (e) {}
+        if (this._onTheme) this._onTheme();
+      },
+      toTop: () => { if (this.lenis) this.lenis.scrollTo(0, { duration: 1.4 }); else window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    };
+  }
+}
+DC.mount(Component, {"bendStrength": 0.15});
+</script>
+</body>
+</html>
